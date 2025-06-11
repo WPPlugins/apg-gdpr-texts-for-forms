@@ -1,0 +1,364 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: APG GDPR texts for forms\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2023-04-12 17:13+0000\n"
+"PO-Revision-Date: 2025-05-30 16:55+0000\n"
+"Last-Translator: Art Project Group\n"
+"Language-Team: Español\n"
+"Language: es_ES\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Loco https://localise.biz/\n"
+"X-Loco-Version: 2.7.2; wp-6.9-alpha-60215\n"
+"X-Domain: apg-rgpd"
+
+#. Privacy.
+#: includes/formulario.php:87
+#, php-format
+msgid ""
+"<code>[privacy_policy]</code> will be automatically replaced by the link to "
+"the privacy page you have set up in %s."
+msgstr ""
+"<code>[privacy_policy]</code> se sustituirá automáticamente por el enlace a "
+"la página de privacidad que hayas configurado en %s."
+
+#. Privacy Policy.
+#: includes/admin/funciones-apg.php:56
+#, php-format
+msgid ""
+"access, rectification, portability, deletion, limitation and opposition. "
+"More information about the treatment in the %s."
+msgstr ""
+"acceso, rectificación, portabilidad, supresión, limitación y oposición. Más "
+"información sobre el tratamiento en los %s."
+
+#: includes/formulario.php:113 includes/formulario.php:114
+msgid "account deletion"
+msgstr "eliminación de la cuenta"
+
+#: apg-rgpd.php:49
+msgid "Adaptation to GDPR"
+msgstr "Adaptación al RGPD"
+
+#. Description of the plugin
+msgid "Add GDPR texts for WordPress and WooCommerce forms."
+msgstr "Añade los textos RGPD en los formularios de WordPress y WooCommerce."
+
+#: includes/formulario.php:22
+msgid "Add the legal texts to adapt WordPress and WooCommerce to the GDPR."
+msgstr "Añade los textos legales para adaptar WordPress y WooCommerce al RGPD."
+
+#. Name of the plugin
+#: includes/admin/funciones-apg.php:32
+msgid "APG GDPR texts for forms"
+msgstr "APG Textos RGPD para formularios"
+
+#: includes/admin/funciones-apg.php:60
+msgid ""
+"Are you sure you want to delete your account? Remember that this action is "
+"irreversible."
+msgstr ""
+"¿ Estás seguro de que quieres eliminar tu cuenta? Recuerda que esta acción "
+"es irreversible."
+
+#. Author of the plugin
+msgid "Art Project Group"
+msgstr "Art Project Group"
+
+#: includes/admin/funciones-apg.php:52
+msgid "blog subscription management and comment moderation."
+msgstr "gestión de suscripciones al blog y moderación de comentarios."
+
+#: includes/formulario.php:91
+msgid "Checkbox"
+msgstr "Checkbox"
+
+#: includes/formulario.php:95 includes/formulario.php:96
+msgid "checkbox"
+msgstr "checkbox"
+
+#: apg-rgpd.php:178
+msgid "Comment Submission Failure"
+msgstr "Fallo en el envío del comentario"
+
+#: includes/formulario.php:63 includes/formulario.php:64
+msgid "Comments"
+msgstr "Comentarios"
+
+#: includes/formulario.php:50
+msgid "Company/Individual:"
+msgstr "Empresa/Persona física:"
+
+#: includes/cuadro-informacion.php:33 includes/admin/funciones-apg.php:91
+msgid "Contact with us by "
+msgstr "Contacta con nosotros por "
+
+#: includes/cuadro-informacion.php:31
+msgid "Contact with us:"
+msgstr "Contacta con nosotros:"
+
+#: includes/formulario.php:127
+msgid "CSS information"
+msgstr "Información sobre el CSS"
+
+#: includes/admin/funciones-apg.php:47
+msgid "DATA PROTECTION"
+msgstr "PROTECCIÓN DE DATOS"
+
+#: includes/formulario.php:73 includes/formulario.php:74
+msgid "Default"
+msgstr "Predeterminado"
+
+#: includes/admin/funciones-apg.php:59
+msgid "Delete account"
+msgstr "Eliminar cuenta"
+
+#: includes/formulario.php:117 includes/formulario.php:118
+msgid "deletion confirmation"
+msgstr "confirmación de eliminación"
+
+#: includes/formulario.php:63 includes/formulario.php:68
+#: includes/formulario.php:73 includes/formulario.php:85
+#: includes/formulario.php:103 includes/formulario.php:117
+msgid "Description for "
+msgstr "Descripción para "
+
+#: includes/cuadro-informacion.php:37
+msgid "Documentation and Support:"
+msgstr "Documentación y Soporte:"
+
+#: includes/formulario.php:142
+msgid "Example of use:"
+msgstr "Ejemplo de uso:"
+
+#: includes/cuadro-informacion.php:19 includes/admin/funciones-apg.php:89
+#: includes/admin/funciones-apg.php:89 includes/admin/funciones-apg.php:89
+msgid "Follow us on "
+msgstr "Síguenos en "
+
+#: includes/cuadro-informacion.php:17
+msgid "Follow us:"
+msgstr "Síguenos:"
+
+#. Author URI of the plugin
+msgid "https://artprojectgroup.es/"
+msgstr "https://artprojectgroup.es/"
+
+#. URI of the plugin
+msgid ""
+"https://artprojectgroup.es/plugins-para-wordpress/apg-textos-rgpd-para-"
+"formularios"
+msgstr ""
+"https://artprojectgroup.es/plugins-para-wordpress/apg-textos-rgpd-para-"
+"formularios"
+
+#: includes/admin/funciones-apg.php:57
+#| msgid "I accept the processing of my data for the purposes described"
+msgid "I accept the processing of my data for the purposes described."
+msgstr "Acepto el tratamiento de mis datos para las finalidades descritas."
+
+#: includes/cuadro-informacion.php:5
+msgid "If you enjoyed and find helpful this plugin, please make a donation:"
+msgstr ""
+"Si te ha gustado este plugin y te ha resultado útil, por favor considera "
+"hacer una donación:"
+
+#: includes/admin/funciones-apg.php:48
+msgid ""
+"In accordance with data protection regulations, we provide you with the "
+"following processing information"
+msgstr ""
+"De conformidad con las normativas de protección de datos, le facilitamos la "
+"siguiente información del tratamiento"
+
+#: includes/formulario.php:46 includes/formulario.php:58
+#: includes/formulario.php:81 includes/formulario.php:95
+#: includes/formulario.php:113
+msgid "Label for "
+msgstr "Etiqueta para "
+
+#: includes/cuadro-informacion.php:7 includes/admin/funciones-apg.php:87
+msgid "Make a donation by "
+msgstr "Haz una donación por "
+
+#: includes/cuadro-informacion.php:25 includes/admin/funciones-apg.php:90
+msgid "More plugins on "
+msgstr "Más plugins en "
+
+#: includes/cuadro-informacion.php:23
+msgid "More plugins:"
+msgstr "Más plugins:"
+
+#: includes/formulario.php:51
+msgid "Name of Company/Individual"
+msgstr "Nombre de la empresa/persona física"
+
+#. Plugin name.
+#: includes/formulario.php:20
+#, php-format
+msgid "Options for %s."
+msgstr "Opciones para %s."
+
+#: includes/admin/funciones-apg.php:53
+msgid "order processing or service activation, as well as related information."
+msgstr ""
+"la tramitación del pedido o la activación del servicio, así como información "
+"relacionada."
+
+#. Privacy option.
+#: includes/admin/funciones-apg.php:77
+#, php-format
+msgid "Please configure the privacy page under %s"
+msgstr "Por favor, configura la página de privacidad en %s"
+
+#. Plugin name.
+#: includes/cuadro-informacion.php:45 includes/admin/funciones-apg.php:132
+#: includes/admin/funciones-apg.php:145
+#, php-format
+msgid "Please, rate %s:"
+msgstr "Por favor, valora %s:"
+
+#: includes/formulario.php:144
+#| msgid "Preview of the shortcode <code>[rgpd]</code>:"
+msgid "Preview of the shortcode <code>[apg_rgpd]</code>:"
+msgstr "Vista previa del shortcode <code>[apg_rgpd]</code>:"
+
+#: includes/formulario.php:87 includes/admin/funciones-apg.php:77
+msgid "Privacy"
+msgstr "Privacidad"
+
+#: apg-rgpd.php:210 apg-rgpd.php:239
+msgid "required"
+msgstr "requerido"
+
+#: includes/formulario.php:42 includes/formulario.php:46
+#: includes/formulario.php:47 includes/admin/funciones-apg.php:49
+msgid "Responsible"
+msgstr "Responsable"
+
+#: includes/admin/funciones-apg.php:105
+msgid "Settings"
+msgstr "Ajustes"
+
+#: includes/admin/funciones-apg.php:105
+msgid "Settings of "
+msgstr "Ajustes de "
+
+#: includes/formulario.php:132
+msgid "Shortcode information"
+msgstr "Información sobre el shortcode"
+
+#: includes/cuadro-informacion.php:39 includes/admin/funciones-apg.php:106
+msgid "Support"
+msgstr "Soporte"
+
+#: includes/admin/funciones-apg.php:106
+msgid "Support of "
+msgstr "Soporte de "
+
+#: includes/formulario.php:141
+msgid ""
+"The <em>class</em> attribute can be used to customize the appearance using "
+"custom CSS."
+msgstr ""
+"El atributo <em>class</em> se puede utilizar para personalizar la apariencia "
+"utilizando CSS personalizado."
+
+#: includes/formulario.php:136
+msgid "The <em>type</em> attribute can be used with these values:"
+msgstr "El atributo <em>type</em> puede utilizarse con estos valores:"
+
+#: includes/formulario.php:134
+#| msgid ""
+#| "This plugin includes the shortcode <code>[rgpd]</code> that allows you to "
+#| "display these texts in any form. You can customize it with the <em>"
+#| "type</em> and <em>class</em> attributes."
+msgid ""
+"This plugin includes the shortcode <code>[apg_rgpd]</code> that allows you "
+"to display these texts in any form. You can customize it with the <em>"
+"type</em> and <em>class</em> attributes."
+msgstr ""
+"Este plugin incluye el shortcode <code>[apg_rgpd]</code> que permite mostrar "
+"estos textos de cualquier formulario. Puedes personalizarlo con los "
+"atributos  <em>type</em> y <em>class</em>."
+
+#: includes/formulario.php:129
+msgid ""
+"This plugin injects custom CSS when adding the legal texts. The following "
+"CSS is injected alongside the text:"
+msgstr ""
+"Este plugin inyecta CSS personalizado al añadir los textos legales. Este es "
+"el CSS que se inyecta junto al texto:"
+
+#: includes/formulario.php:30 includes/formulario.php:34
+#: includes/formulario.php:35
+msgid "Title"
+msgstr "Título"
+
+#: includes/formulario.php:38 includes/formulario.php:39
+msgid "Title description"
+msgstr "Descripción del título"
+
+#: includes/formulario.php:138 includes/formulario.php:139
+msgid "to display this text"
+msgstr "para mostrar este texto"
+
+#: includes/admin/funciones-apg.php:54
+msgid ""
+"To respond to queries or any type of request made by the user through any of "
+"the forms of contact that are made available on the website. Sending "
+"communications of products or services (with your consent)."
+msgstr ""
+"dar respuesta a las consultas o cualquier tipo de petición que sea realizada "
+"por el usuario a través de cualquiera de las formas de contacto que se ponen "
+"a su disposición en la página web. Envío de comunicaciones de productos o "
+"servicios (con su consentimiento)."
+
+#: includes/formulario.php:54 includes/formulario.php:58
+#: includes/formulario.php:59 includes/formulario.php:63
+#: includes/formulario.php:64 includes/formulario.php:68
+#: includes/formulario.php:69 includes/formulario.php:73
+#: includes/formulario.php:74 includes/admin/funciones-apg.php:51
+msgid "Treatment purposes"
+msgstr "Fines del tratamiento"
+
+#: includes/admin/funciones-apg.php:132
+msgid "Unknown rating"
+msgstr "Valoración desconocida"
+
+#: includes/formulario.php:99
+msgid "Validation"
+msgstr "Validación"
+
+#: includes/formulario.php:103 includes/formulario.php:104
+msgid "validation"
+msgstr "validación"
+
+#: includes/formulario.php:35 includes/formulario.php:39
+#: includes/formulario.php:47 includes/formulario.php:59
+#: includes/formulario.php:64 includes/formulario.php:69
+#: includes/formulario.php:74 includes/formulario.php:118
+msgid "Value for "
+msgstr "Valor para "
+
+#: includes/formulario.php:82 includes/formulario.php:96
+#: includes/formulario.php:104 includes/formulario.php:114
+msgid "value for "
+msgstr "valor para"
+
+#: includes/formulario.php:86
+msgid "Value for Treatment purposes description comments"
+msgstr "Valor para la descripción de Fines del tratamiento de los comentarios"
+
+#: includes/admin/funciones-apg.php:58
+msgid "You must accept the Privacy Policy."
+msgstr "Debes aceptar la Política de Privacidad."
+
+#: includes/formulario.php:77 includes/formulario.php:81
+#: includes/formulario.php:82 includes/formulario.php:85
+#: includes/admin/funciones-apg.php:55
+msgid "Your rights"
+msgstr "Derechos que le asisten"
