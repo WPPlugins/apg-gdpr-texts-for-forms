@@ -1,7 +1,7 @@
 <?php
 /*
 Plugin Name: APG GDPR texts for forms
-Version: 0.3
+Version: 0.4
 Plugin URI: https://artprojectgroup.es/plugins-para-wordpress/apg-textos-rgpd-para-formularios
 Description: Add GDPR texts for WordPress and WooCommerce forms.
 Author URI: https://artprojectgroup.es/
@@ -11,70 +11,94 @@ License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Requires at least: 5.0
 Tested up to: 6.9
 WC requires at least: 5.6
-WC tested up to: 9.9
+WC tested up to: 10.3.4
 
 Text Domain: apg-gdpr-texts-for-forms
 Domain Path: /languages
 
-@package APG GDPR texts for forms
+@package APG_GDPR_texts_for_forms
 @category Core
 @author Art Project Group
 */
 
-//Igual no deberías poder abrirme
+// Igual no deberías poder abrirme.
 defined( 'ABSPATH' ) || exit;
 
-//Definimos constantes
+// Definimos constantes.
 define( 'DIRECCION_apg_rgpd', plugin_basename( __FILE__ ) );
-define( 'VERSION_apg_rgpd', '0.3' );
+define( 'VERSION_apg_rgpd', '0.4' );
 
-//Funciones generales de APG
+// Funciones generales de APG.
 include_once( 'includes/admin/funciones-apg.php' );
 
-//Registra las opciones
+/**
+ * Registra la opción de ajustes del plugin en el grupo 'apg_rgpd_settings_group'.
+ *
+ * @return void
+ */
 function apg_rgpd_registra_opciones() {
-    register_setting( 'apg_rgpd_settings_group', 'apggdprtf_options', array(
-        'type' => 'array',
-        'sanitize_callback' => 'apg_rgpd_limpia_opciones'
+    register_setting( 'apg_rgpd_settings_group', 'apg_rgpd', array(
+        'type'              => 'array',
+        'sanitize_callback' => 'apg_rgpd_limpia_opciones',
     ) );
 }
 add_action( 'admin_init', 'apg_rgpd_registra_opciones' );
 
-//Limpia las opciones para las opciones
+/**
+ * Sanitiza en profundidad los campos de opciones.
+ *
+ * @param mixed $campos Valores recibidos desde el formulario de ajustes.
+ * @return array Valores saneados.
+ */
 function apg_rgpd_limpia_opciones( $campos ) {
     return map_deep( $campos, 'sanitize_textarea_field' );
 }
 
-//Inicializa la opción Google Video Sitemap Feed Options en el menú Ajustes
+/**
+ * Añade la página de ajustes del plugin al menú de Administración.
+ *
+ * @return void
+ */
 function apg_rgpd_menu_administrador() {
 	add_options_page( esc_attr__( 'Adaptation to GDPR', 'apg-gdpr-texts-for-forms' ), esc_attr__( 'Adaptation to GDPR', 'apg-gdpr-texts-for-forms' ), 'manage_options', 'apg-gdpr-texts-for-forms', 'apg_rgpd_formulario' );
 }
 add_action( 'admin_menu', 'apg_rgpd_menu_administrador' );
 
-//Pinta el formulario de configuración y guarda los campos
+/**
+ * Carga la plantilla del formulario de ajustes del plugin.
+ *
+ * @return void
+ */
 function apg_rgpd_formulario() {
     include( 'includes/formulario.php' );
 }
 
-//Textos comunes
+/**
+ * Genera el bloque HTML con textos RGPD para formularios.
+ *
+ * @param string $tipo     Tipo de formulario ('comments'|'woocommerce'|'contact').
+ * @param bool   $checkout Si se muestra en contexto de Checkout.
+ * @param string $clase    Clase CSS adicional para el contenedor.
+ * @return string HTML del bloque RGPD.
+ */
 function apg_carga_texto_rgpd( $tipo = 'contact', $checkout = false, $clase = '' ) {
     global $apg_rgpd_settings;
     
-    //Variables
+    // Variables.
     $textos = apg_rgpd_dame_textos();
     
-    //Carga el CSS y JavaScript necesario
+    // Carga el CSS y JavaScript necesario.
     add_action( 'wp_enqueue_scripts', 'apg_rgpd_enqueue_assets' );
     
-    //Clases
+    // Clases.
     $checkout   = ( $checkout ) ? ' checkout' : '';
 	$clase		= ( $clase ) ? " $clase" : '';
 
-    //Texto común
+    // Texto común.
     $rgpd       = '<div class="RGPD' . $clase . '">';
     $rgpd       .= '<p class="datos' . $checkout . '"><strong>' . esc_attr( $textos[ 'titulo' ] ) . ':</strong> ' . esc_attr( $textos[ 'conformidad' ] ) . ': <span>(+)</span></p>';
     $rgpd       .= '<ul class="informacion' . $checkout . '"><li><strong>' . esc_attr( $textos[ 'responsable' ] ) . ': </strong>' . esc_attr( $textos[ 'empresa' ] )  . '.</li>';
-    //Cambia la línea según el tipo de formulario
+    // Cambia la línea según el tipo de formulario.
     if ( $tipo == 'comments' ) {
         $rgpd   .= '<li><strong>' . esc_attr( $textos[ 'fines' ] ) . ': </strong>' . esc_attr( $textos[ 'comentarios' ] ) . '</li>';
     } elseif ( $tipo == 'woocommerce' ) {
@@ -82,7 +106,7 @@ function apg_carga_texto_rgpd( $tipo = 'contact', $checkout = false, $clase = ''
     } elseif ( $tipo == 'contact' ) {
         $rgpd   .= '<li><strong>' . esc_attr( $textos[ 'fines' ] ) . ': </strong>' . esc_attr( $textos[ 'contacto' ] ) . '</li>';
     }
-    //Texto común
+    // Texto común.
     $rgpd       .= '<li><strong>' . esc_attr( $textos[ 'derechos' ] ) . ': </strong>' . apg_rgpd_reemplaza_enlace( esc_attr( $textos[ 'acceso' ] ) ) . '</li></ul>';
 	$rgpd		.= '</div>';
 
@@ -90,42 +114,51 @@ function apg_carga_texto_rgpd( $tipo = 'contact', $checkout = false, $clase = ''
 }
 add_action( 'after_setup_theme', 'apg_carga_texto_rgpd' );
 
-//Añade el enlace a la página de privacidad
+/**
+ * Sustituye el placeholder [privacy_policy] por el enlace a la política de privacidad.
+ *
+ * @param string $texto Texto de entrada que puede contener el marcador.
+ * @return string Texto con el enlace sustituido.
+ */
 function apg_rgpd_reemplaza_enlace( $texto ) {
 	return str_replace( '[privacy_policy]', get_the_privacy_policy_link(), $texto );
 }
 
-//Registra y pone en cola el JavaScript y CSS
+/**
+ * Registra y encola assets (CSS/JS) y añade estilos/scripts en línea para los textos RGPD.
+ *
+ * @return void
+ */
 function apg_rgpd_enqueue_assets() {
     global $apg_rgpd_settings, $apg_rgpd_css;
     
-    //Variables
+    // Variables.
     $textos     = apg_rgpd_dame_textos();
     $cabecera   = "<strong>" . esc_attr( $textos[ 'titulo' ] ) . ":</strong> " . esc_attr( $textos[ 'conformidad' ] ) . ":";
     
-    //Registra el  CSS
+    // Registra el CSS.
     wp_register_style( 'apg-rgpd-style', false, [], VERSION_apg_rgpd );
     
-    //Registra el JavaScript
+    // Registra el JavaScript.
     wp_register_script( 'apg-rgpd-script', false, [ 'jquery' ], VERSION_apg_rgpd, true );
     
-    //Encola
+    // Encola.
     wp_enqueue_style( 'apg-rgpd-style' );
     wp_enqueue_script( 'apg-rgpd-script' );
 
-    //Añade el CSS en línea
-    $apg_rgpd_css   = isset( $apg_rgpd_settings[ 'css' ] ) && ! empty( $apg_rgpd_settings[ 'css' ] ) ? wp_unslash( $apg_rgpd_settings[ 'css' ] ) : wp_unslash( $apg_rgpd_css );
-    wp_add_inline_style( 'apg-rgpd-style', $apg_rgpd_css );
+    // Añade el CSS en línea.
+    //$apg_rgpd_css   = isset( $apg_rgpd_settings[ 'css' ] ) && ! empty( $apg_rgpd_settings[ 'css' ] ) ? wp_unslash( $apg_rgpd_settings[ 'css' ] ) : wp_unslash( $apg_rgpd_css );
+    wp_add_inline_style( 'apg-rgpd-style', wp_unslash( $apg_rgpd_css ) );
     
-    //Añade el JavaScript en línea
+    // Añade el JavaScript en línea.
     $js     = "
-    //RGPD en los formularios
+    // RGPD en los formularios.
     jQuery(document).ready(function($) {
         $('.RGPD p.datos').off('click').on('click', function() {
-            //General
+            // General.
             $(this).next('.RGPD ul.informacion').toggle();
             $(this).html($(this).next('.RGPD ul.informacion').is(':visible') || $(this).parent().next('.RGPD ul.informacion').is(':visible') ? '{$cabecera} <span>(-)</span>' : '{$cabecera} <span>(+)</span>');
-            //Comentarios y valoraciones de productos
+            // Comentarios y valoraciones de productos.
             $(this).parent().next('.RGPD ul.informacion').toggle();
         });
     });
@@ -133,9 +166,14 @@ function apg_rgpd_enqueue_assets() {
     wp_add_inline_script( 'apg-rgpd-script', $js );
 }
 
-//Añade la Política de privacidad en los comentarios
+/**
+ * Guarda en un transitorio semanal el HTML del formulario de Jetpack para reutilizarlo.
+ *
+ * @param string $jetpack Marcup original de Jetpack.
+ * @return void
+ */
 function apg_rgpd_sobrescribiendo_jetpack( $jetpack ) {
-    //Genera un temporal semanal
+    // Genera un temporal semanal.
     if ( get_transient( 'apg_rgpd_jetpack' ) === false ) {
         set_transient( 'apg_rgpd_jetpack', $jetpack, WEEK_IN_SECONDS );           
     }
@@ -144,9 +182,14 @@ function apg_rgpd_sobrescribiendo_jetpack( $jetpack ) {
 }
 add_filter( 'jetpack_comment_subscription_form', 'apg_rgpd_sobrescribiendo_jetpack' );
 
-//Añade el campo de aceptación en el formulario de comentarios
+/**
+ * Inserta textos y checkbox de privacidad en el formulario de comentarios.
+ *
+ * @param string $boton HTML del botón de enviar del formulario.
+ * @return string HTML de campos de privacidad seguido del botón original.
+ */
 function apg_rgpd_campos_comentarios( $boton ) {
-    //Variables
+    // Variables.
     $textos = apg_rgpd_dame_textos();
 	
     $campos = get_transient( 'apg_rgpd_jetpack' );
@@ -159,9 +202,13 @@ function apg_rgpd_campos_comentarios( $boton ) {
 }
 add_filter( 'comment_form_submit_field', 'apg_rgpd_campos_comentarios' );
 
-//Validación de la aceptación en el comentario
+/**
+ * Valida que el usuario haya aceptado la política de privacidad en comentarios.
+ *
+ * @return void
+ */
 function apg_valida_comentario() {
-    //Variables
+    // Variables.
     $textos = apg_rgpd_dame_textos();
 	
     // phpcs:ignore WordPress.Security.NonceVerification.Missing -- No se puede usar nonce en este contexto controlado
@@ -181,10 +228,14 @@ add_action( 'pre_comment_on_post', 'apg_valida_comentario', 10 );
 /*
 WooCommerce
 */
-//¿Está activo WooCommerce?
+// ¿Está activo WooCommerce?
 include_once( ABSPATH . 'wp-admin/includes/plugin.php' );
 if ( is_plugin_active( 'woocommerce/woocommerce.php' ) || ( is_multisite() && is_network_only_plugin( 'woocommerce/woocommerce.php' ) ) ) {
-    //Añade compatibilidad con HPOS y con el editor de bloques
+    /**
+     * Declara compatibilidad con HPOS y bloques de carrito/checkout.
+     *
+     * @return void
+     */
     add_action( 'before_woocommerce_init', function() {
         if ( class_exists( '\Automattic\WooCommerce\Utilities\FeaturesUtil' ) ) {
             \Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', __FILE__, true );
@@ -192,9 +243,13 @@ if ( is_plugin_active( 'woocommerce/woocommerce.php' ) || ( is_multisite() && is
         }
     } );
 
-    //Política de privacidad en registro
+    /**
+     * Añade el bloque de textos RGPD y checkbox en el registro de WooCommerce.
+     *
+     * @return void
+     */
     function apg_rgpd_registro_woocommerce() {
-        //Variables
+        // Variables.
         $textos = apg_rgpd_dame_textos();
 
         echo wp_kses_post( apg_carga_texto_rgpd( 'woocommerce' ) ) .
@@ -206,9 +261,16 @@ if ( is_plugin_active( 'woocommerce/woocommerce.php' ) || ( is_multisite() && is
     }
     add_action( 'woocommerce_register_form', 'apg_rgpd_registro_woocommerce', 30 );
 
-    //Validación de la aceptación en el registro
+    /**
+     * Valida la aceptación de privacidad en el registro de WooCommerce.
+     *
+     * @param WP_Error|string $validation_errors Errores previos o cadena vacía.
+     * @param string          $username          Nombre de usuario propuesto.
+     * @param string          $email             Email del usuario.
+     * @return WP_Error Errores de validación (puede estar vacío).
+     */
     function apg_rgpd_valida_registro( $validation_errors, $username, $email ) {
-        //Variables
+        // Variables.
         $textos = apg_rgpd_dame_textos();
 
         // phpcs:ignore WordPress.Security.NonceVerification.Missing -- No se puede usar nonce en este contexto controlado
@@ -220,9 +282,13 @@ if ( is_plugin_active( 'woocommerce/woocommerce.php' ) || ( is_multisite() && is
     }
     add_filter( 'woocommerce_registration_errors', 'apg_rgpd_valida_registro', 10, 3 );
 
-    //Política de privacidad en checkout
+    /**
+     * Inserta textos y checkbox de privacidad en el checkout de WooCommerce (shortcode clásico).
+     *
+     * @return void
+     */
     function apg_rgpd_checkout() {
-        //Variables
+        // Variables.
         $textos = apg_rgpd_dame_textos();
 
         echo wp_kses_post( apg_carga_texto_rgpd( 'woocommerce', true ) ) .
@@ -237,9 +303,13 @@ if ( is_plugin_active( 'woocommerce/woocommerce.php' ) || ( is_multisite() && is
     }
     add_action( 'woocommerce_checkout_after_terms_and_conditions', 'apg_rgpd_checkout' );
 
-    //Validación de la aceptación en el checkout
+    /**
+     * Valida la aceptación de privacidad en el checkout clásico de WooCommerce.
+     *
+     * @return void
+     */
     function apg_rgpd_valida_checkout() {
-        //Variables
+        // Variables.
         $textos = apg_rgpd_dame_textos();
 
         // phpcs:ignore WordPress.Security.NonceVerification.Missing -- No se puede usar nonce en este contexto controlado
@@ -249,25 +319,29 @@ if ( is_plugin_active( 'woocommerce/woocommerce.php' ) || ( is_multisite() && is
     }
     add_action( 'woocommerce_checkout_process', 'apg_rgpd_valida_checkout' );
 
-    //Registra y pone en cola el JavaScript para Finalizar compra
+    /**
+     * Encola el script que gestiona el despliegue del bloque RGPD en Finalizar compra clásico.
+     *
+     * @return void
+     */
     function apg_rgpd_enqueue_checkout_script() {        
         if ( is_checkout() ) {
-            //Variables
+            // Variables.
             $textos     = apg_rgpd_dame_textos();
             $cabecera   = "<strong>" . esc_attr( $textos[ 'titulo' ] ) . ":</strong> " . esc_attr( $textos[ 'conformidad' ] ) . ":";
 
-            //Registra el JavaScript
+            // Registra el JavaScript.
             wp_register_script( 'apg-rgpd-script-checkout', false, [ 'jquery' ], VERSION_apg_rgpd, true );
 
-            //Añade el JavaScript en línea
+            // Añade el JavaScript en línea.
             $js = "
-            //RGPD en Finalizar Compra
+            // RGPD en Finalizar compra.
             function apg_rgpd_init_checkout() {
-                jQuery(document.body).on('updated_checkout', function() { //Re-inicializa después de recarga AJAX
+                jQuery(document.body).on('updated_checkout', function() { // Re-inicializa después de recarga AJAX.
                     apg_rgpd_bind_events();
                 });
 
-                //Inicializa en carga normal
+                // Inicializa en carga normal.
                 apg_rgpd_bind_events();
             }
             
@@ -282,19 +356,23 @@ if ( is_plugin_active( 'woocommerce/woocommerce.php' ) || ( is_multisite() && is
             ";
             wp_add_inline_script( 'apg-rgpd-script-checkout', $js );
 
-            //Encola el JavaScript en Finalizar compra
+            // Encola el JavaScript en Finalizar compra.
             wp_enqueue_script( 'apg-rgpd-script-checkout' );
         }
     }
     add_action( 'wp_enqueue_scripts', 'apg_rgpd_enqueue_checkout_script' );
 
-    //Formulario de bloques
+    /**
+     * Encola y localiza el script para el checkout basado en bloques de WooCommerce.
+     *
+     * @return void
+     */
     function apg_rgpd_checkout_block() {
         if ( is_checkout() ) {
-            //Variables
+            // Variables.
             $textos     = apg_rgpd_dame_textos();
 
-            //Registra el JavaScript
+            // Registra el JavaScript.
             wp_register_script( 'apg-rgpd-script-blocks', plugin_dir_url( DIRECCION_apg_rgpd ) . 'assets/js/rgpd.js', [ 'jquery', 'wc-blocks-checkout' ], VERSION_apg_rgpd, true );
             
             $checkbox   = apg_carga_texto_rgpd( 'woocommerce', true ) .
@@ -305,13 +383,13 @@ if ( is_plugin_active( 'woocommerce/woocommerce.php' ) || ( is_multisite() && is
                 </label>
             </div>';
             
-            //Pasa el contenido del checkout
-            wp_localize_script( 'apg-rgpd-script-blocks', 'apg_rgpd', [ 
+            // Pasa el contenido del checkout.
+            wp_localize_script( 'apg-rgpd-script-blocks', 'apg_rgpd', [
                 'html'      => $checkbox,
                 'cabecera'  => "<strong>" . esc_attr( $textos[ 'titulo' ] ) . ":</strong> " . esc_attr( $textos[ 'conformidad' ] ) . ":"
             ] );
             
-            //Encola el JavaScript en Bloque Finalizar compra
+            // Encola el JavaScript en Bloque Finalizar compra.
             wp_enqueue_script( 'apg-rgpd-script-blocks' );
         }
     }
@@ -322,13 +400,17 @@ if ( is_plugin_active( 'woocommerce/woocommerce.php' ) || ( is_multisite() && is
     } );
 }
 
-//Borrar cuenta en Mi cuenta
+/**
+ * Muestra el botón de borrado de cuenta para clientes (no administradores).
+ *
+ * @return void
+ */
 function apg_rgpd_boton_borra_cuenta() {
-    //Variables
+    // Variables.
     $textos = apg_rgpd_dame_textos();
 	
     if ( ! current_user_can( 'manage_options' ) ) {
-        //Carga el JavaScript sólo si no se ha cargado antes
+        // Carga el JavaScript sólo si no se ha cargado antes.
         if ( ! wp_script_is( 'apg-rgpd-cuenta', 'enqueued' ) ) {
             apg_rgpd_enqueue_cuenta_script( $textos );
         }
@@ -342,14 +424,19 @@ function apg_rgpd_boton_borra_cuenta() {
 }
 add_action( 'woocommerce_edit_account_form_end', 'apg_rgpd_boton_borra_cuenta', 10 );
 
-//Registra y pone en cola el JavaScript para Borrar cuenta
+/**
+ * Encola el script que confirma el borrado de cuenta en la página de Mi cuenta.
+ *
+ * @param array $textos Conjunto de textos del plugin.
+ * @return void
+ */
 function apg_rgpd_enqueue_cuenta_script( $textos ) {
-    //Registra el JavaScript
+    // Registra el JavaScript.
     wp_register_script( 'apg-rgpd-cuenta', false, [ 'jquery' ], VERSION_apg_rgpd, true );
 
-    //Añade el JavaScript en línea
+    // Añade el JavaScript en línea.
     $js = "
-    //Borrar cuenta
+    // Borrar cuenta.
     jQuery(document).ready(function($) {
         $('a.borrar-cuenta').on('click', function(e) {
             if (!confirm('" . esc_js( $textos[ 'seguro' ] ) . "')) {
@@ -360,11 +447,15 @@ function apg_rgpd_enqueue_cuenta_script( $textos ) {
     ";
     wp_add_inline_script( 'apg-rgpd-cuenta', $js );
 
-    //Encola
+    // Encola.
     wp_enqueue_script( 'apg-rgpd-cuenta' );
 }
 
-//Borra la cuenta del usuario
+/**
+ * Borra la cuenta del usuario actual si supera validaciones y nonce.
+ *
+ * @return void
+ */
 function apg_rgpd_borra_cuenta() {
     if ( ! current_user_can( 'manage_options' ) ) {
         if ( check_admin_referer( 'wc_delete_user' ) ) {
@@ -382,7 +473,12 @@ function apg_rgpd_borra_cuenta() {
 }
 add_action( 'woocommerce_api_' . strtolower( 'wc-delete-account' ), 'apg_rgpd_borra_cuenta' );
 
-//Shortcode
+/**
+ * Shortcode [apg_rgpd] que renderiza el bloque de textos RGPD.
+ *
+ * @param array $atributos Atributos del shortcode: 'type' y 'class'.
+ * @return string HTML del bloque RGPD.
+ */
 function apg_rgpd_shortcode( $atributos ) {
     $atributos  = shortcode_atts( [
 		'type'    => 'contact',
@@ -393,17 +489,26 @@ function apg_rgpd_shortcode( $atributos ) {
 }
 add_shortcode( 'apg_rgpd', 'apg_rgpd_shortcode' );
 
-//Hack para Contact Form 7
+// Hack para Contact Form 7.
 add_filter( 'wpcf7_form_elements', 'do_shortcode' );
 
-//Eliminamos todo rastro del plugin al desinstalarlo
+/**
+ * Registra el hook de desinstalación del plugin en la activación.
+ *
+ * @return void
+ */
 function apg_rgpd_instalar() {
 	register_uninstall_hook( __FILE__, 'apg_rgpd_desinstalar' );
 }
 register_activation_hook( __FILE__, 'apg_rgpd_instalar' );
 
+/**
+ * Limpia transitorios y borra la opción persistida del plugin.
+ *
+ * @return void
+ */
 function apg_rgpd_desinstalar() {
-	delete_transient( 'apg_rgpd_plugin' );
+    delete_transient( 'apg_rgpd_plugin' );
     delete_option( 'apg_rgpd' );
 }
 register_uninstall_hook( __FILE__, 'apg_rgpd_desinstalar' );

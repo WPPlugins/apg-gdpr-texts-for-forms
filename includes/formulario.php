@@ -1,16 +1,30 @@
 <?php
-//Igual no deberías poder abrirme
+/**
+ * Admin settings form for APG GDPR Texts for Forms.
+ *
+ * Renders settings fields and persists options under 'apg_rgpd'.
+ *
+ * @package APG_GDPR_texts_for_forms
+ */
+
+// Igual no deberías poder abrirme.
 defined( 'ABSPATH' ) || exit;
 
 global $apg_rgpd_settings, $apg_rgpd_css;
+/** @var array<string, mixed> $apg_rgpd_settings Global plugin settings cargadas desde la opción 'apg_rgpd'. */
+/** @var string $apg_rgpd_css CSS personalizado inyectado junto a los textos. */
 
-//Redirecciona a Privacidad si no está bien configurada la página
+// Redirecciona a Privacidad si no está bien configurada la página.
 if ( empty( get_privacy_policy_url() ) ) {
     wp_safe_redirect( esc_url( admin_url( 'options-privacy.php' ) ) );
     exit;
 }
 
-//Variables
+// Variables.
+/** @var array<string, string> $textos Conjunto de textos por defecto. */
+/** @var array{plugin:string, plugin_url:string} $apg_rgpd Metadatos del plugin usados en la UI de admin. */
+/** @var string $comments Texto por defecto para comentarios, resuelto desde ajustes o valores por defecto. */
+/** @var string $woocommerce Texto por defecto para WooCommerce, resuelto desde ajustes o valores por defecto. */
 $textos         = apg_rgpd_dame_textos();
 $apg_rgpd       = apg_rgpd_textos();
 $comments       = ( isset( $apg_rgpd_settings[ 'comentarios' ] ) && !empty( $apg_rgpd_settings[ 'comentarios' ] ) ? esc_attr( $apg_rgpd_settings[ 'comentarios' ] ) : esc_attr( $textos[ 'comentarios' ] ) );
@@ -20,7 +34,7 @@ $tab = 1;
 <div class="wrap woocommerce">
 	<h2>
 		<?php
-		/* translators: Plugin name. */
+		// translators: Plugin name.
 		echo sprintf( esc_html__( 'Options for %s.', 'apg-gdpr-texts-for-forms' ), esc_html( $apg_rgpd[ 'plugin' ] ) );
 		?>
 	</h2>
@@ -183,7 +197,7 @@ $tab = 1;
 		</h2>
 		<div class="shortcode-desciption">
 			<p> <?php echo esc_html_e( 'This plugin injects custom CSS when adding the legal texts. The following CSS is injected alongside the text:', 'apg-gdpr-texts-for-forms' ); ?> </p>
-			<pre style="background:#f8f8f8;border:1px solid #ccc;padding:12px;max-width:250px;"><?php echo ( isset( $apg_rgpd_settings[ 'css' ] ) && ! empty( $apg_rgpd_settings[ 'css' ] ) ? esc_textarea( wp_unslash( $apg_rgpd_settings[ 'css' ] ) ) : esc_textarea( wp_unslash( $apg_rgpd_css ) ) ); ?></pre>
+			<pre style="background:#f8f8f8;border:1px solid #ccc;padding:12px;max-width:250px;"><?php echo esc_textarea( wp_unslash( $apg_rgpd_css ) ); //( isset( $apg_rgpd_settings[ 'css' ] ) && ! empty( $apg_rgpd_settings[ 'css' ] ) ? esc_textarea( wp_unslash( $apg_rgpd_settings[ 'css' ] ) ) : esc_textarea( wp_unslash( $apg_rgpd_css ) ) ) ?></pre>
 		</div>
 		<h2 class="title">
 			<?php esc_html_e( 'Shortcode information', 'apg-gdpr-texts-for-forms' ); ?>

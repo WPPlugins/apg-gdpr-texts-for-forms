@@ -1,4 +1,15 @@
-<?php defined( 'ABSPATH' ) || exit; ?>
+<?php
+/**
+ * Information box for APG GDPR texts for forms.
+ *
+ * Muestra enlaces de donación, redes sociales, soporte y valoración del plugin.
+ *
+ * @package APG_GDPR_texts_for_forms
+ */
+
+// Evita el acceso directo al archivo.
+defined( 'ABSPATH' ) || exit;
+?>
 <div class="informacion">
 	<div class="fila">
 		<div class="columna">

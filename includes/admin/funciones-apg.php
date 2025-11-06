@@ -1,8 +1,16 @@
 <?php
-//Igual no deberías poder abrirme
+/**
+ * Core admin functions for APG GDPR texts for forms.
+ *
+ * Contiene las funciones auxiliares para cargar textos, estilos, enlaces y validaciones del plugin.
+ *
+ * @package APG_GDPR_texts_for_forms
+ */
+
+// Igual no deberías poder abrirme.
 defined( 'ABSPATH' ) || exit;
 
-//CSS predeterminado
+// CSS predeterminado.
 $apg_rgpd_css   = '
 /* APG GDPR texts for forms */
 .RGPD li {
@@ -19,10 +27,14 @@ $apg_rgpd_css   = '
 }
 ';
 
-//Configuración del plugin
+// Configuración del plugin.
 $apg_rgpd_settings  = get_option( 'apg_rgpd' );
 
-//Definimos las variables
+/**
+ * Devuelve los datos básicos del plugin (nombre, URLs, soporte).
+ *
+ * @return array Datos del plugin.
+ */
 function apg_rgpd_textos() {
     return [ 	
         'plugin' 		=> esc_attr__( 'APG GDPR texts for forms', 'apg-gdpr-texts-for-forms' ), 
@@ -35,7 +47,12 @@ function apg_rgpd_textos() {
     ];    
 }
 
-//Textos predeterminados
+/**
+ * Devuelve los textos por defecto o los configurados por el usuario para el bloque RGPD.
+ *
+ * @global array $apg_rgpd_settings Configuración almacenada del plugin.
+ * @return array Lista de textos traducibles para los diferentes contextos (comentarios, woocommerce, contacto, etc.).
+ */
 function apg_rgpd_dame_textos() {
     global $apg_rgpd_settings;
     
@@ -57,10 +74,14 @@ function apg_rgpd_dame_textos() {
     ];
 }
 
-//Muestra mensaje de error si no existe la página de privacidad
+/**
+ * Muestra un aviso de error si no se ha configurado la página de privacidad.
+ *
+ * @return void
+ */
 function apg_rgpd_requiere_pagina() {
 	if ( empty( get_privacy_policy_url() ) ) {
-        //Variables
+        // Variables.
         $apg_rgpd   = apg_rgpd_textos();
 
         echo '<div class="notice notice-error is-dismissible" id="wc-apg-nifcifnie-field"><h3>' . esc_attr( $apg_rgpd[ 'plugin' ] ) . '</h3><h4>';
@@ -71,9 +92,15 @@ function apg_rgpd_requiere_pagina() {
 }
 add_action( 'admin_notices', 'apg_rgpd_requiere_pagina' );
 
-//Enlaces adicionales personalizados
+/**
+ * Añade enlaces personalizados (donación, redes, soporte) en la fila del plugin en la lista de plugins.
+ *
+ * @param array  $enlaces Enlaces existentes del plugin.
+ * @param string $archivo Archivo base del plugin.
+ * @return array Enlaces actualizados.
+ */
 function apg_rgpd_enlaces( $enlaces, $archivo ) {
-    //Variables
+    // Variables.
     $apg_rgpd   = apg_rgpd_textos();
 
 	if ( $archivo == DIRECCION_apg_rgpd ) {
@@ -90,9 +117,14 @@ function apg_rgpd_enlaces( $enlaces, $archivo ) {
 }
 add_filter( 'plugin_row_meta', 'apg_rgpd_enlaces', 10, 2 );
 
-//Añade el botón de configuración
+/**
+ * Añade enlaces directos a Ajustes y Soporte en la página de plugins.
+ *
+ * @param array $enlaces Enlaces actuales.
+ * @return array Enlaces con los accesos añadidos.
+ */
 function apg_rgpd_enlace_de_ajustes( $enlaces ) { 
-    //Variables
+    // Variables.
     $apg_rgpd   = apg_rgpd_textos();
 
 	$enlaces_de_ajustes = [
@@ -108,9 +140,14 @@ function apg_rgpd_enlace_de_ajustes( $enlaces ) {
 $plugin = DIRECCION_apg_rgpd; 
 add_filter( "plugin_action_links_$plugin", 'apg_rgpd_enlace_de_ajustes' );
 
-//Obtiene toda la información sobre el plugin
+/**
+ * Recupera información del plugin desde la API de WordPress.org, incluyendo valoración y número de votos.
+ *
+ * @param string $nombre Slug del plugin en WordPress.org.
+ * @return string HTML con las estrellas de valoración.
+ */
 function apg_rgpd_plugin( $nombre ) {
-    //Variables
+    // Variables.
     $apg_rgpd   = apg_rgpd_textos();
 
 	$respuesta	= get_transient( 'apg_rgpd_plugin' );
@@ -138,17 +175,21 @@ function apg_rgpd_plugin( $nombre ) {
 	return '<a title="' . sprintf( esc_attr__( 'Please, rate %s:', 'apg-gdpr-texts-for-forms' ), $apg_rgpd[ 'plugin' ] ) . '" href="' . $apg_rgpd[ 'puntuacion' ] . '?rate=5#postform" class="estrellas">' . $estrellas . '</a>';
 }
 
-//Hoja de estilo
+/**
+ * Encola la hoja de estilo y habilita el editor de código CSS en la página de ajustes del plugin.
+ *
+ * @return void
+ */
 function apg_rgpd_estilo() {
     if ( isset( $_SERVER[ 'REQUEST_URI' ] ) ) {
         $request_uri = sanitize_text_field( wp_unslash( $_SERVER[ 'REQUEST_URI' ] ) );
 
         if ( strpos( $request_uri, 'apg-gdpr-texts-for-forms' ) !== false || strpos( $request_uri, 'plugins.php' ) !== false ) {
-            wp_register_style( 'apg_rgpd_hoja_de_estilo', plugins_url( 'assets/css/style.css', DIRECCION_apg_rgpd ), [], VERSION_apg_rgpd ); //Carga la hoja de estilo
-            wp_enqueue_style( 'apg_rgpd_hoja_de_estilo' ); //Carga la hoja de estilo global
+            wp_register_style( 'apg_rgpd_hoja_de_estilo', plugins_url( 'assets/css/style.css', DIRECCION_apg_rgpd ), [], VERSION_apg_rgpd ); // Carga la hoja de estilo.
+            wp_enqueue_style( 'apg_rgpd_hoja_de_estilo' ); // Carga la hoja de estilo global.
         }
         
-        if ( strpos( $request_uri, 'apg-gdpr-texts-for-forms' ) !== false ) { //Añade el editor de código CSS
+        if ( strpos( $request_uri, 'apg-gdpr-texts-for-forms' ) !== false ) { // Añade el editor de código CSS.
             $configuracion  = wp_enqueue_code_editor( [ 'type' => 'text/css' ] );
             if ( false === $configuracion ) {
                 return;
@@ -161,5 +202,3 @@ function apg_rgpd_estilo() {
     }
 }
 add_action( 'admin_enqueue_scripts', 'apg_rgpd_estilo' );
-
-
