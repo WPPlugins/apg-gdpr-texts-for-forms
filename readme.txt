@@ -3,11 +3,11 @@ Contributors: artprojectgroup
 Tags: woocommerce, gdpr, contact form 7
 Requires at least: 5.0
 Tested up to: 6.9
-Stable tag: 0.4
+Stable tag: 0.5
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 WC requires at least: 5.6
-WC tested up to: 10.3.4
+WC tested up to: 10.4.0
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -24,6 +24,7 @@ Add GDPR texts for WordPress and WooCommerce forms.
 * Fully compatible with Contact Form 7.
 * Fully compatible with WooCommerce.
 * Fully compatible with the Checkout block of the WordPress block editor.
+* Fully compatible with WPML.
 * Adds the legal texts in the WooCommerce registration form.
 * Adds the legal texts in the WooCommerce product rating form.
 * Adds the legal texts in the WooCommerce checkout form.
@@ -74,6 +75,8 @@ The configuration is very simple since you will only have to customize the prede
 7. Screenshot of WooCommerce product review form.
 
 == Changelog ==
+= 0.5 =
+* Added full compatibility with WPML.
 = 0.4 =
 * Minor bug fixes.
 = 0.3 =
@@ -87,8 +90,8 @@ The configuration is very simple since you will only have to customize the prede
 * Initial version.
 
 == Upgrade Notice ==
-= 0.4 =
-* Minor bug fixes.
+= 0.5 =
+* Added full compatibility with WPML.
 
 == Translations ==
 * *English*: by [**Art Project Group**](https://artprojectgroup.es/) (default language).

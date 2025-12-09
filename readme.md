@@ -7,7 +7,7 @@ Requires at least: 5.0
 
 Tested up to: 6.9
 
-Stable tag: 0.4
+Stable tag: 0.5
 
 License: GNU General Public License v2 or later
 
@@ -15,7 +15,7 @@ License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 WC requires at least: 5.6
 
-WC tested up to: 10.3.4
+WC tested up to: 10.4.0
 
 License: GNU General Public License v2 or later
 
@@ -34,6 +34,7 @@ Añade los textos RGPD en los formularios de WordPress y WooCommerce.
 * Totalmente compatible con Contact Form 7.
 * Totalmente compatible con WooCommerce.
 * Totalmente compatible con el bloque Finalizar compra del editor de bloques de WordPress.
+* Totalmente compatible con WPML.
 * Añade los textos legales en el formulario de registro de WooCommerce.
 * Añade los textos legales en el formulario de valoración de producto de WooCommerce.
 * Añade los textos legales en el formulario de Finalizar compra de WooCommerce.
@@ -75,6 +76,9 @@ Recuerda que puedes encontrar más [plugins para WordPress](https://artprojectgr
 La configuración es muy sencilla ya que sólo tendrás que personalizar los textos que el plugin trae preestablecidos.
 
 ## Changelog
+### 0.5
+* Añadida compatibilidad completa con WPML.
+
 ### 0.4
 * Corrección de pequeños errores.
 

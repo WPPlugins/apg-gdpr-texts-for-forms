@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<wpml-config>
+	<admin-texts>
+		<key name="apg_rgpd">
+			<key name="titulo" />
+			<key name="conformidad" />
+			<key name="responsable" />
+			<key name="empresa" />
+			<key name="fines" />
+			<key name="comentarios" />
+			<key name="woocommerce" />
+			<key name="contacto" />
+			<key name="derechos" />
+			<key name="acceso" />
+			<key name="checkbox" />
+			<key name="validacion" />
+			<key name="cuenta" />
+			<key name="seguro" />
+		</key>
+	</admin-texts>
+</wpml-config>

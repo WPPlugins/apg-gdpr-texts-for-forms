@@ -31,6 +31,21 @@ $apg_rgpd_css   = '
 $apg_rgpd_settings  = get_option( 'apg_rgpd' );
 
 /**
+ * Devuelve una versión traducida de un valor guardado en opciones a través de WPML.
+ *
+ * @param string $valor Valor original almacenado.
+ * @param string $clave Clave dentro de la opción 'apg_rgpd'.
+ * @return string Valor traducido si existe, o el original.
+ */
+function apg_rgpd_traducir_opcion( $valor, $clave ) {
+	// WPML registra las cadenas de opciones en el dominio admin_texts_{option}.
+	$nombre = "[apg_rgpd]{$clave}";
+
+	// Si WPML no está activo, apply_filters devolverá el mismo valor.
+	return apply_filters( 'wpml_translate_single_string', $valor, 'admin_texts_apg_rgpd', $nombre );
+}
+
+/**
  * Devuelve los datos básicos del plugin (nombre, URLs, soporte).
  *
  * @return array Datos del plugin.
@@ -56,21 +71,28 @@ function apg_rgpd_textos() {
 function apg_rgpd_dame_textos() {
     global $apg_rgpd_settings;
     
+    // Resolver valor guardado o fallback y traducirlo si WPML tiene una versión.
+    $valor = static function( $clave, $fallback ) use ( $apg_rgpd_settings ) {
+        $guardado = isset( $apg_rgpd_settings[ $clave ] ) ? $apg_rgpd_settings[ $clave ] : $fallback;
+
+        return apg_rgpd_traducir_opcion( $guardado, $clave );
+    };
+
     return [
-        'titulo'        => ( isset( $apg_rgpd_settings[ 'titulo' ] ) ) ? esc_attr( $apg_rgpd_settings[ 'titulo' ] ) : esc_attr__( 'DATA PROTECTION', 'apg-gdpr-texts-for-forms' ),
-        'conformidad'   => ( isset( $apg_rgpd_settings[ 'conformidad' ] ) ) ? esc_attr( $apg_rgpd_settings[ 'conformidad' ] ) : esc_attr__( 'In accordance with data protection regulations, we provide you with the following processing information', 'apg-gdpr-texts-for-forms' ),
-        'responsable'   => ( isset( $apg_rgpd_settings[ 'responsable' ] ) ) ? esc_attr( $apg_rgpd_settings[ 'responsable' ] ) : esc_attr__( 'Responsible', 'apg-gdpr-texts-for-forms' ),
-        'empresa'       => ( isset( $apg_rgpd_settings[ 'empresa' ] ) ) ? esc_attr( $apg_rgpd_settings[ 'empresa' ] ) : get_bloginfo( 'name' ),
-        'fines'         => ( isset( $apg_rgpd_settings[ 'fines' ] ) ) ? esc_attr( $apg_rgpd_settings[ 'fines' ] ) : esc_attr__( 'Treatment purposes', 'apg-gdpr-texts-for-forms' ),
-        'comentarios'   => ( isset( $apg_rgpd_settings[ 'comentarios' ] ) ) ? esc_attr( $apg_rgpd_settings[ 'comentarios' ] ) : esc_attr__( 'blog subscription management and comment moderation.', 'apg-gdpr-texts-for-forms' ),
-        'woocommerce'   => ( isset( $apg_rgpd_settings[ 'woocommerce' ] ) ) ? esc_attr( $apg_rgpd_settings[ 'woocommerce' ] ) : esc_attr__( 'order processing or service activation, as well as related information.', 'apg-gdpr-texts-for-forms' ),
-        'contacto'      => ( isset( $apg_rgpd_settings[ 'contacto' ] ) ) ? esc_attr( $apg_rgpd_settings[ 'contacto' ] ) : esc_attr__( 'To respond to queries or any type of request made by the user through any of the forms of contact that are made available on the website. Sending communications of products or services (with your consent).', 'apg-gdpr-texts-for-forms' ),
-        'derechos'      => ( isset( $apg_rgpd_settings[ 'derechos' ] ) ) ? esc_attr( $apg_rgpd_settings[ 'derechos' ] ) : esc_attr__( 'Your rights', 'apg-gdpr-texts-for-forms' ),
-        'acceso'        => ( isset( $apg_rgpd_settings[ 'acceso' ] ) ) ? esc_attr( $apg_rgpd_settings[ 'acceso' ] ) : /* translators: Privacy Policy. */ sprintf( esc_attr__( 'access, rectification, portability, deletion, limitation and opposition. More information about the treatment in the %s.', 'apg-gdpr-texts-for-forms' ), '[privacy_policy]' ),
-        'checkbox'		=> ( isset( $apg_rgpd_settings[ 'checkbox' ] ) ) ? esc_attr( $apg_rgpd_settings[ 'checkbox' ] ) : esc_attr__( 'I accept the processing of my data for the purposes described.', 'apg-gdpr-texts-for-forms' ),
-        'validacion'	=> ( isset( $apg_rgpd_settings[ 'validacion' ] ) ) ? esc_attr( $apg_rgpd_settings[ 'validacion' ] ) : esc_attr__( 'You must accept the Privacy Policy.', 'apg-gdpr-texts-for-forms' ),
-        'cuenta'		=> ( isset( $apg_rgpd_settings[ 'cuenta' ] ) ) ? esc_attr( $apg_rgpd_settings[ 'cuenta' ] ) : esc_attr__( 'Delete account', 'apg-gdpr-texts-for-forms' ),
-        'seguro'		=> ( isset( $apg_rgpd_settings[ 'seguro' ] ) ) ? esc_attr( $apg_rgpd_settings[ 'seguro' ] ) : esc_attr__( 'Are you sure you want to delete your account? Remember that this action is irreversible.', 'apg-gdpr-texts-for-forms' ),
+        'titulo'        => esc_attr( $valor( 'titulo', esc_attr__( 'DATA PROTECTION', 'apg-gdpr-texts-for-forms' ) ) ),
+        'conformidad'   => esc_attr( $valor( 'conformidad', esc_attr__( 'In accordance with data protection regulations, we provide you with the following processing information', 'apg-gdpr-texts-for-forms' ) ) ),
+        'responsable'   => esc_attr( $valor( 'responsable', esc_attr__( 'Responsible', 'apg-gdpr-texts-for-forms' ) ) ),
+        'empresa'       => esc_attr( $valor( 'empresa', get_bloginfo( 'name' ) ) ),
+        'fines'         => esc_attr( $valor( 'fines', esc_attr__( 'Treatment purposes', 'apg-gdpr-texts-for-forms' ) ) ),
+        'comentarios'   => esc_attr( $valor( 'comentarios', esc_attr__( 'blog subscription management and comment moderation.', 'apg-gdpr-texts-for-forms' ) ) ),
+        'woocommerce'   => esc_attr( $valor( 'woocommerce', esc_attr__( 'order processing or service activation, as well as related information.', 'apg-gdpr-texts-for-forms' ) ) ),
+        'contacto'      => esc_attr( $valor( 'contacto', esc_attr__( 'To respond to queries or any type of request made by the user through any of the forms of contact that are made available on the website. Sending communications of products or services (with your consent).', 'apg-gdpr-texts-for-forms' ) ) ),
+        'derechos'      => esc_attr( $valor( 'derechos', esc_attr__( 'Your rights', 'apg-gdpr-texts-for-forms' ) ) ),
+        'acceso'        => esc_attr( $valor( 'acceso', /* translators: Privacy Policy. */ sprintf( esc_attr__( 'access, rectification, portability, deletion, limitation and opposition. More information about the treatment in the %s.', 'apg-gdpr-texts-for-forms' ), '[privacy_policy]' ) ) ),
+        'checkbox'		=> esc_attr( $valor( 'checkbox', esc_attr__( 'I accept the processing of my data for the purposes described.', 'apg-gdpr-texts-for-forms' ) ) ),
+        'validacion'	=> esc_attr( $valor( 'validacion', esc_attr__( 'You must accept the Privacy Policy.', 'apg-gdpr-texts-for-forms' ) ) ),
+        'cuenta'		=> esc_attr( $valor( 'cuenta', esc_attr__( 'Delete account', 'apg-gdpr-texts-for-forms' ) ) ),
+        'seguro'		=> esc_attr( $valor( 'seguro', esc_attr__( 'Are you sure you want to delete your account? Remember that this action is irreversible.', 'apg-gdpr-texts-for-forms' ) ) ),
     ];
 }
 
