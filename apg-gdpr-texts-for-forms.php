@@ -1,7 +1,7 @@
 <?php
 /*
 Plugin Name: APG GDPR texts for forms
-Version: 0.5
+Version: 0.6
 Plugin URI: https://artprojectgroup.es/plugins-para-wordpress/apg-textos-rgpd-para-formularios
 Description: Add GDPR texts for WordPress and WooCommerce forms.
 Author URI: https://artprojectgroup.es/
@@ -11,7 +11,7 @@ License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Requires at least: 5.0
 Tested up to: 6.9
 WC requires at least: 5.6
-WC tested up to: 10.4.0
+WC tested up to: 10.4.3
 
 Text Domain: apg-gdpr-texts-for-forms
 Domain Path: /languages
@@ -26,7 +26,7 @@ defined( 'ABSPATH' ) || exit;
 
 // Definimos constantes.
 define( 'DIRECCION_apg_rgpd', plugin_basename( __FILE__ ) );
-define( 'VERSION_apg_rgpd', '0.5' );
+define( 'VERSION_apg_rgpd', '0.6' );
 
 // Funciones generales de APG.
 include_once( 'includes/admin/funciones-apg.php' );
@@ -51,7 +51,21 @@ add_action( 'admin_init', 'apg_rgpd_registra_opciones' );
  * @return array Valores saneados.
  */
 function apg_rgpd_limpia_opciones( $campos ) {
-    return map_deep( $campos, 'sanitize_textarea_field' );
+    if ( ! is_array( $campos ) ) {
+        return [];
+    }
+
+    $limpios = map_deep( $campos, 'sanitize_textarea_field' );
+
+    if ( isset( $campos['privacy_page_id'] ) ) {
+        $limpios[ 'privacy_page_id' ] = absint( $campos[ 'privacy_page_id' ] );
+    }
+
+    if ( isset( $campos['privacy_custom_url'] ) ) {
+        $limpios[ 'privacy_custom_url' ] = esc_url_raw( $campos[ 'privacy_custom_url' ] );
+    }
+
+    return $limpios;
 }
 
 /**
@@ -115,13 +129,46 @@ function apg_carga_texto_rgpd( $tipo = 'contact', $checkout = false, $clase = ''
 add_action( 'after_setup_theme', 'apg_carga_texto_rgpd' );
 
 /**
+ * Devuelve el enlace HTML a la política de privacidad según la configuración.
+ *
+ * @return string Enlace HTML o cadena vacía si no hay URL disponible.
+ */
+function apg_rgpd_privacy_link() {
+    global $apg_rgpd_settings;
+
+    $default_link = get_the_privacy_policy_link();
+    if ( ! empty( $default_link ) ) {
+        return $default_link;
+    }
+
+    $custom_url = isset( $apg_rgpd_settings['privacy_custom_url'] ) ? esc_url( $apg_rgpd_settings['privacy_custom_url'] ) : '';
+    $page_id    = isset( $apg_rgpd_settings['privacy_page_id'] ) ? absint( $apg_rgpd_settings['privacy_page_id'] ) : 0;
+
+    if ( ! empty( $custom_url ) ) {
+        return '<a href="' . $custom_url . '">' . esc_html__( 'Privacy Policy', 'apg-gdpr-texts-for-forms' ) . '</a>';
+    }
+
+    if ( $page_id ) {
+        $page_url = get_permalink( $page_id );
+        if ( $page_url ) {
+            $label = get_the_title( $page_id );
+            $label = $label ? $label : esc_html__( 'Privacy Policy', 'apg-gdpr-texts-for-forms' );
+
+            return '<a href="' . esc_url( $page_url ) . '">' . esc_html( $label ) . '</a>';
+        }
+    }
+
+    return '';
+}
+
+/**
  * Sustituye el placeholder [privacy_policy] por el enlace a la política de privacidad.
  *
  * @param string $texto Texto de entrada que puede contener el marcador.
  * @return string Texto con el enlace sustituido.
  */
 function apg_rgpd_reemplaza_enlace( $texto ) {
-	return str_replace( '[privacy_policy]', get_the_privacy_policy_link(), $texto );
+	return str_replace( '[privacy_policy]', apg_rgpd_privacy_link(), $texto );
 }
 
 /**

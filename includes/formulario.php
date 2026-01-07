@@ -14,12 +14,6 @@ global $apg_rgpd_settings, $apg_rgpd_css;
 /** @var array<string, mixed> $apg_rgpd_settings Global plugin settings cargadas desde la opción 'apg_rgpd'. */
 /** @var string $apg_rgpd_css CSS personalizado inyectado junto a los textos. */
 
-// Redirecciona a Privacidad si no está bien configurada la página.
-if ( empty( get_privacy_policy_url() ) ) {
-    wp_safe_redirect( esc_url( admin_url( 'options-privacy.php' ) ) );
-    exit;
-}
-
 // Variables.
 /** @var array<string, string> $textos Conjunto de textos por defecto. */
 /** @var array{plugin:string, plugin_url:string} $apg_rgpd Metadatos del plugin usados en la UI de admin. */
@@ -29,6 +23,9 @@ $textos         = apg_rgpd_dame_textos();
 $apg_rgpd       = apg_rgpd_textos();
 $comments       = ( isset( $apg_rgpd_settings[ 'comentarios' ] ) && !empty( $apg_rgpd_settings[ 'comentarios' ] ) ? esc_attr( $apg_rgpd_settings[ 'comentarios' ] ) : esc_attr( $textos[ 'comentarios' ] ) );
 $woocommerce    = ( isset( $apg_rgpd_settings[ 'woocommerce' ] ) && !empty( $apg_rgpd_settings[ 'woocommerce' ] ) ? esc_attr( $apg_rgpd_settings[ 'woocommerce' ] ) : esc_attr( $textos[ 'woocommerce' ] ) );
+$privacy_page_id = isset( $apg_rgpd_settings['privacy_page_id'] ) ? absint( $apg_rgpd_settings['privacy_page_id'] ) : 0;
+$privacy_custom_url = isset( $apg_rgpd_settings['privacy_custom_url'] ) ? esc_url( $apg_rgpd_settings['privacy_custom_url'] ) : '';
+$privacy_selected = $privacy_custom_url ? 'custom' : ( $privacy_page_id ? (string) $privacy_page_id : '' );
 $tab = 1;
 ?>
 <div class="wrap woocommerce">
@@ -51,6 +48,53 @@ $tab = 1;
 		<div class="cabecera"> <a href="<?php echo esc_url( $apg_rgpd[ 'plugin_url' ] ); ?>" title="<?php echo esc_attr( $apg_rgpd[ 'plugin' ] ); ?>" target="_blank"><img src="<?php echo esc_url( plugins_url( 'assets/images/cabecera.jpg', DIRECCION_apg_rgpd ) ); ?>" class="imagen" alt="<?php echo esc_attr( $apg_rgpd[ 'plugin' ] ); ?>" /></a> </div>
 		<table class="form-table apg-table">
 			<tbody>
+				<?php if ( empty( get_the_privacy_policy_link() ) ) : ?>
+				<tr valign="top">
+					<th colspan="2"> <h2 class="title">
+							<?php esc_html_e( 'Privacy Policy link', 'apg-gdpr-texts-for-forms' ); ?>
+						</h2>
+					</th>
+				</tr>
+				<tr valign="top">
+					<th scope="row"><label for="apg_rgpd_privacy_page_id">
+							<?php esc_html_e( 'Select a page', 'apg-gdpr-texts-for-forms' ); echo ":"; ?>
+						</label></th>
+					<td class="forminp">
+						<select name="apg_rgpd[privacy_page_id]" id="apg_rgpd_privacy_page_id" class="apg-select2">
+							<option value=""><?php esc_html_e( 'None', 'apg-gdpr-texts-for-forms' ); ?></option>
+							<option value="custom" <?php selected( 'custom', $privacy_selected ); ?>><?php esc_html_e( 'Custom page', 'apg-gdpr-texts-for-forms' ); ?></option>
+							<?php
+							$paginas = get_pages( [
+								'sort_order'  => 'ASC',
+								'sort_column' => 'post_title',
+							] );
+							foreach ( $paginas as $pagina ) {
+								printf(
+									'<option value="%1$d"%2$s>%3$s</option>',
+									absint( $pagina->ID ),
+									selected( (string) $pagina->ID, $privacy_selected, false ),
+									esc_html( $pagina->post_title )
+								);
+							}
+							?>
+						</select>
+						<p class="description">
+							<?php esc_html_e( 'Choose a page to use as the Privacy Policy link when the site setting is not available.', 'apg-gdpr-texts-for-forms' ); ?>
+						</p>
+					</td>
+				</tr>
+				<tr valign="top" class="apg-privacy-custom-url" <?php echo ( 'custom' === $privacy_selected ? '' : 'style="display:none;"' ); ?>>
+					<th scope="row" class="titledesc"><label for="apg_rgpd_privacy_custom_url">
+							<?php esc_html_e( 'Custom URL', 'apg-gdpr-texts-for-forms' ); echo ":"; ?>
+						</label></th>
+					<td class="forminp">
+						<input id="apg_rgpd_privacy_custom_url" name="apg_rgpd[privacy_custom_url]" type="url" value="<?php echo esc_attr( $privacy_custom_url ); ?>" class="regular-text" tabindex="<?php echo esc_attr( $tab++ ); ?>" placeholder="<?php esc_attr_e( 'https://example.com/privacy', 'apg-gdpr-texts-for-forms' ); ?>" />
+						<p class="description">
+							<?php esc_html_e( 'If set, this URL has priority over the selected page.', 'apg-gdpr-texts-for-forms' ); ?>
+						</p>
+					</td>
+				</tr>
+				<?php endif; ?>
 				<tr valign="top">
 					<th colspan="2"> <h2 class="title">
 							<?php esc_html_e( 'Title', 'apg-gdpr-texts-for-forms' ); ?>
@@ -139,7 +183,19 @@ $tab = 1;
 						</label></th>
 					<td class="forminp"><textarea name="apg_rgpd[acceso]" id="apg_rgpd[acceso]" class="large-text" rows="3" tabindex="<?php echo esc_attr( $tab++ ); ?>" placeholder="<?php esc_attr_e( 'Value for Treatment purposes description comments', 'apg-gdpr-texts-for-forms' ); ?>"><?php echo ( isset( $apg_rgpd_settings[ 'acceso' ] ) && ! empty( $apg_rgpd_settings[ 'acceso' ] ) ? wp_kses_post( $apg_rgpd_settings[ 'acceso' ] ) : esc_attr( $textos[ 'acceso' ] ) ); ?></textarea>
 						<p class="description" id="apg_rgpd[acceso]-description">
-							<?php /* translators: Privacy. */ echo wp_kses_post( sprintf( html_entity_decode( esc_attr__( '<code>[privacy_policy]</code> will be automatically replaced by the link to the privacy page you have set up in %s.', 'apg-gdpr-texts-for-forms' ) ), '<a href="' . esc_url( admin_url( 'options-privacy.php' ) ) . '">' . esc_attr__( 'Privacy', 'apg-gdpr-texts-for-forms' ). '</a>' ) ); ?>
+							<?php
+							if ( empty( get_the_privacy_policy_link() ) ) {
+								if ( $privacy_custom_url || $privacy_page_id ) {
+									echo wp_kses_post( esc_attr__( '<code>[privacy_policy]</code> will be automatically replaced by the link you have configured in this plugin.', 'apg-gdpr-texts-for-forms' ) );
+								} else {
+									/* translators: Privacy. */
+									echo wp_kses_post( sprintf( html_entity_decode( esc_attr__( '<code>[privacy_policy]</code> will be automatically replaced by the link to the privacy page you set in %s or the custom page/URL configured here.', 'apg-gdpr-texts-for-forms' ) ), '<a href="' . esc_url( admin_url( 'options-privacy.php' ) ) . '">' . esc_attr__( 'Privacy', 'apg-gdpr-texts-for-forms' ) . '</a>' ) );
+								}
+							} else {
+								/* translators: Privacy. */
+								echo wp_kses_post( sprintf( html_entity_decode( esc_attr__( '<code>[privacy_policy]</code> will be automatically replaced by the link to the privacy page you have set up in %s.', 'apg-gdpr-texts-for-forms' ) ), '<a href="' . esc_url( admin_url( 'options-privacy.php' ) ) . '">' . esc_attr__( 'Privacy', 'apg-gdpr-texts-for-forms' ) . '</a>' ) );
+							}
+							?>
 						</p></td>
 				</tr>
 				<?php if ( get_default_comment_status() == 'open' || class_exists( 'woocommerce' ) ) : ?>

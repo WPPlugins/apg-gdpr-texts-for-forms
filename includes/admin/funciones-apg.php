@@ -86,7 +86,7 @@ function apg_rgpd_dame_textos() {
         'fines'         => esc_attr( $valor( 'fines', esc_attr__( 'Treatment purposes', 'apg-gdpr-texts-for-forms' ) ) ),
         'comentarios'   => esc_attr( $valor( 'comentarios', esc_attr__( 'blog subscription management and comment moderation.', 'apg-gdpr-texts-for-forms' ) ) ),
         'woocommerce'   => esc_attr( $valor( 'woocommerce', esc_attr__( 'order processing or service activation, as well as related information.', 'apg-gdpr-texts-for-forms' ) ) ),
-        'contacto'      => esc_attr( $valor( 'contacto', esc_attr__( 'To respond to queries or any type of request made by the user through any of the forms of contact that are made available on the website. Sending communications of products or services (with your consent).', 'apg-gdpr-texts-for-forms' ) ) ),
+        'contacto'      => esc_attr( $valor( 'contacto', esc_attr__( 'to respond to queries or any type of request made by the user through any of the forms of contact that are made available on the website. Sending communications of products or services (with your consent).', 'apg-gdpr-texts-for-forms' ) ) ),
         'derechos'      => esc_attr( $valor( 'derechos', esc_attr__( 'Your rights', 'apg-gdpr-texts-for-forms' ) ) ),
         'acceso'        => esc_attr( $valor( 'acceso', /* translators: Privacy Policy. */ sprintf( esc_attr__( 'access, rectification, portability, deletion, limitation and opposition. More information about the treatment in the %s.', 'apg-gdpr-texts-for-forms' ), '[privacy_policy]' ) ) ),
         'checkbox'		=> esc_attr( $valor( 'checkbox', esc_attr__( 'I accept the processing of my data for the purposes described.', 'apg-gdpr-texts-for-forms' ) ) ),
@@ -102,13 +102,17 @@ function apg_rgpd_dame_textos() {
  * @return void
  */
 function apg_rgpd_requiere_pagina() {
-	if ( empty( get_privacy_policy_url() ) ) {
+	if ( empty( apg_rgpd_privacy_link() ) ) {
         // Variables.
         $apg_rgpd   = apg_rgpd_textos();
 
         echo '<div class="notice notice-error is-dismissible" id="wc-apg-nifcifnie-field"><h3>' . esc_attr( $apg_rgpd[ 'plugin' ] ) . '</h3><h4>';
         /* translators: Privacy option. */
-        echo sprintf( esc_attr__( 'Please configure the privacy page under %s', 'apg-gdpr-texts-for-forms' ), '<a href="' . esc_url( admin_url( 'options-privacy.php' ) ) . '">' . esc_attr__( 'Privacy', 'apg-gdpr-texts-for-forms' ) . '</a> and make sure it\'s published before setting up this plugin.' );
+        echo sprintf(
+            esc_attr__( 'Please configure the privacy page under %s or set a page/URL in %s.', 'apg-gdpr-texts-for-forms' ),
+            '<a href="' . esc_url( admin_url( 'options-privacy.php' ) ) . '">' . esc_attr__( 'Privacy', 'apg-gdpr-texts-for-forms' ) . '</a>',
+            '<a href="' . esc_url( admin_url( 'options-general.php?page=apg-gdpr-texts-for-forms' ) ) . '">' . esc_attr__( 'this plugin', 'apg-gdpr-texts-for-forms' ) . '</a>'
+        );
         echo '</h4></div>';
     }
 }
@@ -212,13 +216,41 @@ function apg_rgpd_estilo() {
         }
         
         if ( strpos( $request_uri, 'apg-gdpr-texts-for-forms' ) !== false ) { // Añade el editor de código CSS.
+            wp_enqueue_script( 'select2' );
+            wp_enqueue_style( 'select2' );
+
+            $js = "
+            jQuery(document).ready(function($) {
+                var \$select = $('#apg_rgpd_privacy_page_id');
+                var \$customRow = $('.apg-privacy-custom-url');
+
+                if (\$select.length) {
+                    if (\$.fn.select2) {
+                        \$select.select2({
+                            dropdownParent: \$select.parent(),
+                            width: 'resolve'
+                        });
+                    }
+
+                    \$select.on('change', function() {
+                        if (\$(this).val() === 'custom') {
+                            \$customRow.show();
+                        } else {
+                            \$customRow.hide();
+                        }
+                    });
+                }
+            });
+            ";
+            wp_add_inline_script( 'select2', $js );
+
             $configuracion  = wp_enqueue_code_editor( [ 'type' => 'text/css' ] );
             if ( false === $configuracion ) {
                 return;
             }
             wp_add_inline_script( 
                 'code-editor',
-                sprintf( 'jQuery( function() { wp.codeEditor.initialize( "code_editor_page_css", %s ); } );', wp_json_encode( $configuracion ) )  
+                sprintf( 'jQuery( function() { if ( document.getElementById( "code_editor_page_css" ) ) { wp.codeEditor.initialize( "code_editor_page_css", %s ); } } );', wp_json_encode( $configuracion ) )
             );
         }
     }

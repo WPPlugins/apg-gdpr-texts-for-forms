@@ -7,7 +7,7 @@ Requires at least: 5.0
 
 Tested up to: 6.9
 
-Stable tag: 0.5
+Stable tag: 0.6
 
 License: GNU General Public License v2 or later
 
@@ -15,7 +15,7 @@ License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 WC requires at least: 5.6
 
-WC tested up to: 10.4.0
+WC tested up to: 10.4.3
 
 License: GNU General Public License v2 or later
 
@@ -29,6 +29,7 @@ Añade los textos RGPD en los formularios de WordPress y WooCommerce.
 ### Características
 * Textos totalmente personalizables.
 * Incluye el shortcode [privacy_policy] para añadir el enlace a la página de privacidad configurada en las opciones de Privacidad de WordPress.
+* Puedes personalizar la página de privacidad si no la tienes configurada en las opciones de Privacidad de WordPress.
 * Incluye el shortcode [apg_rgpd] para poder añadir los textos en cualquier formulario.
 * Añade los textos legales en el formulario de comentarios de WordPress.
 * Totalmente compatible con Contact Form 7.
@@ -76,6 +77,10 @@ Recuerda que puedes encontrar más [plugins para WordPress](https://artprojectgr
 La configuración es muy sencilla ya que sólo tendrás que personalizar los textos que el plugin trae preestablecidos.
 
 ## Changelog
+### 0.6
+* Corrección de pequeños errores.
+* Añadida opción para seleccionar la página de Política de Privacidad o enlace personalizado en caso de no existir configuración en WordPress.
+
 ### 0.5
 * Añadida compatibilidad completa con WPML.
 

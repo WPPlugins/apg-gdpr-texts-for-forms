@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: APG GDPR texts for forms\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-05-30 16:54+0000\n"
+"POT-Creation-Date: 2026-01-07 18:11+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: \n"
@@ -17,26 +17,40 @@ msgstr ""
 "X-Domain: apg-rgpd"
 
 #. Privacy.
-#: includes/formulario.php:87
+#: includes/formulario.php:196
 #, php-format
 msgid ""
-"<code>[privacy_policy]</code> will be automatically replaced by the link to "
-"the privacy page you have set up in %s."
+"<code>[privacy_policy]</code> will be automatically replaced by the link "
+"to the privacy page you have set up in %s."
+msgstr ""
+
+#. Privacy.
+#: includes/formulario.php:192
+#, php-format
+msgid ""
+"<code>[privacy_policy]</code> will be automatically replaced by the link "
+"to the privacy page you set in %s or the custom page/URL configured here."
+msgstr ""
+
+#: includes/formulario.php:189
+msgid ""
+"<code>[privacy_policy]</code> will be automatically replaced by the link "
+"you have configured in this plugin."
 msgstr ""
 
 #. Privacy Policy.
-#: includes/admin/funciones-apg.php:56
+#: includes/admin/funciones-apg.php:91
 #, php-format
 msgid ""
 "access, rectification, portability, deletion, limitation and opposition. "
 "More information about the treatment in the %s."
 msgstr ""
 
-#: includes/formulario.php:113 includes/formulario.php:114
+#: includes/formulario.php:234 includes/formulario.php:236
 msgid "account deletion"
 msgstr ""
 
-#: apg-rgpd.php:49
+#: apg-gdpr-texts-for-forms.php:77
 msgid "Adaptation to GDPR"
 msgstr ""
 
@@ -44,97 +58,112 @@ msgstr ""
 msgid "Add GDPR texts for WordPress and WooCommerce forms."
 msgstr ""
 
-#: includes/formulario.php:22
+#: includes/formulario.php:42
 msgid "Add the legal texts to adapt WordPress and WooCommerce to the GDPR."
 msgstr ""
 
 #. Name of the plugin
-#: includes/admin/funciones-apg.php:32
+#: includes/admin/funciones-apg.php:55
 msgid "APG GDPR texts for forms"
 msgstr ""
 
-#: includes/admin/funciones-apg.php:60
+#: includes/admin/funciones-apg.php:95
 msgid ""
-"Are you sure you want to delete your account? Remember that this action is "
-"irreversible."
+"Are you sure you want to delete your account? Remember that this action "
+"is irreversible."
 msgstr ""
 
 #. Author of the plugin
 msgid "Art Project Group"
 msgstr ""
 
-#: includes/admin/funciones-apg.php:52
+#: includes/admin/funciones-apg.php:87
 msgid "blog subscription management and comment moderation."
 msgstr ""
 
-#: includes/formulario.php:91
+#: includes/formulario.php:204
 msgid "Checkbox"
 msgstr ""
 
-#: includes/formulario.php:95 includes/formulario.php:96
+#: includes/formulario.php:210 includes/formulario.php:212
 msgid "checkbox"
 msgstr ""
 
-#: apg-rgpd.php:178
+#: includes/formulario.php:82
+msgid ""
+"Choose a page to use as the Privacy Policy link when the site setting is "
+"not available."
+msgstr ""
+
+#: apg-gdpr-texts-for-forms.php:265
 msgid "Comment Submission Failure"
 msgstr ""
 
-#: includes/formulario.php:63 includes/formulario.php:64
+#: includes/formulario.php:149 includes/formulario.php:151
 msgid "Comments"
 msgstr ""
 
-#: includes/formulario.php:50
+#: includes/formulario.php:130
 msgid "Company/Individual:"
 msgstr ""
 
-#: includes/cuadro-informacion.php:33 includes/admin/funciones-apg.php:91
+#: includes/cuadro-informacion.php:45 includes/admin/funciones-apg.php:138
 msgid "Contact with us by "
 msgstr ""
 
-#: includes/cuadro-informacion.php:31
+#: includes/cuadro-informacion.php:43
 msgid "Contact with us:"
 msgstr ""
 
-#: includes/formulario.php:127
+#: includes/formulario.php:252
 msgid "CSS information"
 msgstr ""
 
-#: includes/admin/funciones-apg.php:47
+#: includes/formulario.php:65
+msgid "Custom page"
+msgstr ""
+
+#: includes/formulario.php:88
+msgid "Custom URL"
+msgstr ""
+
+#: includes/admin/funciones-apg.php:82
 msgid "DATA PROTECTION"
 msgstr ""
 
-#: includes/formulario.php:73 includes/formulario.php:74
+#: includes/formulario.php:164 includes/formulario.php:166
 msgid "Default"
 msgstr ""
 
-#: includes/admin/funciones-apg.php:59
+#: includes/admin/funciones-apg.php:94
 msgid "Delete account"
 msgstr ""
 
-#: includes/formulario.php:117 includes/formulario.php:118
+#: includes/formulario.php:240 includes/formulario.php:242
 msgid "deletion confirmation"
 msgstr ""
 
-#: includes/formulario.php:63 includes/formulario.php:68
-#: includes/formulario.php:73 includes/formulario.php:85
-#: includes/formulario.php:103 includes/formulario.php:117
+#: includes/formulario.php:149 includes/formulario.php:157
+#: includes/formulario.php:164 includes/formulario.php:182
+#: includes/formulario.php:222 includes/formulario.php:240
 msgid "Description for "
 msgstr ""
 
-#: includes/cuadro-informacion.php:37
+#: includes/cuadro-informacion.php:49
 msgid "Documentation and Support:"
 msgstr ""
 
-#: includes/formulario.php:142
+#: includes/formulario.php:275
 msgid "Example of use:"
 msgstr ""
 
-#: includes/cuadro-informacion.php:19 includes/admin/funciones-apg.php:89
-#: includes/admin/funciones-apg.php:89 includes/admin/funciones-apg.php:89
+#: includes/cuadro-informacion.php:31 includes/admin/funciones-apg.php:136
+#: includes/admin/funciones-apg.php:136
+#: includes/admin/funciones-apg.php:136
 msgid "Follow us on "
 msgstr ""
 
-#: includes/cuadro-informacion.php:17
+#: includes/cuadro-informacion.php:29
 msgid "Follow us:"
 msgstr ""
 
@@ -148,187 +177,219 @@ msgid ""
 "formularios"
 msgstr ""
 
-#: includes/admin/funciones-apg.php:57
+#: includes/formulario.php:91
+msgid "https://example.com/privacy"
+msgstr ""
+
+#: includes/admin/funciones-apg.php:92
 msgid "I accept the processing of my data for the purposes described."
 msgstr ""
 
-#: includes/cuadro-informacion.php:5
-msgid "If you enjoyed and find helpful this plugin, please make a donation:"
+#: includes/formulario.php:93
+msgid "If set, this URL has priority over the selected page."
 msgstr ""
 
-#: includes/admin/funciones-apg.php:48
+#: includes/cuadro-informacion.php:17
+msgid ""
+"If you enjoyed and find helpful this plugin, please make a donation:"
+msgstr ""
+
+#: includes/admin/funciones-apg.php:83
 msgid ""
 "In accordance with data protection regulations, we provide you with the "
 "following processing information"
 msgstr ""
 
-#: includes/formulario.php:46 includes/formulario.php:58
-#: includes/formulario.php:81 includes/formulario.php:95
-#: includes/formulario.php:113
+#: includes/formulario.php:124 includes/formulario.php:142
+#: includes/formulario.php:176 includes/formulario.php:210
+#: includes/formulario.php:234
 msgid "Label for "
 msgstr ""
 
-#: includes/cuadro-informacion.php:7 includes/admin/funciones-apg.php:87
+#: includes/cuadro-informacion.php:19 includes/admin/funciones-apg.php:134
 msgid "Make a donation by "
 msgstr ""
 
-#: includes/cuadro-informacion.php:25 includes/admin/funciones-apg.php:90
+#: includes/cuadro-informacion.php:37 includes/admin/funciones-apg.php:137
 msgid "More plugins on "
 msgstr ""
 
-#: includes/cuadro-informacion.php:23
+#: includes/cuadro-informacion.php:35
 msgid "More plugins:"
 msgstr ""
 
-#: includes/formulario.php:51
+#: includes/formulario.php:132
 msgid "Name of Company/Individual"
 msgstr ""
 
+#: includes/formulario.php:64
+msgid "None"
+msgstr ""
+
 #. Plugin name.
-#: includes/formulario.php:20
+#: includes/formulario.php:35
 #, php-format
 msgid "Options for %s."
 msgstr ""
 
-#: includes/admin/funciones-apg.php:53
-msgid "order processing or service activation, as well as related information."
+#: includes/admin/funciones-apg.php:88
+msgid ""
+"order processing or service activation, as well as related information."
 msgstr ""
 
 #. Privacy option.
-#: includes/admin/funciones-apg.php:77
+#: includes/admin/funciones-apg.php:112
 #, php-format
-msgid "Please configure the privacy page under %s"
+msgid "Please configure the privacy page under %s or set a page/URL in %s."
 msgstr ""
 
+#. %s is the plugin name (e.g., APG GDPR texts for forms)
 #. Plugin name.
-#: includes/cuadro-informacion.php:45 includes/admin/funciones-apg.php:132
-#: includes/admin/funciones-apg.php:145
+#: includes/cuadro-informacion.php:59 includes/admin/funciones-apg.php:188
+#: includes/admin/funciones-apg.php:201
 #, php-format
 msgid "Please, rate %s:"
 msgstr ""
 
-#: includes/formulario.php:144
+#: includes/formulario.php:278
 msgid "Preview of the shortcode <code>[apg_rgpd]</code>:"
 msgstr ""
 
-#: includes/formulario.php:87 includes/admin/funciones-apg.php:77
+#: includes/formulario.php:192 includes/formulario.php:196
+#: includes/admin/funciones-apg.php:113
 msgid "Privacy"
 msgstr ""
 
-#: apg-rgpd.php:210 apg-rgpd.php:239
+#: apg-gdpr-texts-for-forms.php:148 apg-gdpr-texts-for-forms.php:155
+msgid "Privacy Policy"
+msgstr ""
+
+#: includes/formulario.php:54
+msgid "Privacy Policy link"
+msgstr ""
+
+#: apg-gdpr-texts-for-forms.php:305 apg-gdpr-texts-for-forms.php:346
 msgid "required"
 msgstr ""
 
-#: includes/formulario.php:42 includes/formulario.php:46
-#: includes/formulario.php:47 includes/admin/funciones-apg.php:49
+#: includes/formulario.php:118 includes/formulario.php:124
+#: includes/formulario.php:126 includes/admin/funciones-apg.php:84
 msgid "Responsible"
 msgstr ""
 
-#: includes/admin/funciones-apg.php:105
+#: includes/formulario.php:60
+msgid "Select a page"
+msgstr ""
+
+#: includes/admin/funciones-apg.php:157
 msgid "Settings"
 msgstr ""
 
-#: includes/admin/funciones-apg.php:105
+#: includes/admin/funciones-apg.php:157
 msgid "Settings of "
 msgstr ""
 
-#: includes/formulario.php:132
+#: includes/formulario.php:259
 msgid "Shortcode information"
 msgstr ""
 
-#: includes/cuadro-informacion.php:39 includes/admin/funciones-apg.php:106
+#: includes/cuadro-informacion.php:51 includes/admin/funciones-apg.php:158
 msgid "Support"
 msgstr ""
 
-#: includes/admin/funciones-apg.php:106
+#: includes/admin/funciones-apg.php:158
 msgid "Support of "
 msgstr ""
 
-#: includes/formulario.php:141
+#: includes/formulario.php:273
 msgid ""
-"The <em>class</em> attribute can be used to customize the appearance using "
-"custom CSS."
+"The <em>class</em> attribute can be used to customize the appearance "
+"using custom CSS."
 msgstr ""
 
-#: includes/formulario.php:136
+#: includes/formulario.php:264
 msgid "The <em>type</em> attribute can be used with these values:"
 msgstr ""
 
-#: includes/formulario.php:134
-msgid ""
-"This plugin includes the shortcode <code>[apg_rgpd]</code> that allows you "
-"to display these texts in any form. You can customize it with the <em>"
-"type</em> and <em>class</em> attributes."
+#: includes/admin/funciones-apg.php:114
+msgid "this plugin"
 msgstr ""
 
-#: includes/formulario.php:129
+#: includes/formulario.php:262
 msgid ""
-"This plugin injects custom CSS when adding the legal texts. The following "
-"CSS is injected alongside the text:"
+"This plugin includes the shortcode <code>[apg_rgpd]</code> that allows "
+"you to display these texts in any form. You can customize it with the "
+"<em>type</em> and <em>class</em> attributes."
 msgstr ""
 
-#: includes/formulario.php:30 includes/formulario.php:34
-#: includes/formulario.php:35
+#: includes/formulario.php:255
+msgid ""
+"This plugin injects custom CSS when adding the legal texts. The "
+"following CSS is injected alongside the text:"
+msgstr ""
+
+#: includes/formulario.php:100 includes/formulario.php:106
+#: includes/formulario.php:108
 msgid "Title"
 msgstr ""
 
-#: includes/formulario.php:38 includes/formulario.php:39
+#: includes/formulario.php:112 includes/formulario.php:114
 msgid "Title description"
 msgstr ""
 
-#: includes/formulario.php:138 includes/formulario.php:139
+#: includes/formulario.php:267 includes/formulario.php:270
 msgid "to display this text"
 msgstr ""
 
-#: includes/admin/funciones-apg.php:54
+#: includes/admin/funciones-apg.php:89
 msgid ""
-"To respond to queries or any type of request made by the user through any of "
-"the forms of contact that are made available on the website. Sending "
-"communications of products or services (with your consent)."
+"to respond to queries or any type of request made by the user through "
+"any of the forms of contact that are made available on the website. "
+"Sending communications of products or services (with your consent)."
 msgstr ""
 
-#: includes/formulario.php:54 includes/formulario.php:58
-#: includes/formulario.php:59 includes/formulario.php:63
-#: includes/formulario.php:64 includes/formulario.php:68
-#: includes/formulario.php:69 includes/formulario.php:73
-#: includes/formulario.php:74 includes/admin/funciones-apg.php:51
+#: includes/formulario.php:136 includes/formulario.php:142
+#: includes/formulario.php:144 includes/formulario.php:149
+#: includes/formulario.php:151 includes/formulario.php:157
+#: includes/formulario.php:159 includes/formulario.php:164
+#: includes/formulario.php:166 includes/admin/funciones-apg.php:86
 msgid "Treatment purposes"
 msgstr ""
 
-#: includes/admin/funciones-apg.php:132
+#: includes/admin/funciones-apg.php:188
 msgid "Unknown rating"
 msgstr ""
 
-#: includes/formulario.php:99
+#: includes/formulario.php:216
 msgid "Validation"
 msgstr ""
 
-#: includes/formulario.php:103 includes/formulario.php:104
+#: includes/formulario.php:222 includes/formulario.php:224
 msgid "validation"
 msgstr ""
 
-#: includes/formulario.php:35 includes/formulario.php:39
-#: includes/formulario.php:47 includes/formulario.php:59
-#: includes/formulario.php:64 includes/formulario.php:69
-#: includes/formulario.php:74 includes/formulario.php:118
+#: includes/formulario.php:108 includes/formulario.php:114
+#: includes/formulario.php:126 includes/formulario.php:144
+#: includes/formulario.php:151 includes/formulario.php:159
+#: includes/formulario.php:166 includes/formulario.php:242
 msgid "Value for "
 msgstr ""
 
-#: includes/formulario.php:82 includes/formulario.php:96
-#: includes/formulario.php:104 includes/formulario.php:114
+#: includes/formulario.php:178 includes/formulario.php:212
+#: includes/formulario.php:224 includes/formulario.php:236
 msgid "value for "
 msgstr ""
 
-#: includes/formulario.php:86
+#: includes/formulario.php:184
 msgid "Value for Treatment purposes description comments"
 msgstr ""
 
-#: includes/admin/funciones-apg.php:58
+#: includes/admin/funciones-apg.php:93
 msgid "You must accept the Privacy Policy."
 msgstr ""
 
-#: includes/formulario.php:77 includes/formulario.php:81
-#: includes/formulario.php:82 includes/formulario.php:85
-#: includes/admin/funciones-apg.php:55
+#: includes/formulario.php:170 includes/formulario.php:176
+#: includes/formulario.php:178 includes/formulario.php:182
+#: includes/admin/funciones-apg.php:90
 msgid "Your rights"
 msgstr ""

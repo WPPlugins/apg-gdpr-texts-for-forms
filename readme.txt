@@ -3,11 +3,11 @@ Contributors: artprojectgroup
 Tags: woocommerce, gdpr, contact form 7
 Requires at least: 5.0
 Tested up to: 6.9
-Stable tag: 0.5
+Stable tag: 0.6
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 WC requires at least: 5.6
-WC tested up to: 10.4.0
+WC tested up to: 10.4.3
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -19,6 +19,7 @@ Add GDPR texts for WordPress and WooCommerce forms.
 = Features =
 * Fully customizable texts.
 * Includes the shortcode [privacy_policy] to add the link to the privacy page configured in the WordPress Privacy settings.
+* You can customize the privacy page if you don’t have it configured in WordPress Privacy settings.
 * Includes the shortcode [apg_rgpd] to be able to add the texts in any form.
 * Add legal texts in the WordPress comment form.
 * Fully compatible with Contact Form 7.
@@ -75,6 +76,9 @@ The configuration is very simple since you will only have to customize the prede
 7. Screenshot of WooCommerce product review form.
 
 == Changelog ==
+= 0.6 =
+* Minor bug fixes.
+* Added an option to select the Privacy Policy page or a custom link if no configuration exists in WordPress.
 = 0.5 =
 * Added full compatibility with WPML.
 = 0.4 =
@@ -90,8 +94,9 @@ The configuration is very simple since you will only have to customize the prede
 * Initial version.
 
 == Upgrade Notice ==
-= 0.5 =
-* Added full compatibility with WPML.
+= 0.6 =
+* Minor bug fixes.
+* Added an option to select the Privacy Policy page or a custom link if no configuration exists in WordPress.
 
 == Translations ==
 * *English*: by [**Art Project Group**](https://artprojectgroup.es/) (default language).
