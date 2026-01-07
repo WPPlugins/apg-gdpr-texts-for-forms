@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: APG GDPR texts for forms\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-01-07 18:11+0000\n"
+"POT-Creation-Date: 2026-01-07 20:10+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: \n"
@@ -14,7 +14,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: Loco https://localise.biz/\n"
 "X-Loco-Version: 2.6.4; wp-6.2\n"
-"X-Domain: apg-rgpd"
+"X-Domain: apg-gdpr-texts-for-forms"
 
 #. Privacy.
 #: includes/formulario.php:196
@@ -50,7 +50,7 @@ msgstr ""
 msgid "account deletion"
 msgstr ""
 
-#: apg-gdpr-texts-for-forms.php:77
+#: apg-gdpr-texts-for-forms.php:97
 msgid "Adaptation to GDPR"
 msgstr ""
 
@@ -95,7 +95,7 @@ msgid ""
 "not available."
 msgstr ""
 
-#: apg-gdpr-texts-for-forms.php:265
+#: apg-gdpr-texts-for-forms.php:285
 msgid "Comment Submission Failure"
 msgstr ""
 
@@ -237,10 +237,11 @@ msgid ""
 "order processing or service activation, as well as related information."
 msgstr ""
 
-#. Privacy option.
+#. 1: Privacy settings link. 2: Plugin settings link.
 #: includes/admin/funciones-apg.php:112
 #, php-format
-msgid "Please configure the privacy page under %s or set a page/URL in %s."
+msgid ""
+"Please configure the privacy page under %1$s or set a page/URL in %2$s."
 msgstr ""
 
 #. %s is the plugin name (e.g., APG GDPR texts for forms)
@@ -260,7 +261,7 @@ msgstr ""
 msgid "Privacy"
 msgstr ""
 
-#: apg-gdpr-texts-for-forms.php:148 apg-gdpr-texts-for-forms.php:155
+#: apg-gdpr-texts-for-forms.php:168 apg-gdpr-texts-for-forms.php:175
 msgid "Privacy Policy"
 msgstr ""
 
@@ -268,7 +269,7 @@ msgstr ""
 msgid "Privacy Policy link"
 msgstr ""
 
-#: apg-gdpr-texts-for-forms.php:305 apg-gdpr-texts-for-forms.php:346
+#: apg-gdpr-texts-for-forms.php:325 apg-gdpr-texts-for-forms.php:366
 msgid "required"
 msgstr ""
 

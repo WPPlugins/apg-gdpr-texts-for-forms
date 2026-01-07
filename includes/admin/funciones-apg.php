@@ -107,9 +107,9 @@ function apg_rgpd_requiere_pagina() {
         $apg_rgpd   = apg_rgpd_textos();
 
         echo '<div class="notice notice-error is-dismissible" id="wc-apg-nifcifnie-field"><h3>' . esc_attr( $apg_rgpd[ 'plugin' ] ) . '</h3><h4>';
-        /* translators: Privacy option. */
         echo sprintf(
-            esc_attr__( 'Please configure the privacy page under %s or set a page/URL in %s.', 'apg-gdpr-texts-for-forms' ),
+            /* translators: 1: Privacy settings link. 2: Plugin settings link. */
+            esc_attr__( 'Please configure the privacy page under %1$s or set a page/URL in %2$s.', 'apg-gdpr-texts-for-forms' ),
             '<a href="' . esc_url( admin_url( 'options-privacy.php' ) ) . '">' . esc_attr__( 'Privacy', 'apg-gdpr-texts-for-forms' ) . '</a>',
             '<a href="' . esc_url( admin_url( 'options-general.php?page=apg-gdpr-texts-for-forms' ) ) . '">' . esc_attr__( 'this plugin', 'apg-gdpr-texts-for-forms' ) . '</a>'
         );

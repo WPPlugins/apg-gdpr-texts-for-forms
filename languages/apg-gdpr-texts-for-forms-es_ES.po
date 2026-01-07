@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: APG GDPR texts for forms\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2023-04-12 17:13+0000\n"
-"PO-Revision-Date: 2026-01-07 18:12+0000\n"
+"PO-Revision-Date: 2026-01-07 20:13+0000\n"
 "Last-Translator: Art Project Group\n"
 "Language-Team: Español\n"
 "Language: es_ES\n"
@@ -13,7 +13,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: Loco https://localise.biz/\n"
 "X-Loco-Version: 2.8.0; wp-6.9; php-8.4.10\n"
-"X-Domain: apg-rgpd"
+"X-Domain: apg-gdpr-texts-for-forms"
 
 #. Privacy.
 #: includes/formulario.php:196
@@ -58,7 +58,7 @@ msgstr ""
 msgid "account deletion"
 msgstr "eliminación de la cuenta"
 
-#: apg-gdpr-texts-for-forms.php:77
+#: apg-gdpr-texts-for-forms.php:97
 msgid "Adaptation to GDPR"
 msgstr "Adaptación al RGPD"
 
@@ -112,7 +112,7 @@ msgstr ""
 "Elige una página para usarla como enlace a la Política de Privacidad "
 "cuando la configuración del sitio no esté disponible."
 
-#: apg-gdpr-texts-for-forms.php:265
+#: apg-gdpr-texts-for-forms.php:285
 msgid "Comment Submission Failure"
 msgstr "Fallo en el envío del comentario"
 
@@ -249,7 +249,7 @@ msgstr "Nombre de la empresa/persona física"
 
 #: includes/formulario.php:64
 msgid "None"
-msgstr "Ninguno"
+msgstr "Ninguna"
 
 #. Plugin name.
 #: includes/formulario.php:35
@@ -264,13 +264,16 @@ msgstr ""
 "la tramitación del pedido o la activación del servicio, así como "
 "información relacionada."
 
-#. Privacy option.
+#. 1: Privacy settings link. 2: Plugin settings link.
 #: includes/admin/funciones-apg.php:112
 #, php-format
-msgid "Please configure the privacy page under %s or set a page/URL in %s."
+#| msgid ""
+#| "Please configure the privacy page under %s or set a page/URL in %s."
+msgid ""
+"Please configure the privacy page under %1$s or set a page/URL in %2$s."
 msgstr ""
-"Por favor, configura la página de privacidad en %s o establece una "
-"página/URL en %s."
+"Por favor, configura la página de privacidad en %1$s o establece una "
+"página/URL en %2$s."
 
 #. %s is the plugin name (e.g., APG GDPR texts for forms)
 #. Plugin name.
@@ -290,7 +293,7 @@ msgstr "Vista previa del shortcode <code>[apg_rgpd]</code>:"
 msgid "Privacy"
 msgstr "Privacidad"
 
-#: apg-gdpr-texts-for-forms.php:148 apg-gdpr-texts-for-forms.php:155
+#: apg-gdpr-texts-for-forms.php:168 apg-gdpr-texts-for-forms.php:175
 msgid "Privacy Policy"
 msgstr "Política de Privacidad"
 
@@ -299,7 +302,7 @@ msgstr "Política de Privacidad"
 msgid "Privacy Policy link"
 msgstr "Enlace a la Política de Privacidad"
 
-#: apg-gdpr-texts-for-forms.php:305 apg-gdpr-texts-for-forms.php:346
+#: apg-gdpr-texts-for-forms.php:325 apg-gdpr-texts-for-forms.php:366
 msgid "required"
 msgstr "requerido"
 

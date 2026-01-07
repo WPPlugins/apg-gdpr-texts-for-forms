@@ -7,7 +7,7 @@ Requires at least: 5.0
 
 Tested up to: 6.9
 
-Stable tag: 0.6
+Stable tag: 0.7
 
 License: GNU General Public License v2 or later
 
@@ -77,6 +77,9 @@ Recuerda que puedes encontrar más [plugins para WordPress](https://artprojectgr
 La configuración es muy sencilla ya que sólo tendrás que personalizar los textos que el plugin trae preestablecidos.
 
 ## Changelog
+### 0.7
+* Corrección de pequeños errores.
+
 ### 0.6
 * Corrección de pequeños errores.
 * Añadida opción para seleccionar la página de Política de Privacidad o enlace personalizado en caso de no existir configuración en WordPress.
