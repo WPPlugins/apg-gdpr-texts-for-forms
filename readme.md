@@ -7,7 +7,7 @@ Requires at least: 5.0
 
 Tested up to: 6.9
 
-Stable tag: 0.7
+Stable tag: 0.8.0
 
 License: GNU General Public License v2 or later
 
@@ -15,7 +15,7 @@ License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 WC requires at least: 5.6
 
-WC tested up to: 10.4.3
+WC tested up to: 10.5.0
 
 License: GNU General Public License v2 or later
 
@@ -59,7 +59,7 @@ No olvides dejarnos tu comentario en:
 
 * [APG Textos RGPD para formularios](https://artprojectgroup.es/plugins-para-wordpress/apg-gdpr-texts-for-forms) en Art Project Group.
 * [Art Project Group](https://www.facebook.com/artprojectgroup) en Facebook.
-* [@artprojectgroup](https://twitter.com/artprojectgroup) en Twitter.
+* [@artprojectgroup](https://x.com/artprojectgroup) en X.
 
 ### Más plugins
 Recuerda que puedes encontrar más [plugins para WordPress](https://artprojectgroup.es/plugins-para-wordpress) y más [plugins para WooCommerce](https://artprojectgroup.es/plugins-para-woocommerce) en [Art Project Group](https://artprojectgroup.es) y en nuestro perfil en [WordPress](https://profiles.wordpress.org/artprojectgroup/).
@@ -77,30 +77,33 @@ Recuerda que puedes encontrar más [plugins para WordPress](https://artprojectgr
 La configuración es muy sencilla ya que sólo tendrás que personalizar los textos que el plugin trae preestablecidos.
 
 ## Changelog
-### 0.7
+### 0.8.0
 * Corrección de pequeños errores.
 
-### 0.6
+### 0.7.0
+* Corrección de pequeños errores.
+
+### 0.6.0
 * Corrección de pequeños errores.
 * Añadida opción para seleccionar la página de Política de Privacidad o enlace personalizado en caso de no existir configuración en WordPress.
 
-### 0.5
+### 0.5.0
 * Añadida compatibilidad completa con WPML.
 
-### 0.4
+### 0.4.0
 * Corrección de pequeños errores.
 
-### 0.3
+### 0.3.0
 * Corrección de pequeños errores.
 
 ### 0.2.0.1
 * Sustitución del shortcode [rgpd] por [apg_rgpd].
 
-### 0.2
+### 0.2.0
 * Corrección de pequeños errores.
 * Actualización de la traducción al español.
 
-### 0.1
+### 0.1.0
 * Versión inicial.
 
 ## Traducciones
