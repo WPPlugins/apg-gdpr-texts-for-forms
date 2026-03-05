@@ -1,7 +1,7 @@
 <?php
 /*
 Plugin Name: APG GDPR texts for forms
-Version: 0.8.0
+Version: 0.8.1
 Plugin URI: https://artprojectgroup.es/plugins-para-wordpress/apg-textos-rgpd-para-formularios
 Description: Add GDPR texts for WordPress and WooCommerce forms.
 Author URI: https://artprojectgroup.es/
@@ -9,9 +9,9 @@ Author: Art Project Group
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Requires at least: 5.0
-Tested up to: 6.9
+Tested up to: 7.0
 WC requires at least: 5.6
-WC tested up to: 10.5.0
+WC tested up to: 10.6.0
 
 Text Domain: apg-gdpr-texts-for-forms
 Domain Path: /languages
@@ -26,7 +26,7 @@ defined( 'ABSPATH' ) || exit;
 
 // Definimos constantes.
 define( 'DIRECCION_apg_rgpd', plugin_basename( __FILE__ ) );
-define( 'VERSION_apg_rgpd', '0.8.0' );
+define( 'VERSION_apg_rgpd', '0.8.1' );
 
 // Funciones generales de APG.
 include_once( 'includes/admin/funciones-apg.php' );
@@ -252,12 +252,53 @@ function apg_rgpd_sobrescribiendo_jetpack( $jetpack ) {
 add_filter( 'jetpack_comment_subscription_form', 'apg_rgpd_sobrescribiendo_jetpack' );
 
 /**
+ * Indica si la integración de comentarios nativa debe desactivarse por wpDiscuz.
+ *
+ * @return bool True cuando se detecta wpDiscuz activo o en el contexto de envío.
+ */
+function apg_rgpd_usa_wpdiscuz() {
+	// Detección por constantes/clases del plugin.
+	if ( defined( 'WPDISCUZ_VERSION' ) || defined( 'WPDISCUZ_DIR_PATH' ) || class_exists( 'WpdiscuzCore' ) ) {
+		return true;
+	}
+
+	// Detección por petición AJAX típica de wpDiscuz.
+	// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Detección de contexto, sin persistencia.
+	$action = isset( $_POST['action'] ) ? sanitize_key( wp_unslash( $_POST['action'] ) ) : '';
+	if ( 'wpdaddcomment' === $action ) {
+		return true;
+	}
+
+	return false;
+}
+
+/**
+ * Indica si APG debe gestionar los comentarios nativos de WordPress.
+ *
+ * @return bool
+ */
+function apg_rgpd_gestiona_comentarios_nativos() {
+	$gestiona = ! apg_rgpd_usa_wpdiscuz();
+
+	/**
+	 * Permite forzar (o desactivar) la integración en comentarios nativos.
+	 *
+	 * @param bool $gestiona Estado calculado.
+	 */
+	return (bool) apply_filters( 'apg_rgpd_gestiona_comentarios_nativos', $gestiona );
+}
+
+/**
  * Inserta textos y checkbox de privacidad en el formulario de comentarios.
  *
  * @param string $boton HTML del botón de enviar del formulario.
  * @return string HTML de campos de privacidad seguido del botón original.
  */
 function apg_rgpd_campos_comentarios( $boton ) {
+	if ( ! apg_rgpd_gestiona_comentarios_nativos() ) {
+		return $boton;
+	}
+
 	// Variables.
 	$textos = apg_rgpd_dame_textos();
 
@@ -277,6 +318,10 @@ add_filter( 'comment_form_submit_field', 'apg_rgpd_campos_comentarios' );
  * @return void
  */
 function apg_valida_comentario() {
+	if ( ! apg_rgpd_gestiona_comentarios_nativos() ) {
+		return;
+	}
+
 	// Variables.
 	$textos = apg_rgpd_dame_textos();
 

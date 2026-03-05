@@ -5,9 +5,9 @@ Tags: woocommerce, gdpr, contact form 7
 
 Requires at least: 5.0
 
-Tested up to: 6.9
+Tested up to: 7.0
 
-Stable tag: 0.8.0
+Stable tag: 0.8.1
 
 License: GNU General Public License v2 or later
 
@@ -15,7 +15,7 @@ License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 WC requires at least: 5.6
 
-WC tested up to: 10.5.0
+WC tested up to: 10.6.0
 
 License: GNU General Public License v2 or later
 
@@ -77,6 +77,9 @@ Recuerda que puedes encontrar más [plugins para WordPress](https://artprojectgr
 La configuración es muy sencilla ya que sólo tendrás que personalizar los textos que el plugin trae preestablecidos.
 
 ## Changelog
+### 0.8.1
+* Corregido un conflicto con wpDiscuz omitiendo la inyección y validación de campos RGPD de APG en comentarios cuando se usan los campos de consentimiento de wpDiscuz.
+
 ### 0.8.0
 * Corrección de pequeños errores.
 
