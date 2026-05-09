@@ -1,7 +1,7 @@
 <?php
 /*
 Plugin Name: APG GDPR texts for forms
-Version: 0.8.1
+Version: 0.9.0
 Plugin URI: https://artprojectgroup.es/plugins-para-wordpress/apg-textos-rgpd-para-formularios
 Description: Add GDPR texts for WordPress and WooCommerce forms.
 Author URI: https://artprojectgroup.es/
@@ -11,7 +11,7 @@ License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Requires at least: 5.0
 Tested up to: 7.0
 WC requires at least: 5.6
-WC tested up to: 10.6.0
+WC tested up to: 10.8.0
 
 Text Domain: apg-gdpr-texts-for-forms
 Domain Path: /languages
@@ -26,7 +26,7 @@ defined( 'ABSPATH' ) || exit;
 
 // Definimos constantes.
 define( 'DIRECCION_apg_rgpd', plugin_basename( __FILE__ ) );
-define( 'VERSION_apg_rgpd', '0.8.1' );
+define( 'VERSION_apg_rgpd', '0.9.0' );
 
 // Funciones generales de APG.
 include_once( 'includes/admin/funciones-apg.php' );
@@ -89,6 +89,8 @@ function apg_rgpd_limpia_opciones( $campos ) {
 		$limpios['privacy_custom_url'] = esc_url_raw( $campos['privacy_custom_url'] );
 	}
 
+	$limpios['mostrar_textos'] = isset( $campos['mostrar_textos'] ) ? 1 : 0;
+
 	return $limpios;
 }
 
@@ -121,6 +123,11 @@ function apg_rgpd_formulario() {
  */
 function apg_carga_texto_rgpd( $tipo = 'contact', $checkout = false, $clase = '' ) {
 	global $apg_rgpd_settings;
+
+	$mostrar_textos = ! isset( $apg_rgpd_settings['mostrar_textos'] ) || (bool) $apg_rgpd_settings['mostrar_textos'];
+	if ( ! $mostrar_textos ) {
+		return '';
+	}
 
 	// Variables.
 	$textos = apg_rgpd_dame_textos();
@@ -442,7 +449,9 @@ if ( is_plugin_active( 'woocommerce/woocommerce.php' ) || ( is_multisite() && is
      * @return void
      */
 	function apg_rgpd_enqueue_checkout_script() {
-		if ( is_checkout() ) {
+		global $apg_rgpd_settings;
+		$mostrar_textos = ! isset( $apg_rgpd_settings['mostrar_textos'] ) || (bool) $apg_rgpd_settings['mostrar_textos'];
+		if ( is_checkout() && $mostrar_textos ) {
 			// Variables.
 			$textos   = apg_rgpd_dame_textos();
 			$cabecera = '<strong>' . esc_attr( $textos['titulo'] ) . ':</strong> ' . esc_attr( $textos['conformidad'] ) . ':';

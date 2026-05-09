@@ -222,7 +222,19 @@ function apg_rgpd_estilo() {
 		}
 
 		if ( strpos( $request_uri, 'apg-gdpr-texts-for-forms' ) !== false ) { // Añade el editor de código CSS.
-			wp_enqueue_script( 'select2' );
+			if ( wp_script_is( 'selectWoo', 'registered' ) ) {
+				$select_handle = 'selectWoo';
+			} else {
+				if ( ! wp_script_is( 'select2', 'registered' ) ) {
+					wp_register_script( 'select2', plugins_url( 'assets/js/select2.min.js', DIRECCION_apg_rgpd ), array( 'jquery' ), '4.0.13', true );
+				}
+				$select_handle = 'select2';
+			}
+			wp_enqueue_script( $select_handle );
+
+			if ( ! wp_style_is( 'select2', 'registered' ) ) {
+				wp_register_style( 'select2', plugins_url( 'assets/css/select2.min.css', DIRECCION_apg_rgpd ), array(), '4.0.13' );
+			}
 			wp_enqueue_style( 'select2' );
 
 			$js = "
@@ -231,24 +243,37 @@ function apg_rgpd_estilo() {
 				var \$customRow = $('.apg-privacy-custom-url');
 
 				if (\$select.length) {
-					if (\$.fn.select2) {
-						\$select.select2({
-							dropdownParent: \$select.parent(),
-							width: 'resolve'
-						});
+					if (\$.fn.selectWoo) {
+						\$select.selectWoo({ width: 'resolve' });
+					} else if (\$.fn.select2) {
+						\$select.select2({ width: 'resolve' });
 					}
 
 					\$select.on('change', function() {
-						if (\$(this).val() === 'custom') {
-							\$customRow.show();
-						} else {
-							\$customRow.hide();
-						}
+						\$customRow.toggle(\$(this).val() === 'custom');
 					});
+				}
+
+				var \$mostrarTextos  = $('#apg_rgpd_mostrar_textos');
+				var \$textosRows    = $('.apg-textos-row');
+				var \$cssInfo       = $('#apg-css-info');
+				var \$shortcodeInfo = $('#apg-shortcode-info');
+
+				function apg_toggle_textos() {
+					var on = \$mostrarTextos.is(':checked');
+					\$textosRows.toggle(on);
+					\$cssInfo.toggle(on);
+					\$shortcodeInfo.toggle(on);
+				}
+
+				if (\$mostrarTextos.length) {
+					apg_toggle_textos();
+					\$mostrarTextos.on('change', apg_toggle_textos);
 				}
 			});
 			";
-			wp_add_inline_script( 'select2', $js );
+
+			wp_add_inline_script( 'jquery', $js );
 
 			$configuracion = wp_enqueue_code_editor( array( 'type' => 'text/css' ) );
 			if ( false === $configuracion ) {
@@ -261,4 +286,4 @@ function apg_rgpd_estilo() {
 		}
 	}
 }
-add_action( 'admin_enqueue_scripts', 'apg_rgpd_estilo' );
+add_action( 'admin_enqueue_scripts', 'apg_rgpd_estilo', 20 );

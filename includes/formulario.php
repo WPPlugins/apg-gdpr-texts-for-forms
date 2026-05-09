@@ -25,7 +25,8 @@ $comments       = ( isset( $apg_rgpd_settings['comentarios'] ) && ! empty( $apg_
 $woocommerce    = ( isset( $apg_rgpd_settings['woocommerce'] ) && ! empty( $apg_rgpd_settings['woocommerce'] ) ? esc_attr( $apg_rgpd_settings['woocommerce'] ) : esc_attr( $textos['woocommerce'] ) );
 $privacy_page_id = isset( $apg_rgpd_settings['privacy_page_id'] ) ? absint( $apg_rgpd_settings['privacy_page_id'] ) : 0;
 $privacy_custom_url = isset( $apg_rgpd_settings['privacy_custom_url'] ) ? esc_url( $apg_rgpd_settings['privacy_custom_url'] ) : '';
-$privacy_selected = $privacy_custom_url ? 'custom' : ( $privacy_page_id ? (string) $privacy_page_id : '' );
+$privacy_selected  = $privacy_custom_url ? 'custom' : ( $privacy_page_id ? (string) $privacy_page_id : '' );
+$mostrar_textos    = isset( $apg_rgpd_settings['mostrar_textos'] ) ? (bool) $apg_rgpd_settings['mostrar_textos'] : true;
 $tab = 1;
 ?>
 <div class="wrap woocommerce">
@@ -96,55 +97,73 @@ $tab = 1;
 				</tr>
 				<?php endif; ?>
 				<tr valign="top">
+					<th colspan="2"><h2 class="title">
+							<?php esc_html_e( 'GDPR information block', 'apg-gdpr-texts-for-forms' ); ?>
+						</h2>
+					</th>
+				</tr>
+				<tr valign="top">
+					<th scope="row"><label for="apg_rgpd_mostrar_textos">
+							<?php esc_html_e( 'Show information block:', 'apg-gdpr-texts-for-forms' ); ?>
+						</label></th>
+					<td class="forminp">
+						<label>
+							<input type="checkbox" id="apg_rgpd_mostrar_textos" name="apg_rgpd[mostrar_textos]" value="1" <?php checked( $mostrar_textos ); ?> tabindex="<?php echo esc_attr( $tab++ ); ?>" />
+							<?php esc_html_e( 'Enable', 'apg-gdpr-texts-for-forms' ); ?>
+						</label>
+						<p class="description"><?php esc_html_e( 'If disabled, only the acceptance checkbox will be shown, without the GDPR information block, CSS or JavaScript.', 'apg-gdpr-texts-for-forms' ); ?></p>
+					</td>
+				</tr>
+				<tr valign="top" class="apg-textos-row">
 					<th colspan="2"> <h2 class="title">
 							<?php esc_html_e( 'Title', 'apg-gdpr-texts-for-forms' ); ?>
 						</h2>
 					</th>
 				</tr>
-				<tr valign="top">
+				<tr valign="top" class="apg-textos-row">
 					<th scope="row"><label for="apg_rgpd[titulo]">
 							<?php esc_html_e( 'Title', 'apg-gdpr-texts-for-forms' ); echo ":"; ?>
 						</label></th>
 					<td class="forminp"><input id="apg_rgpd[titulo]" name="apg_rgpd[titulo]" type="text" value="<?php echo ( isset( $apg_rgpd_settings['titulo'] ) && ! empty( $apg_rgpd_settings['titulo'] ) ? esc_attr( $apg_rgpd_settings['titulo'] ) : esc_attr(  $textos['titulo'] ) ); ?>" tabindex="<?php echo esc_attr( $tab++ ); ?>" placeholder="<?php esc_attr_e( 'Value for ', 'apg-gdpr-texts-for-forms' ); esc_attr_e( 'Title', 'apg-gdpr-texts-for-forms' ); ?>" /></td>
 				</tr>
-				<tr valign="top">
+				<tr valign="top" class="apg-textos-row">
 					<th scope="row" class="titledesc"><label for="apg_rgpd[conformidad]">
 							<?php esc_html_e( 'Title description', 'apg-gdpr-texts-for-forms' ); echo ":"; ?>
 						</label></th>
 					<td class="forminp"><textarea name="apg_rgpd[conformidad]" id="apg_rgpd[conformidad]" class="large-text" rows="3" tabindex="<?php echo esc_attr( $tab++ ); ?>" placeholder="<?php esc_attr_e( 'Value for ', 'apg-gdpr-texts-for-forms' ); esc_attr_e( 'Title description', 'apg-gdpr-texts-for-forms' ); ?>"><?php echo ( isset( $apg_rgpd_settings['conformidad'] ) && ! empty( $apg_rgpd_settings['conformidad'] ) ? esc_attr( $apg_rgpd_settings['conformidad'] ) : esc_attr( $textos['conformidad'] ) ); ?></textarea></td>
 				</tr>
-				<tr valign="top">
+				<tr valign="top" class="apg-textos-row">
 					<th colspan="2"> <h2 class="title">
 							<?php esc_html_e( 'Responsible', 'apg-gdpr-texts-for-forms' ); ?>
 						</h2>
 					</th>
 				</tr>
-				<tr valign="top">
+				<tr valign="top" class="apg-textos-row">
 					<th scope="row"><label for="apg_rgpd[responsable]">
 							<?php esc_html_e( 'Label for ', 'apg-gdpr-texts-for-forms' ); esc_html_e( 'Responsible', 'apg-gdpr-texts-for-forms' ); echo ":"; ?>
 						</label></th>
 					<td class="forminp"><input id="apg_rgpd[responsable]" name="apg_rgpd[responsable]" type="text" value="<?php echo ( isset( $apg_rgpd_settings['responsable'] ) && ! empty( $apg_rgpd_settings['responsable'] ) ? esc_attr( $apg_rgpd_settings['responsable'] ) : esc_attr( $textos['responsable'] ) ); ?>" tabindex="<?php echo esc_attr( $tab++ ); ?>" placeholder="<?php esc_attr_e( 'Value for ', 'apg-gdpr-texts-for-forms' ); esc_attr_e( 'Responsible', 'apg-gdpr-texts-for-forms' ); ?>" /></td>
 				</tr>
-				<tr valign="top">
+				<tr valign="top" class="apg-textos-row">
 					<th scope="row" class="titledesc"><label for="apg_rgpd[empresa]">
 							<?php esc_html_e( 'Company/Individual:', 'apg-gdpr-texts-for-forms' ); ?>
 						</label></th>
 					<td class="forminp"><input id="apg_rgpd[empresa]" name="apg_rgpd[empresa]" type="text" value="<?php echo ( isset( $apg_rgpd_settings['empresa'] ) && ! empty( $apg_rgpd_settings['empresa'] ) ? esc_attr( $apg_rgpd_settings['empresa'] ) : esc_attr( get_bloginfo( 'name' ) ) ); ?>" tabindex="<?php echo esc_attr( $tab++ ); ?>" placeholder="<?php esc_attr_e( 'Name of Company/Individual', 'apg-gdpr-texts-for-forms' ); ?>" /></td>
 				</tr>
-				<tr valign="top">
+				<tr valign="top" class="apg-textos-row">
 					<th colspan="2"> <h2 class="title">
 							<?php esc_html_e( 'Treatment purposes', 'apg-gdpr-texts-for-forms' ); ?>
 						</h2>
 					</th>
 				</tr>
-				<tr valign="top">
+				<tr valign="top" class="apg-textos-row">
 					<th scope="row"><label for="apg_rgpd[fines]">
 							<?php esc_html_e( 'Label for ', 'apg-gdpr-texts-for-forms' ); esc_html_e( 'Treatment purposes', 'apg-gdpr-texts-for-forms' ); echo ":"; ?>
 						</label></th>
 					<td class="forminp"><input id="apg_rgpd[fines]" name="apg_rgpd[fines]" type="text" value="<?php echo ( isset( $apg_rgpd_settings['fines'] ) && ! empty( $apg_rgpd_settings['fines'] ) ? esc_attr( $apg_rgpd_settings['fines'] ) : esc_attr( $textos['fines'] ) ); ?>" tabindex="<?php echo esc_attr( $tab++ ); ?>" placeholder="<?php esc_attr_e( 'Value for ', 'apg-gdpr-texts-for-forms' ); esc_attr_e( 'Treatment purposes', 'apg-gdpr-texts-for-forms' ); ?>" /></td>
 				</tr>
 				<?php if ( get_default_comment_status() === 'open' ) : ?>
-				<tr valign="top">
+				<tr valign="top" class="apg-textos-row">
 					<th scope="row" class="titledesc"><label for="apg_rgpd[comentarios]">
 							<?php esc_html_e( 'Description for ', 'apg-gdpr-texts-for-forms' ); esc_html_e( 'Treatment purposes', 'apg-gdpr-texts-for-forms' ); echo " (" . esc_attr__( 'Comments', 'apg-gdpr-texts-for-forms' ) . "):"; ?>
 						</label></th>
@@ -152,32 +171,32 @@ $tab = 1;
 				</tr>
 				<?php endif; ?>
 				<?php if ( class_exists( 'woocommerce' ) ) : ?>
-				<tr valign="top">
+				<tr valign="top" class="apg-textos-row">
 					<th scope="row" class="titledesc"><label for="apg_rgpd[woocommerce]">
 							<?php esc_html_e( 'Description for ', 'apg-gdpr-texts-for-forms' ); esc_html_e( 'Treatment purposes', 'apg-gdpr-texts-for-forms' ); echo " (WooCommerce):"; ?>
 						</label></th>
 					<td class="forminp"><textarea name="apg_rgpd[woocommerce]" id="apg_rgpd[woocommerce]" class="large-text" rows="3" tabindex="<?php echo esc_attr( $tab++ ); ?>" placeholder="<?php esc_attr_e( 'Value for ', 'apg-gdpr-texts-for-forms' ); esc_attr_e( 'Treatment purposes', 'apg-gdpr-texts-for-forms' ); echo " (WooCommerce)"; ?>"><?php echo esc_attr( $woocommerce ); ?></textarea></td>
 				</tr>
 				<?php endif; ?>
-				<tr valign="top">
+				<tr valign="top" class="apg-textos-row">
 					<th scope="row" class="titledesc"><label for="apg_rgpd[contacto]">
 							<?php esc_html_e( 'Description for ', 'apg-gdpr-texts-for-forms' ); esc_html_e( 'Treatment purposes', 'apg-gdpr-texts-for-forms' ); echo " (" . esc_attr__( 'Default', 'apg-gdpr-texts-for-forms' ) . "):"; ?>
 						</label></th>
 					<td class="forminp"><textarea name="apg_rgpd[contacto]" id="apg_rgpd[contacto]" class="large-text" rows="3" tabindex="<?php echo esc_attr( $tab++ ); ?>" placeholder="<?php esc_attr_e( 'Value for ', 'apg-gdpr-texts-for-forms' ); esc_attr_e( 'Treatment purposes', 'apg-gdpr-texts-for-forms' ); echo " (" . esc_attr__( 'Default', 'apg-gdpr-texts-for-forms' ) . ")"; ?>"><?php echo ( isset( $apg_rgpd_settings['contacto'] ) && ! empty( $apg_rgpd_settings['contacto'] ) ? esc_attr( $apg_rgpd_settings['contacto'] ) : esc_attr( $textos['contacto'] ) ); ?></textarea></td>
 				</tr>
-				<tr valign="top">
+				<tr valign="top" class="apg-textos-row">
 					<th colspan="2"> <h2 class="title">
 							<?php esc_html_e( 'Your rights', 'apg-gdpr-texts-for-forms' ); ?>
 						</h2>
 					</th>
 				</tr>
-				<tr valign="top">
+				<tr valign="top" class="apg-textos-row">
 					<th scope="row"><label for="apg_rgpd[derechos]">
 							<?php esc_html_e( 'Label for ', 'apg-gdpr-texts-for-forms' ); esc_html_e( 'Your rights', 'apg-gdpr-texts-for-forms' ); echo ":"; ?>
 						</label></th>
 					<td class="forminp"><input id="apg_rgpd[derechos]" name="apg_rgpd[derechos]" type="text" value="<?php echo ( isset( $apg_rgpd_settings['derechos'] ) && ! empty( $apg_rgpd_settings['derechos'] ) ? esc_attr( $apg_rgpd_settings['derechos'] ) : esc_attr( $textos['derechos'] ) ); ?>" tabindex="<?php echo esc_attr( $tab++ ); ?>" placeholder="<?php esc_attr_e( 'value for ', 'apg-gdpr-texts-for-forms' ); esc_attr_e( 'Your rights', 'apg-gdpr-texts-for-forms' ) ?>" /></td>
 				</tr>
-				<tr valign="top">
+				<tr valign="top" class="apg-textos-row">
 					<th scope="row" class="titledesc"><label for="apg_rgpd[acceso]">
 							<?php  esc_html_e( 'Description for ', 'apg-gdpr-texts-for-forms' ); esc_html_e( 'Your rights', 'apg-gdpr-texts-for-forms' ); echo ":"; ?>
 						</label></th>
@@ -242,41 +261,56 @@ $tab = 1;
 					<td class="forminp"><textarea name="apg_rgpd[seguro]" id="apg_rgpd[seguro]" class="large-text" rows="3" tabindex="<?php echo esc_attr( $tab++ ); ?>" placeholder="<?php esc_attr_e( 'Value for ', 'apg-gdpr-texts-for-forms' ); esc_attr_e( 'deletion confirmation', 'apg-gdpr-texts-for-forms' ); ?>"><?php echo ( isset( $apg_rgpd_settings['seguro'] ) && ! empty( $apg_rgpd_settings['seguro'] ) ? esc_attr( $apg_rgpd_settings['seguro'] ) : esc_attr( $textos['seguro'] ) ); ?></textarea></td>
 				</tr>
 				<?php endif; ?>
-				<tr valign="top">
+				<tr valign="top" class="apg-textos-row">
 					<th colspan="2"> <h2 class="title">CSS</h2>
 					</th>
 				</tr>
 			</tbody>
 		</table>
-		<h2 class="title">
-			<?php esc_html_e( 'CSS information', 'apg-gdpr-texts-for-forms' ); ?>
-		</h2>
-		<div class="shortcode-desciption">
-			<p> <?php echo esc_html_e( 'This plugin injects custom CSS when adding the legal texts. The following CSS is injected alongside the text:', 'apg-gdpr-texts-for-forms' ); ?> </p>
-			<pre style="background:#f8f8f8;border:1px solid #ccc;padding:12px;max-width:250px;"><?php echo esc_textarea( wp_unslash( $apg_rgpd_css ) ); // ( isset( $apg_rgpd_settings['css'] ) && ! empty( $apg_rgpd_settings['css'] ) ? esc_textarea( wp_unslash( $apg_rgpd_settings['css'] ) ) : esc_textarea( wp_unslash( $apg_rgpd_css ) ) ) ?></pre>
+		<div id="apg-css-info">
+			<h2 class="title">
+				<?php esc_html_e( 'CSS information', 'apg-gdpr-texts-for-forms' ); ?>
+			</h2>
+			<div class="shortcode-desciption">
+				<p> <?php echo esc_html_e( 'This plugin injects custom CSS when adding the legal texts. The following CSS is injected alongside the text:', 'apg-gdpr-texts-for-forms' ); ?> </p>
+				<pre style="background:#f8f8f8;border:1px solid #ccc;padding:12px;max-width:250px;"><?php echo esc_textarea( wp_unslash( $apg_rgpd_css ) ); ?></pre>
+			</div>
 		</div>
-		<h2 class="title">
-			<?php esc_html_e( 'Shortcode information', 'apg-gdpr-texts-for-forms' ); ?>
-		</h2>
-		<div class="shortcode-desciption">
-			<p> <?php echo wp_kses_post( __( 'This plugin includes the shortcode <code>[apg_rgpd]</code> that allows you to display these texts in any form. You can customize it with the <em>type</em> and <em>class</em> attributes.', 'apg-gdpr-texts-for-forms' ) ); ?> </p>
-			<blockquote>
-				<p> <?php echo wp_kses_post( __( 'The <em>type</em> attribute can be used with these values:', 'apg-gdpr-texts-for-forms' ) ); ?> </p>
-				<ol>
-					<li>comments:
-						<?php esc_html_e( 'to display this text', 'apg-gdpr-texts-for-forms' ); echo esc_html( " '$comments'." ); ?>
-					</li>
-					<li>woocommerce:
-						<?php esc_html_e( 'to display this text', 'apg-gdpr-texts-for-forms' ); echo esc_html( " '$woocommerce'." ); ?>
-					</li>
-				</ol>
-				<p> <?php echo wp_kses_post( __( 'The <em>class</em> attribute can be used to customize the appearance using custom CSS.', 'apg-gdpr-texts-for-forms' ) ); ?> </p>
-				<p>
-					<?php esc_html_e( 'Example of use:', 'apg-gdpr-texts-for-forms' ); ?>
-					<code>[apg_rgpd type="woocommerce" class="custom_class"]</code> </p>
-			</blockquote>
-			<p> <?php echo wp_kses_post( __( 'Preview of the shortcode <code>[apg_rgpd]</code>:', 'apg-gdpr-texts-for-forms' ), [ 'code' => [] ] ); ?> </p>
-			<?php echo wp_kses_post( apg_carga_texto_rgpd() ); apg_rgpd_enqueue_assets(); ?> </div>
+		<div id="apg-shortcode-info"<?php echo $mostrar_textos ? '' : ' style="display:none;"'; ?>>
+			<h2 class="title">
+				<?php esc_html_e( 'Shortcode information', 'apg-gdpr-texts-for-forms' ); ?>
+			</h2>
+			<div class="shortcode-desciption">
+				<p> <?php echo wp_kses_post( __( 'This plugin includes the shortcode <code>[apg_rgpd]</code> that allows you to display these texts in any form. You can customize it with the <em>type</em> and <em>class</em> attributes.', 'apg-gdpr-texts-for-forms' ) ); ?> </p>
+				<blockquote>
+					<p> <?php echo wp_kses_post( __( 'The <em>type</em> attribute can be used with these values:', 'apg-gdpr-texts-for-forms' ) ); ?> </p>
+					<ol>
+						<li>comments:
+							<?php esc_html_e( 'to display this text', 'apg-gdpr-texts-for-forms' ); echo esc_html( " '$comments'." ); ?>
+						</li>
+						<li>woocommerce:
+							<?php esc_html_e( 'to display this text', 'apg-gdpr-texts-for-forms' ); echo esc_html( " '$woocommerce'." ); ?>
+						</li>
+					</ol>
+					<p> <?php echo wp_kses_post( __( 'The <em>class</em> attribute can be used to customize the appearance using custom CSS.', 'apg-gdpr-texts-for-forms' ) ); ?> </p>
+					<p>
+						<?php esc_html_e( 'Example of use:', 'apg-gdpr-texts-for-forms' ); ?>
+						<code>[apg_rgpd type="woocommerce" class="custom_class"]</code> </p>
+				</blockquote>
+				<p> <?php echo wp_kses_post( __( 'Preview of the shortcode <code>[apg_rgpd]</code>:', 'apg-gdpr-texts-for-forms' ), [ 'code' => [] ] ); ?> </p>
+				<?php
+				$_bk = isset( $apg_rgpd_settings['mostrar_textos'] ) ? $apg_rgpd_settings['mostrar_textos'] : null;
+				$apg_rgpd_settings['mostrar_textos'] = 1;
+				echo wp_kses_post( apg_carga_texto_rgpd() );
+				if ( null !== $_bk ) {
+					$apg_rgpd_settings['mostrar_textos'] = $_bk;
+				} else {
+					unset( $apg_rgpd_settings['mostrar_textos'] );
+				}
+				apg_rgpd_enqueue_assets();
+				?>
+			</div>
+		</div>
 		<?php submit_button(); ?>
 	</form>
 </div>

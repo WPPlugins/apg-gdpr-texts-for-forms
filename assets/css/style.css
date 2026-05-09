@@ -18,7 +18,7 @@ table.apg-table,
 .imagen:hover,
 .estrellas .star-rating .star:hover,
 div.informacion a:hover {
-    -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=80)";
+    -ms-filter: 'progid:DXImageTransform.Microsoft.Alpha(Opacity=80)';
     filter: alpha(opacity=80);
     -moz-opacity: 0.8;
     -khtml-opacity: 0.8;
@@ -89,21 +89,22 @@ div.informacion a {
 }
 
 .genericon-x:before {
-    content: "𝕏";
+    content: '𝕏';
     display: block;
     line-height: 11px;
 }
 
 .woocommerce table.form-table.apg-table .select2-container {
     min-width: auto !important;
+    height: 40px;
 }
 
 table.apg-table .select2-container,
 table.apg-table textarea,
 table.apg-table select,
-table.apg-table input[type=text],
-table.apg-table input[type=number],
-table.apg-table input[type=url] {
+table.apg-table input[type='text'],
+table.apg-table input[type='number'],
+table.apg-table input[type='url'] {
     min-width: 100%;
     max-width: 100%;
     width: 100% !important;
@@ -111,6 +112,33 @@ table.apg-table input[type=url] {
 
 table.apg-table textarea {
     min-height: 200px;
+}
+
+.woocommerce table.form-table.apg-table .select2-container--default .select2-selection--single,
+table.apg-table .select2-container--default .select2-selection--single {
+    height: 40px !important;
+}
+
+.woocommerce
+    table.form-table.apg-table
+    .select2-container--default
+    .select2-selection--single
+    .select2-selection__rendered,
+table.apg-table
+    .select2-container--default
+    .select2-selection--single
+    .select2-selection__rendered {
+    line-height: 38px !important;
+    padding: 0 20px 0 12px;
+}
+
+.woocommerce
+    table.form-table.apg-table
+    .select2-container--default
+    .select2-selection--single
+    .select2-selection__arrow,
+table.apg-table .select2-container--default .select2-selection--single .select2-selection__arrow {
+    height: 38px !important;
 }
 
 @media screen and (max-width: 806px) {
