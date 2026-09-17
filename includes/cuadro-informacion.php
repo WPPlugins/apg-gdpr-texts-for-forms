@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
 	<div class="fila">
 		<div class="columna">
 			<p>
-				<?php esc_html_e( 'If you enjoyed and find helpful this plugin, please make a donation:', 'apg-gdpr-texts-for-forms' ); ?>
+				<?php esc_html_e( 'If you enjoy this plugin and find it helpful, please make a donation:', 'apg-gdpr-texts-for-forms' ); ?>
 			</p>
 			<p><a href="<?php echo esc_url( $apg_rgpd['donacion'] ); ?>" target="_blank" title="<?php esc_attr_e( 'Make a donation by ', 'apg-gdpr-texts-for-forms' ); ?>APG"><span class="genericon genericon-cart"></span></a></p>
 		</div>
@@ -40,9 +40,9 @@ defined( 'ABSPATH' ) || exit;
 	<div class="fila final">
 		<div class="columna">
 			<p>
-				<?php esc_html_e( 'Contact with us:', 'apg-gdpr-texts-for-forms' ); ?>
+				<?php esc_html_e( 'Contact us:', 'apg-gdpr-texts-for-forms' ); ?>
 			</p>
-			<p><a href="mailto:info@artprojectgroup.es" title="<?php esc_attr_e( 'Contact with us by ', 'apg-gdpr-texts-for-forms' ); ?>e-mail"><span class="genericon genericon-mail"></span></a></p>
+			<p><a href="mailto:info@artprojectgroup.es" title="<?php esc_attr_e( 'Contact us by ', 'apg-gdpr-texts-for-forms' ); ?>e-mail"><span class="genericon genericon-mail"></span></a></p>
 		</div>
 		<div class="columna">
 			<p>

@@ -1,17 +1,18 @@
 <?php
 /*
 Plugin Name: APG GDPR texts for forms
-Version: 0.9.0
+Version: 1.0.0
 Plugin URI: https://artprojectgroup.es/plugins-para-wordpress/apg-textos-rgpd-para-formularios
 Description: Add GDPR texts for WordPress and WooCommerce forms.
 Author URI: https://artprojectgroup.es/
 Author: Art Project Group
-License: GNU General Public License v2 or later
-License URI: https://www.gnu.org/licenses/gpl-2.0.html
+License: GNU General Public License v3 or later
+License URI: https://www.gnu.org/licenses/gpl-3.0.html
 Requires at least: 5.0
-Tested up to: 7.0
+Tested up to: 7.2
+Requires PHP: 7.4
 WC requires at least: 5.6
-WC tested up to: 10.8.0
+WC tested up to: 11.1.0
 
 Text Domain: apg-gdpr-texts-for-forms
 Domain Path: /languages
@@ -26,7 +27,7 @@ defined( 'ABSPATH' ) || exit;
 
 // Definimos constantes.
 define( 'DIRECCION_apg_rgpd', plugin_basename( __FILE__ ) );
-define( 'VERSION_apg_rgpd', '0.9.0' );
+define( 'VERSION_apg_rgpd', '1.0.0' );
 
 // Funciones generales de APG.
 include_once( 'includes/admin/funciones-apg.php' );
@@ -89,6 +90,19 @@ function apg_rgpd_limpia_opciones( $campos ) {
 		$limpios['privacy_custom_url'] = esc_url_raw( $campos['privacy_custom_url'] );
 	}
 
+	/*
+	 * El formulario oculta campos según el contexto (página de privacidad ya configurada,
+	 * comentarios cerrados, WooCommerce ausente). Esos campos no viajan en el POST y options.php
+	 * sustituye la opción completa, así que sin esta fusión se borraban en silencio al guardar.
+	 * Lo enviado siempre gana, de modo que vaciar un campo visible sigue funcionando.
+	 */
+	$guardados = get_option( 'apg_rgpd', array() );
+	if ( ! is_array( $guardados ) ) {
+		$guardados = array();
+	}
+	$limpios = array_merge( $guardados, $limpios );
+
+	// La casilla se renderiza siempre: su ausencia significa desactivada, no «sin cambios».
 	$limpios['mostrar_textos'] = isset( $campos['mostrar_textos'] ) ? 1 : 0;
 
 	return $limpios;
@@ -135,22 +149,38 @@ function apg_carga_texto_rgpd( $tipo = 'contact', $checkout = false, $clase = ''
 	// Carga el CSS y JavaScript necesario.
 	add_action( 'wp_enqueue_scripts', 'apg_rgpd_enqueue_assets' );
 
-	// Clases.
+	/*
+	 * Clases.
+	 *
+	 * $clase llega del atributo class del shortcode [apg_rgpd], así que lo controla cualquiera
+	 * que pueda escribir contenido: basta un colaborador. Sin escapar, un valor como
+	 * '"><img src=x onerror=...>' cerraba el atributo y el div e inyectaba HTML en la página, y
+	 * kses no lo impedía porque al guardar la entrada el shortcode es sólo texto: el marcado no
+	 * existe hasta que do_shortcode() lo expande al pintar.
+	 */
 	$checkout = $checkout ? ' checkout' : '';
-	$clase    = $clase ? " $clase" : '';
+	$clase    = $clase ? ' ' . $clase : '';
 
 	// Texto común.
-	$rgpd  = '<div class="RGPD' . $clase . '">';
+	$rgpd  = '<div class="' . esc_attr( 'RGPD' . $clase ) . '">';
 	$rgpd .= '<p class="datos' . $checkout . '"><strong>' . esc_attr( $textos['titulo'] ) . ':</strong> ' . esc_attr( $textos['conformidad'] ) . ': <span>(+)</span></p>';
 	$rgpd .= '<ul class="informacion' . $checkout . '"><li><strong>' . esc_attr( $textos['responsable'] ) . ': </strong>' . esc_attr( $textos['empresa'] ) . '.</li>';
-	// Cambia la línea según el tipo de formulario.
-	if ( 'comments' === $tipo ) {
-		$rgpd .= '<li><strong>' . esc_attr( $textos['fines'] ) . ': </strong>' . esc_attr( $textos['comentarios'] ) . '</li>';
-	} elseif ( 'woocommerce' === $tipo ) {
-		$rgpd .= '<li><strong>' . esc_attr( $textos['fines'] ) . ': </strong>' . esc_attr( $textos['woocommerce'] ) . '</li>';
-	} elseif ( 'contact' === $tipo ) {
-		$rgpd .= '<li><strong>' . esc_attr( $textos['fines'] ) . ': </strong>' . esc_attr( $textos['contacto'] ) . '</li>';
-	}
+	/*
+	 * Cambia la línea según el tipo de formulario.
+	 *
+	 * El tipo también llega del shortcode, así que se resuelve contra la lista de valores
+	 * conocidos en lugar de compararlo uno por uno: con un valor desconocido —una errata, o
+	 * «contacto» en castellano— el bloque se pintaba sin la línea de finalidades, que es
+	 * justamente su contenido principal. Ahora cae en el valor por omisión.
+	 */
+	$finalidades = array(
+		'comments'    => 'comentarios',
+		'woocommerce' => 'woocommerce',
+		'contact'     => 'contacto',
+	);
+	$finalidad   = isset( $finalidades[ $tipo ] ) ? $finalidades[ $tipo ] : 'contacto';
+
+	$rgpd .= '<li><strong>' . esc_attr( $textos['fines'] ) . ': </strong>' . esc_attr( $textos[ $finalidad ] ) . '</li>';
 	// Texto común.
 	$rgpd .= '<li><strong>' . esc_attr( $textos['derechos'] ) . ': </strong>' . apg_rgpd_reemplaza_enlace( esc_attr( $textos['acceso'] ) ) . '</li></ul>';
 	$rgpd .= '</div>';
@@ -228,14 +258,23 @@ function apg_rgpd_enqueue_assets() {
 	// $apg_rgpd_css = isset( $apg_rgpd_settings['css'] ) && ! empty( $apg_rgpd_settings['css'] ) ? wp_unslash( $apg_rgpd_settings['css'] ) : wp_unslash( $apg_rgpd_css );
 	wp_add_inline_style( 'apg-rgpd-style', wp_unslash( $apg_rgpd_css ) );
 
-	// Añade el JavaScript en línea.
+	/*
+	 * Añade el JavaScript en línea.
+	 *
+	 * La cabecera se inyecta como literal JSON en lugar de interpolarse dentro de la cadena JS:
+	 * así el valor no depende de que esc_attr() haya codificado las comillas y los signos de
+	 * menor/mayor para no poder cerrar el literal ni la etiqueta <script>.
+	 */
+	$cabecera_js = wp_json_encode( $cabecera, JSON_HEX_TAG | JSON_UNESCAPED_SLASHES );
+
 	$js = "
     // RGPD en los formularios.
+    var apg_rgpd_cabecera = {$cabecera_js};
     jQuery(document).ready(function($) {
         $('.RGPD p.datos').off('click').on('click', function() {
             // General.
             $(this).next('.RGPD ul.informacion').toggle();
-            $(this).html($(this).next('.RGPD ul.informacion').is(':visible') || $(this).parent().next('.RGPD ul.informacion').is(':visible') ? '{$cabecera} <span>(-)</span>' : '{$cabecera} <span>(+)</span>');
+            $(this).html($(this).next('.RGPD ul.informacion').is(':visible') || $(this).parent().next('.RGPD ul.informacion').is(':visible') ? apg_rgpd_cabecera + ' <span>(-)</span>' : apg_rgpd_cabecera + ' <span>(+)</span>');
             // Comentarios y valoraciones de productos.
             $(this).parent().next('.RGPD ul.informacion').toggle();
         });
@@ -255,6 +294,14 @@ function apg_rgpd_sobrescribiendo_jetpack( $jetpack ) {
 	if ( false === get_transient( 'apg_rgpd_jetpack' ) ) {
 		set_transient( 'apg_rgpd_jetpack', $jetpack, WEEK_IN_SECONDS );
 	}
+
+	/*
+	 * Devuelve cadena vacía a propósito: apg_rgpd_campos_comentarios() vuelve a imprimir este
+	 * marcado junto al bloque RGPD, así que dejarlo también en su posición original lo duplicaría.
+	 * Antes se devolvía null de forma implícita, con el mismo efecto pero sin que se viera la
+	 * intención y con aspecto de callback de filtro olvidado.
+	 */
+	return '';
 }
 add_filter( 'jetpack_comment_subscription_form', 'apg_rgpd_sobrescribiendo_jetpack' );
 
@@ -269,13 +316,14 @@ function apg_rgpd_usa_wpdiscuz() {
 		return true;
 	}
 
-	// Detección por petición AJAX típica de wpDiscuz.
-	// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Detección de contexto, sin persistencia.
-	$action = isset( $_POST['action'] ) ? sanitize_key( wp_unslash( $_POST['action'] ) ) : '';
-	if ( 'wpdaddcomment' === $action ) {
-		return true;
-	}
-
+	/*
+	 * Aquí había una detección por $_POST['action'] === 'wpdaddcomment'. Esa rama solo era
+	 * alcanzable cuando wpDiscuz NO está instalado (si lo está, la comprobación de arriba ya ha
+	 * devuelto true), de modo que cualquiera podía enviar action=wpdaddcomment junto a un
+	 * comentario nativo para que esta función devolviese true y apg_valida_comentario() se
+	 * saltase la validación de consentimiento. Una decisión de seguridad no puede depender de
+	 * un dato que envía quien hace la petición.
+	 */
 	return false;
 }
 
@@ -312,7 +360,7 @@ function apg_rgpd_campos_comentarios( $boton ) {
 	$campos  = get_transient( 'apg_rgpd_jetpack' );
 	$campos .= apg_carga_texto_rgpd( 'comments' );
 	$campos .= '<p class="comment-form-privacy"><input type="checkbox" name="privacy" id="privacy" value="privacy-key" style="width: auto; -moz-appearance: checkbox; -webkit-appearance: checkbox;" class="privacyBox" aria-required="true" required="required" /> ';
-	$campos .= '<label class="privacy-label" id="privacy-label" for="privacy">' . esc_attr( $textos['checkbox'] ) . ' <span class="required">*</span></label></label>';
+	$campos .= '<label class="privacy-label" id="privacy-label" for="privacy">' . esc_attr( $textos['checkbox'] ) . ' <span class="required">*</span></label>';
 	$campos .= '</p>';
 
 	return $campos . $boton;
@@ -332,8 +380,16 @@ function apg_valida_comentario() {
 	// Variables.
 	$textos = apg_rgpd_dame_textos();
 
-	// phpcs:ignore WordPress.Security.NonceVerification.Missing -- No se puede usar nonce en este contexto controlado
-	if ( ! isset( $_POST['privacy'] ) || 'privacy-key' !== $_POST['privacy'] ) {
+	/*
+	 * Los comentarios nativos son públicos y el núcleo no emite ningún nonce para ellos:
+	 * wp-comments-post.php:25 llama a wp_handle_comment_submission( wp_unslash( $_POST ) ) y es
+	 * esa función la que dispara pre_comment_on_post (wp-includes/comment.php:4086). No hay nonce
+	 * que verificar, de modo que la supresión siguiente es inevitable, no una comodidad.
+	 */
+	// phpcs:ignore WordPress.Security.NonceVerification.Missing -- pre_comment_on_post no tiene nonce en el núcleo: wp-comments-post.php:25 -> wp-includes/comment.php:4086.
+	$privacidad = isset( $_POST['privacy'] ) ? sanitize_text_field( wp_unslash( $_POST['privacy'] ) ) : '';
+
+	if ( 'privacy-key' !== $privacidad ) {
 		wp_die(
 			'<p><strong>Error</strong>: ' . esc_attr( $textos['validacion'] ) . '</p>',
 			esc_attr__( 'Comment Submission Failure', 'apg-gdpr-texts-for-forms' ),
@@ -350,8 +406,18 @@ add_action( 'pre_comment_on_post', 'apg_valida_comentario', 10 );
 WooCommerce
 */
 // ¿Está activo WooCommerce?
-include_once( ABSPATH . 'wp-admin/includes/plugin.php' );
-if ( is_plugin_active( 'woocommerce/woocommerce.php' ) || ( is_multisite() && is_network_only_plugin( 'woocommerce/woocommerce.php' ) ) ) {
+if ( ! function_exists( 'is_plugin_active' ) ) {
+	include_once ABSPATH . 'wp-admin/includes/plugin.php';
+}
+/*
+ * Se elimina la segunda condición que había aquí: is_network_only_plugin() no dice si el plugin
+ * está activado en red, sino si su cabecera declara «Network: true»
+ * (wp-admin/includes/plugin.php:605-611). WooCommerce no la declara, así que siempre era false;
+ * además, en un multisitio sin WooCommerce activo forzaba un get_plugin_data() —lectura de
+ * disco— en cada petición. La activación en red ya la cubre is_plugin_active(), que llama
+ * internamente a is_plugin_active_for_network().
+ */
+if ( is_plugin_active( 'woocommerce/woocommerce.php' ) ) {
     /**
      * Declara compatibilidad con HPOS y bloques de carrito/checkout.
      *
@@ -397,9 +463,24 @@ if ( is_plugin_active( 'woocommerce/woocommerce.php' ) || ( is_multisite() && is
 		// Variables.
 		$textos = apg_rgpd_dame_textos();
 
-		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- No se puede usar nonce en este contexto controlado
-		if ( ! isset( $_POST['privacy'] ) || 'privacy-key' !== $_POST['privacy'] ) {
-			$validation_errors = new WP_Error( 'failed_verification', esc_attr( $textos['validacion'] ) );
+		/*
+		 * woocommerce_registration_errors nace en wc_create_new_customer()
+		 * (woocommerce/includes/wc-user-functions.php:134), a la que se llama desde siete contextos
+		 * distintos: formulario de Mi cuenta, alta durante Finalizar compra clásico, Store API,
+		 * confirmación de pedido por bloques, avisos de stock y el data store de clientes. Sólo el
+		 * primero lleva el nonce woocommerce-register, así que verificarlo aquí rompería el resto.
+		 */
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- El filtro nace en woocommerce/includes/wc-user-functions.php:134, común a flujos con y sin nonce.
+		$privacidad = isset( $_POST['privacy'] ) ? sanitize_text_field( wp_unslash( $_POST['privacy'] ) ) : '';
+
+		if ( 'privacy-key' !== $privacidad ) {
+			// Se acumula el error en lugar de sustituir el WP_Error recibido: reemplazarlo descartaba
+			// los errores propios de WooCommerce (email ya registrado, contraseña débil...).
+			if ( ! is_wp_error( $validation_errors ) ) {
+				$validation_errors = new WP_Error();
+			}
+
+			$validation_errors->add( 'failed_verification', esc_attr( $textos['validacion'] ) );
 		}
 
 		return $validation_errors;
@@ -436,8 +517,27 @@ if ( is_plugin_active( 'woocommerce/woocommerce.php' ) || ( is_multisite() && is
 		// Variables.
 		$textos = apg_rgpd_dame_textos();
 
-		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- No se puede usar nonce en este contexto controlado
-		if ( is_checkout() && ( ! isset( $_POST['privacy'] ) || 'privacy-key' !== $_POST['privacy'] ) ) {
+		/*
+		 * woocommerce_checkout_process sólo se dispara en WC_Checkout::process_checkout()
+		 * (woocommerce/includes/class-wc-checkout.php:1378), después de que esa misma función haya
+		 * verificado el nonce woocommerce-process_checkout en la línea 1357 y haya lanzado una
+		 * excepción si no era válido. Se vuelve a verificar aquí para no depender de ese contrato
+		 * ajeno y para no tener que silenciar el sniff.
+		 */
+		$nonce = '';
+		if ( isset( $_REQUEST['woocommerce-process-checkout-nonce'] ) ) {
+			$nonce = sanitize_text_field( wp_unslash( $_REQUEST['woocommerce-process-checkout-nonce'] ) );
+		} elseif ( isset( $_REQUEST['_wpnonce'] ) ) {
+			$nonce = sanitize_text_field( wp_unslash( $_REQUEST['_wpnonce'] ) );
+		}
+
+		if ( ! wp_verify_nonce( $nonce, 'woocommerce-process_checkout' ) ) {
+			return;
+		}
+
+		$privacidad = isset( $_POST['privacy'] ) ? sanitize_text_field( wp_unslash( $_POST['privacy'] ) ) : '';
+
+		if ( is_checkout() && 'privacy-key' !== $privacidad ) {
 			wc_add_notice( esc_attr( $textos['validacion'] ), 'error' );
 		}
 	}
@@ -459,9 +559,12 @@ if ( is_plugin_active( 'woocommerce/woocommerce.php' ) || ( is_multisite() && is
 			// Registra el JavaScript.
 			wp_register_script( 'apg-rgpd-script-checkout', false, array( 'jquery' ), VERSION_apg_rgpd, true );
 
-			// Añade el JavaScript en línea.
+			// Añade el JavaScript en línea (cabecera como literal JSON, igual que en el resto).
+			$cabecera_js = wp_json_encode( $cabecera, JSON_HEX_TAG | JSON_UNESCAPED_SLASHES );
+
 			$js = "
             // RGPD en Finalizar compra.
+            var apg_rgpd_cabecera = {$cabecera_js};
             function apg_rgpd_init_checkout() {
                 jQuery(document.body).on('updated_checkout', function() { // Re-inicializa después de recarga AJAX.
                     apg_rgpd_bind_events();
@@ -474,7 +577,10 @@ if ( is_plugin_active( 'woocommerce/woocommerce.php' ) || ( is_multisite() && is
             function apg_rgpd_bind_events() {
                 jQuery('p.checkout').off('click').on('click', function() {
                     jQuery('ul.checkout').toggle();
-                    jQuery('p.checkout').html($('ul.checkout').is(':visible') ? '{$cabecera} <span>(-)</span>' : '{$cabecera} <span>(+)</span>');
+                    // jQuery() en lugar de $(): apg_rgpd_bind_events() es una función global y
+                    // WordPress carga jQuery en modo noConflict, así que $ no existe aquí y esta
+                    // línea lanzaba ReferenceError, dejando la etiqueta (+)/(-) sin actualizar.
+                    jQuery('p.checkout').html(jQuery('ul.checkout').is(':visible') ? apg_rgpd_cabecera + ' <span>(-)</span>' : apg_rgpd_cabecera + ' <span>(+)</span>');
                 });
             }
             
@@ -488,11 +594,116 @@ if ( is_plugin_active( 'woocommerce/woocommerce.php' ) || ( is_multisite() && is
 	}
 	add_action( 'wp_enqueue_scripts', 'apg_rgpd_enqueue_checkout_script' );
 
-    /**
-     * Encola y localiza el script para el checkout basado en bloques de WooCommerce.
-     *
-     * @return void
-     */
+	/**
+	 * Declara el dato de consentimiento RGPD en el endpoint de Finalizar compra de la Store API.
+	 *
+	 * El checkout de bloques no envía el formulario: publica un JSON en la Store API. Sin declarar
+	 * el dato, la aceptación que marca el cliente no llega al servidor y no hay nada que validar
+	 * ni que guardar, que es lo que pasaba hasta ahora: la casilla sólo se comprobaba en el
+	 * navegador y bastaba con desactivar JavaScript o llamar a la API para pedir sin aceptarla.
+	 *
+	 * @return void
+	 */
+	function apg_rgpd_registra_store_api() {
+		if ( ! function_exists( 'woocommerce_store_api_register_endpoint_data' ) ) {
+			return;
+		}
+
+		woocommerce_store_api_register_endpoint_data(
+			array(
+				'endpoint'        => 'checkout',
+				'namespace'       => 'apg-rgpd',
+				'schema_callback' => 'apg_rgpd_store_api_schema',
+			)
+		);
+
+		// Sin RouteException no hay forma de abortar el pedido con un mensaje, así que no se
+		// engancha la validación: mejor no registrarla que dejar un error sin controlar.
+		if ( class_exists( '\Automattic\WooCommerce\StoreApi\Exceptions\RouteException' ) ) {
+			add_action( 'woocommerce_store_api_checkout_update_order_from_request', 'apg_rgpd_valida_checkout_bloques', 10, 2 );
+		}
+	}
+	add_action( 'woocommerce_blocks_loaded', 'apg_rgpd_registra_store_api' );
+
+	/**
+	 * Esquema del dato de consentimiento que viaja en las extensiones del checkout.
+	 *
+	 * @return array Definición del campo.
+	 */
+	function apg_rgpd_store_api_schema() {
+		return array(
+			'acepta' => array(
+				'description' => __( 'Whether the customer has accepted the privacy policy.', 'apg-gdpr-texts-for-forms' ),
+				'type'        => array( 'boolean', 'null' ),
+				'context'     => array(),
+				'arg_options' => array(
+					'sanitize_callback' => 'rest_sanitize_boolean',
+				),
+			),
+		);
+	}
+
+	/**
+	 * Exige la aceptación de la privacidad y la registra en el pedido en el checkout de bloques.
+	 *
+	 * @param WC_Order         $pedido   Pedido en curso.
+	 * @param WP_REST_Request  $peticion Petición completa de la Store API.
+	 * @return void
+	 * @throws \Automattic\WooCommerce\StoreApi\Exceptions\RouteException Si no se ha aceptado.
+	 */
+	function apg_rgpd_valida_checkout_bloques( $pedido, $peticion ) {
+		/*
+		 * Este gancho también salta en las peticiones PUT que van actualizando el pedido borrador
+		 * mientras el cliente rellena el formulario (WC_Checkout route, get_route_update_response).
+		 * Exigir la aceptación ahí daría un error en mitad del formulario, así que sólo se valida
+		 * el POST que hace el pedido, que es el que dispara get_route_post_response().
+		 */
+		if ( 'POST' !== $peticion->get_method() ) {
+			return;
+		}
+
+		/**
+		 * Permite desactivar la validación en servidor del checkout de bloques.
+		 *
+		 * Útil si la tienda cobra con métodos exprés (Apple Pay, Google Pay), que publican en la
+		 * Store API sin pasar por el formulario y por tanto sin la aceptación.
+		 *
+		 * @param bool $valida Si se exige la aceptación.
+		 */
+		if ( ! apply_filters( 'apg_rgpd_valida_checkout_bloques', true ) ) {
+			return;
+		}
+
+		$extensiones = $peticion->get_param( 'extensions' );
+		$acepta      = is_array( $extensiones ) && ! empty( $extensiones['apg-rgpd']['acepta'] );
+
+		if ( ! $acepta ) {
+			$textos = apg_rgpd_dame_textos();
+
+			/*
+			 * esc_html() es lo que exige el sniff EscapeOutput.ExceptionNotEscaped y es el mismo
+			 * patrón que usa WooCommerce al relanzar sus excepciones en esta ruta
+			 * (StoreApi/Routes/V1/Checkout.php, esc_html( $e->getMessage() )). El texto ya viene
+			 * saneado de apg_rgpd_dame_textos(), así que esto no lo codifica dos veces:
+			 * _wp_specialchars() respeta las entidades que ya son válidas.
+			 */
+			throw new \Automattic\WooCommerce\StoreApi\Exceptions\RouteException(
+				'apg_rgpd_privacidad_no_aceptada',
+				esc_html( $textos['validacion'] ),
+				400
+			);
+		}
+
+		// Deja constancia del consentimiento. El pedido se guarda después, en update_status().
+		$pedido->update_meta_data( '_apg_rgpd_consentimiento', 'yes' );
+		$pedido->update_meta_data( '_apg_rgpd_consentimiento_fecha', gmdate( 'Y-m-d H:i:s' ) );
+	}
+
+	/**
+	 * Encola el script que inserta el bloque de textos RGPD en el checkout basado en bloques.
+	 *
+	 * @return void
+	 */
 	function apg_rgpd_checkout_block() {
 		if ( is_checkout() ) {
 			// Variables.
@@ -501,7 +712,34 @@ if ( is_plugin_active( 'woocommerce/woocommerce.php' ) || ( is_multisite() && is
 			// Registra el JavaScript.
 			wp_register_script( 'apg-rgpd-script-blocks', plugin_dir_url( DIRECCION_apg_rgpd ) . 'assets/js/rgpd.js', array( 'jquery', 'wc-blocks-checkout' ), VERSION_apg_rgpd, true );
 
-			$checkbox = apg_carga_texto_rgpd( 'woocommerce', true ) .
+			// Estilo del bloque.
+			wp_register_style( 'apg-rgpd-style-blocks', false, array(), VERSION_apg_rgpd );
+			wp_enqueue_style( 'apg-rgpd-style-blocks' );
+			/*
+			 * Hasta la versión anterior la casilla se inyectaba dentro del bloque de términos y
+			 * heredaba su separación (.wc-block-checkout__terms lleva margin: 0 0 36px). Ahora se
+			 * inserta después de ese bloque, para que WooCommerce no acabe pintando el error de
+			 * sus propios términos debajo de esta casilla, así que hay que reponer ese hueco o el
+			 * botón de pago queda pegado. Los 36px son los que usa WooCommerce entre bloques.
+			 *
+			 * El margen va en el bloque del botón y no en la casilla para que el hueco sea el
+			 * mismo se muestre o no el mensaje de error, que se inserta entre las dos. El selector
+			 * de hermano general lo limita al caso en que la casilla está realmente insertada.
+			 */
+			$css = '.RGPD { margin-top: 16px; }
+#privacy-policy-checkbox ~ .wp-block-woocommerce-checkout-actions-block { margin-top: 36px; }';
+
+			wp_add_inline_style( 'apg-rgpd-style-blocks', $css );
+
+			/*
+			 * Textos y casilla, que rgpd.js inserta junto a los términos y condiciones, justo
+			 * encima del botón de pago. La casilla la pinta el plugin y no la API de campos
+			 * adicionales de WooCommerce porque ésta sólo puede colocarla en el bloque de
+			 * información adicional, que va muy por encima del botón y rompe el orden que tiene
+			 * el checkout clásico. Lo que sí es nuevo es que su valor viaja a la Store API y se
+			 * valida en el servidor: ver apg_rgpd_registra_store_api().
+			 */
+			$bloque = apg_carga_texto_rgpd( 'woocommerce', true ) .
 			'<div id="privacy-policy-checkbox" class="wc-block-components-checkbox">
                 <label for="privacy_policy_checkbox">
                     <input id="privacy_policy_checkbox" name="privacy_policy_checkbox" class="wc-block-components-checkbox__input" type="checkbox" aria-invalid="false" required><svg class="wc-block-components-checkbox__mark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 20"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"></path></svg>
@@ -509,14 +747,29 @@ if ( is_plugin_active( 'woocommerce/woocommerce.php' ) || ( is_multisite() && is
                 </label>
             </div>';
 
-			// Pasa el contenido del checkout.
-			wp_localize_script(
+			/*
+			 * Pasa el contenido del checkout.
+			 *
+			 * No se usa wp_localize_script(): WP_Scripts::localize() aplica
+			 * html_entity_decode( $valor, ENT_QUOTES, 'UTF-8' ) a todos los valores escalares
+			 * (wp-includes/class-wp-scripts.php:664), lo que deshace el esc_attr() de los textos.
+			 * Como rgpd.js inserta estos valores como HTML (.before(), .prepend(), .html()), un
+			 * texto guardado en los ajustes como «&lt;img src=x onerror=...&gt;» volvía a
+			 * convertirse en HTML real y se ejecutaba en la página de pago. wp_add_inline_script()
+			 * no decodifica nada y las entidades las resuelve el parser de HTML al insertarlas, así
+			 * que el texto legítimo se sigue viendo exactamente igual mientras el marcado inyectado
+			 * queda como texto plano.
+			 */
+			$datos = array(
+				'html'       => $bloque,
+				'cabecera'   => '<strong>' . esc_attr( $textos['titulo'] ) . ':</strong> ' . esc_attr( $textos['conformidad'] ) . ':',
+				'validacion' => esc_attr( $textos['validacion'] ),
+			);
+
+			wp_add_inline_script(
 				'apg-rgpd-script-blocks',
-				'apg_rgpd',
-				array(
-					'html'     => $checkbox,
-					'cabecera' => '<strong>' . esc_attr( $textos['titulo'] ) . ':</strong> ' . esc_attr( $textos['conformidad'] ) . ':',
-				)
+				'var apg_rgpd = ' . wp_json_encode( $datos, JSON_HEX_TAG | JSON_UNESCAPED_SLASHES ) . ';',
+				'before'
 			);
 
 			// Encola el JavaScript en Bloque Finalizar compra.
@@ -590,12 +843,32 @@ function apg_rgpd_enqueue_cuenta_script( $textos ) {
  * @return void
  */
 function apg_rgpd_borra_cuenta() {
+	/*
+	 * ?wc-api=wc-delete-account es un endpoint público: LegacyRestApiStub::maybe_process_wc_api_query_var()
+	 * dispara woocommerce_api_{ruta} para cualquier visitante, con o sin sesión. Sin esta comprobación,
+	 * un visitante anónimo llegaba a wp_delete_user( get_current_user_id() ) con el id 0 si superaba
+	 * el nonce. Se exige sesión antes de cualquier otra cosa.
+	 */
+	if ( ! is_user_logged_in() ) {
+		wp_safe_redirect( wc_get_page_permalink( 'myaccount' ) );
+		exit;
+	}
+
 	if ( ! current_user_can( 'manage_options' ) ) {
 		if ( check_admin_referer( 'wc_delete_user' ) ) {
 			if ( file_exists( ABSPATH . 'wp-admin/includes/user.php' ) ) {
 				require_once ABSPATH . 'wp-admin/includes/user.php';
 			}
-			wp_delete_user( get_current_user_id() );
+			/*
+			 * wp_delete_user() sin segundo argumento borra también todas las entradas del
+			 * usuario (wp-admin/includes/user.php, rama $reassign === null), que es lo que pide
+			 * un borrado RGPD para un cliente pero es pérdida irreversible para un autor o un
+			 * editor. Se mantiene ese comportamiento por omisión y se deja el filtro para que un
+			 * sitio con contenido de terceros pueda reasignarlo a otro usuario.
+			 */
+			$reasignar = apply_filters( 'apg_rgpd_reasignar_contenido', null, get_current_user_id() );
+
+			wp_delete_user( get_current_user_id(), $reasignar );
 			wp_safe_redirect( home_url() );
 			exit;
 		}
@@ -630,22 +903,18 @@ add_shortcode( 'apg_rgpd', 'apg_rgpd_shortcode' );
 add_filter( 'wpcf7_form_elements', 'do_shortcode' );
 
 /**
- * Registra el hook de desinstalación del plugin en la activación.
- *
- * @return void
- */
-function apg_rgpd_instalar() {
-	register_uninstall_hook( __FILE__, 'apg_rgpd_desinstalar' );
-}
-register_activation_hook( __FILE__, 'apg_rgpd_instalar' );
-
-/**
  * Limpia transitorios y borra la opción persistida del plugin.
  *
  * @return void
  */
 function apg_rgpd_desinstalar() {
 	delete_transient( 'apg_rgpd_plugin' );
+	delete_transient( 'apg_rgpd_jetpack' ); // Quedaba huérfano en la base de datos tras desinstalar.
 	delete_option( 'apg_rgpd' );
 }
+/*
+ * Se registra en cada carga y no en la activación: así queda cubierta también una instalación que
+ * se activó antes de existir este hook. register_uninstall_hook() sólo escribe la opción cuando el
+ * valor cambia, de modo que en régimen normal es una lectura de opción ya cacheada.
+ */
 register_uninstall_hook( __FILE__, 'apg_rgpd_desinstalar' );

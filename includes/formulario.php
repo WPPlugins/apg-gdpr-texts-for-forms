@@ -200,7 +200,7 @@ $tab = 1;
 					<th scope="row" class="titledesc"><label for="apg_rgpd[acceso]">
 							<?php  esc_html_e( 'Description for ', 'apg-gdpr-texts-for-forms' ); esc_html_e( 'Your rights', 'apg-gdpr-texts-for-forms' ); echo ":"; ?>
 						</label></th>
-					<td class="forminp"><textarea name="apg_rgpd[acceso]" id="apg_rgpd[acceso]" class="large-text" rows="3" tabindex="<?php echo esc_attr( $tab++ ); ?>" placeholder="<?php esc_attr_e( 'Value for Treatment purposes description comments', 'apg-gdpr-texts-for-forms' ); ?>"><?php echo ( isset( $apg_rgpd_settings['acceso'] ) && ! empty( $apg_rgpd_settings['acceso'] ) ? wp_kses_post( $apg_rgpd_settings['acceso'] ) : esc_attr( $textos['acceso'] ) ); ?></textarea>
+					<td class="forminp"><textarea name="apg_rgpd[acceso]" id="apg_rgpd[acceso]" class="large-text" rows="3" tabindex="<?php echo esc_attr( $tab++ ); ?>" placeholder="<?php esc_attr_e( 'Value for Treatment purposes description comments', 'apg-gdpr-texts-for-forms' ); ?>"><?php echo ( isset( $apg_rgpd_settings['acceso'] ) && ! empty( $apg_rgpd_settings['acceso'] ) ? esc_textarea( $apg_rgpd_settings['acceso'] ) : esc_attr( $textos['acceso'] ) ); ?></textarea>
 						<p class="description" id="apg_rgpd[acceso]-description">
 							<?php
 							if ( empty( get_the_privacy_policy_link() ) ) {

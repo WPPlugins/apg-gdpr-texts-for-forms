@@ -2,14 +2,13 @@
 Contributors: artprojectgroup
 Tags: woocommerce, gdpr, contact form 7
 Requires at least: 5.0
-Tested up to: 7.0
-Stable tag: 0.9.0
-License: GNU General Public License v2 or later
-License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Tested up to: 7.2
+Requires PHP: 7.4
+Stable tag: 1.0.0
 WC requires at least: 5.6
-WC tested up to: 10.8.0
-License: GNU General Public License v2 or later
-License URI: https://www.gnu.org/licenses/gpl-2.0.html
+WC tested up to: 11.1.0
+License: GNU General Public License v3 or later
+License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
 Add GDPR texts for WordPress and WooCommerce forms.
 
@@ -30,6 +29,7 @@ Add GDPR texts for WordPress and WooCommerce forms.
 * Adds the legal texts in the WooCommerce product rating form.
 * Adds the legal texts in the WooCommerce checkout form.
 * Adds a button to delete the account in the WooCommerce Account Details form.
+* Validates the privacy acceptance on the server and records it in the WooCommerce order.
 
 = Translations =
 * Español ([**Art Project Group**](https://artprojectgroup.es/)).
@@ -63,7 +63,7 @@ Remember that you can find more [plugins for WordPress](https://artprojectgroup.
 3. Ready, now you can enjoy it, and if you like it and find it useful, make a [*donation*](https://artprojectgroup.es/tienda/donacion).
 
 == Frequently asked questions ==
-= Configuration is needed? =
+= Is configuration needed? =
 The configuration is very simple since you will only have to customize the predefined texts that the plugin comes with.
 
 == Screenshots ==
@@ -76,6 +76,17 @@ The configuration is very simple since you will only have to customize the prede
 7. Screenshot of WooCommerce product review form.
 
 == Changelog ==
+= 1.0.0 =
+* The privacy acceptance is now required and recorded in the order on the Checkout block, which until now placed orders without it. The new `apg_rgpd_valida_checkout_bloques` filter turns off that server-side check for stores taking express payments.
+* Fixed the settings form emptying the fields it does not display, such as the Privacy Policy page once WordPress has one configured.
+* Fixed the WooCommerce registration discarding its own errors when the privacy checkbox was not accepted.
+* Fixed the GDPR texts being able to output HTML on the Checkout block when saved containing HTML entities.
+* Fixed the comment privacy validation being skipped through a request parameter.
+* Fixed the `class` attribute of the `[apg_rgpd]` shortcode allowing HTML to be injected into the page, which any user able to write content could exploit.
+* Deleting the account now requires an active session, and the new `apg_rgpd_reasignar_contenido` filter reassigns the user content instead of deleting it.
+* The configuration notice is now only shown to users who can configure the plugin.
+* Declared the minimum PHP version required by the plugin.
+* Minor fixes: duplicated closing label tag, leftover transient after uninstalling, administration assets loaded only on the plugin screens, a deprecation notice on PHP 8.1 or later on a new installation, and the `[apg_rgpd]` shortcode losing its purposes line when `type` had an unknown value.
 = 0.9.0 =
 * Added option to show or hide the GDPR information block. When disabled, only the acceptance checkbox is displayed, without text, CSS or JavaScript.
 * Fixed Select2 initialization in the settings page: uses SelectWoo when WooCommerce is active, the WordPress bundled Select2 when available, or the locally bundled Select2 4.0.13 as a last resort.
@@ -103,19 +114,18 @@ The configuration is very simple since you will only have to customize the prede
 * Initial version.
 
 == Upgrade Notice ==
-= 0.9.0 =
-* Added option to show or hide the GDPR information block. When disabled, only the acceptance checkbox is displayed, without text, CSS or JavaScript.
-* Fixed Select2 initialization in the settings page: uses SelectWoo when WooCommerce is active, the WordPress bundled Select2 when available, or the locally bundled Select2 4.0.13 as a last resort.
+= 1.0.0 =
+* The privacy acceptance is now required and recorded in the order on the Checkout block. Check your checkout after updating.
 
 == Translations ==
 * *English*: by [**Art Project Group**](https://artprojectgroup.es/) (default language).
 * *Español*: por [**Art Project Group**](https://artprojectgroup.es/).
 
 == Support ==
-Since **APG GDPR texts for forms** is totally free, **Art Project Group** only provides payment [**Technical Support**](https://artprojectgroup.es/tienda/ticket-de-soporte) service. In any case **Art Project Group** provide any kind of free technical support.
+Since **APG GDPR texts for forms** is totally free, **Art Project Group** only provides payment [**Technical Support**](https://artprojectgroup.es/tienda/ticket-de-soporte) service. In no case does **Art Project Group** provide any kind of free technical support.
 
 == Donation ==
-Did you liked and you have proved useful **APG GDPR texts for forms** on your website? We would appreciate a [small donation](https://artprojectgroup.es/tienda/donacion) that will help us to continue improving this plugin and create more plugins totally free for the entire WordPress community.
+Did you like and find **APG GDPR texts for forms** useful on your website? We would appreciate a [small donation](https://artprojectgroup.es/tienda/donacion) that will help us to continue improving this plugin and create more plugins totally free for the entire WordPress community.
 
 == Thanks ==
 * To all of you who use it.
