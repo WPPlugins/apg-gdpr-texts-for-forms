@@ -1,7 +1,7 @@
 <?php
 /*
 Plugin Name: APG GDPR texts for forms
-Version: 1.0.0
+Version: 1.1.0
 Plugin URI: https://artprojectgroup.es/plugins-para-wordpress/apg-textos-rgpd-para-formularios
 Description: Add GDPR texts for WordPress and WooCommerce forms.
 Author URI: https://artprojectgroup.es/
@@ -12,7 +12,7 @@ Requires at least: 5.0
 Tested up to: 7.2
 Requires PHP: 7.4
 WC requires at least: 5.6
-WC tested up to: 11.1.0
+WC tested up to: 11.1.2
 
 Text Domain: apg-gdpr-texts-for-forms
 Domain Path: /languages
@@ -27,7 +27,7 @@ defined( 'ABSPATH' ) || exit;
 
 // Definimos constantes.
 define( 'DIRECCION_apg_rgpd', plugin_basename( __FILE__ ) );
-define( 'VERSION_apg_rgpd', '1.0.0' );
+define( 'VERSION_apg_rgpd', '1.1.0' );
 
 // Funciones generales de APG.
 include_once( 'includes/admin/funciones-apg.php' );
@@ -88,6 +88,38 @@ function apg_rgpd_limpia_opciones( $campos ) {
 
 	if ( isset( $campos['privacy_custom_url'] ) ) {
 		$limpios['privacy_custom_url'] = esc_url_raw( $campos['privacy_custom_url'] );
+	}
+
+	/*
+	 * Opciones de estilo. Se guardan como enteros y como un color validado, nunca como CSS
+	 * escrito a mano: así apg_rgpd_dame_css() sólo puede componer reglas con valores que ya son
+	 * seguros y no hay nada que pueda cerrar la etiqueta <style>.
+	 */
+	/*
+	 * Las medidas se validan contra un patrón cerrado (número más unidad conocida) en lugar de
+	 * recortarlas: lo que no encaje se guarda vacío, y apg_rgpd_dame_css() lo resuelve con el
+	 * valor por defecto. Ver apg_rgpd_valida_medida().
+	 */
+	if ( isset( $campos['css_tamano_cabecera'] ) ) {
+		// Un tamaño de 0 dejaría el texto invisible, así que se guarda vacío y vuelve al de siempre.
+		$medida                         = apg_rgpd_valida_medida( $campos['css_tamano_cabecera'] );
+		$limpios['css_tamano_cabecera'] = ( 0.0 === (float) $medida ) ? '' : $medida;
+	}
+
+	if ( isset( $campos['css_tamano_texto'] ) ) {
+		$medida                      = apg_rgpd_valida_medida( $campos['css_tamano_texto'] );
+		$limpios['css_tamano_texto'] = ( 0.0 === (float) $medida ) ? '' : $medida;
+	}
+
+	if ( isset( $campos['css_color'] ) ) {
+		// sanitize_hex_color() devuelve null si no es un color válido; se guarda vacío.
+		$color                = sanitize_hex_color( trim( (string) $campos['css_color'] ) );
+		$limpios['css_color'] = $color ? $color : '';
+	}
+
+	if ( isset( $campos['css_separacion'] ) ) {
+		// Sin unidad se asumen píxeles, que es lo que se escribe en el 99 % de los casos.
+		$limpios['css_separacion'] = apg_rgpd_valida_medida( $campos['css_separacion'], 'px' );
 	}
 
 	/*
@@ -238,7 +270,7 @@ function apg_rgpd_reemplaza_enlace( $texto ) {
  * @return void
  */
 function apg_rgpd_enqueue_assets() {
-	global $apg_rgpd_settings, $apg_rgpd_css;
+	global $apg_rgpd_settings;
 
 	// Variables.
 	$textos   = apg_rgpd_dame_textos();
@@ -254,9 +286,8 @@ function apg_rgpd_enqueue_assets() {
 	wp_enqueue_style( 'apg-rgpd-style' );
 	wp_enqueue_script( 'apg-rgpd-script' );
 
-	// Añade el CSS en línea.
-	// $apg_rgpd_css = isset( $apg_rgpd_settings['css'] ) && ! empty( $apg_rgpd_settings['css'] ) ? wp_unslash( $apg_rgpd_settings['css'] ) : wp_unslash( $apg_rgpd_css );
-	wp_add_inline_style( 'apg-rgpd-style', wp_unslash( $apg_rgpd_css ) );
+	// Añade el CSS en línea, generado a partir de las opciones de estilo.
+	wp_add_inline_style( 'apg-rgpd-style', apg_rgpd_dame_css() );
 
 	/*
 	 * Añade el JavaScript en línea.
@@ -705,6 +736,8 @@ if ( is_plugin_active( 'woocommerce/woocommerce.php' ) ) {
 	 * @return void
 	 */
 	function apg_rgpd_checkout_block() {
+		global $apg_rgpd_settings;
+
 		if ( is_checkout() ) {
 			// Variables.
 			$textos = apg_rgpd_dame_textos();
@@ -715,6 +748,15 @@ if ( is_plugin_active( 'woocommerce/woocommerce.php' ) ) {
 			// Estilo del bloque.
 			wp_register_style( 'apg-rgpd-style-blocks', false, array(), VERSION_apg_rgpd );
 			wp_enqueue_style( 'apg-rgpd-style-blocks' );
+
+			/*
+			 * La separación de 16px es la que necesita el bloque para no quedar pegado a lo que
+			 * tiene encima, pero sólo se aplica si el usuario no ha configurado la suya en los
+			 * ajustes: si no, habría dos reglas iguales compitiendo y mandaría el orden en que se
+			 * encolen las hojas, que no es algo de lo que convenga depender.
+			 */
+			$separacion_propia = isset( $apg_rgpd_settings['css_separacion'] ) && '' !== $apg_rgpd_settings['css_separacion'];
+
 			/*
 			 * Hasta la versión anterior la casilla se inyectaba dentro del bloque de términos y
 			 * heredaba su separación (.wc-block-checkout__terms lleva margin: 0 0 36px). Ahora se
@@ -726,8 +768,8 @@ if ( is_plugin_active( 'woocommerce/woocommerce.php' ) ) {
 			 * mismo se muestre o no el mensaje de error, que se inserta entre las dos. El selector
 			 * de hermano general lo limita al caso en que la casilla está realmente insertada.
 			 */
-			$css = '.RGPD { margin-top: 16px; }
-#privacy-policy-checkbox ~ .wp-block-woocommerce-checkout-actions-block { margin-top: 36px; }';
+			$css = $separacion_propia ? '' : ".RGPD { margin-top: 16px; }\n";
+			$css .= '#privacy-policy-checkbox ~ .wp-block-woocommerce-checkout-actions-block { margin-top: 36px; }';
 
 			wp_add_inline_style( 'apg-rgpd-style-blocks', $css );
 

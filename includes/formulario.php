@@ -10,9 +10,9 @@
 // Igual no deberías poder abrirme.
 defined( 'ABSPATH' ) || exit;
 
-global $apg_rgpd_settings, $apg_rgpd_css;
+global $apg_rgpd_settings;
 /** @var array<string, mixed> $apg_rgpd_settings Global plugin settings cargadas desde la opción 'apg_rgpd'. */
-/** @var string $apg_rgpd_css CSS personalizado inyectado junto a los textos. */
+/** @var array<string, int|string> $css_defecto Valores por defecto de las opciones de estilo. */
 
 // Variables.
 /** @var array<string, string> $textos Conjunto de textos por defecto. */
@@ -27,6 +27,15 @@ $privacy_page_id = isset( $apg_rgpd_settings['privacy_page_id'] ) ? absint( $apg
 $privacy_custom_url = isset( $apg_rgpd_settings['privacy_custom_url'] ) ? esc_url( $apg_rgpd_settings['privacy_custom_url'] ) : '';
 $privacy_selected  = $privacy_custom_url ? 'custom' : ( $privacy_page_id ? (string) $privacy_page_id : '' );
 $mostrar_textos    = isset( $apg_rgpd_settings['mostrar_textos'] ) ? (bool) $apg_rgpd_settings['mostrar_textos'] : true;
+
+// Opciones de estilo. Un tamaño a 0 dejaría el texto invisible, así que cae en el valor por defecto.
+$css_defecto         = apg_rgpd_css_por_defecto();
+$css_tamano_cabecera = isset( $apg_rgpd_settings['css_tamano_cabecera'] ) ? apg_rgpd_valida_medida( $apg_rgpd_settings['css_tamano_cabecera'] ) : '';
+$css_tamano_cabecera = ( 0.0 !== (float) $css_tamano_cabecera ) ? $css_tamano_cabecera : $css_defecto['css_tamano_cabecera'];
+$css_tamano_texto    = isset( $apg_rgpd_settings['css_tamano_texto'] ) ? apg_rgpd_valida_medida( $apg_rgpd_settings['css_tamano_texto'] ) : '';
+$css_tamano_texto    = ( 0.0 !== (float) $css_tamano_texto ) ? $css_tamano_texto : $css_defecto['css_tamano_texto'];
+$css_color           = isset( $apg_rgpd_settings['css_color'] ) ? (string) sanitize_hex_color( $apg_rgpd_settings['css_color'] ) : '';
+$css_separacion      = isset( $apg_rgpd_settings['css_separacion'] ) ? apg_rgpd_valida_medida( $apg_rgpd_settings['css_separacion'], 'px' ) : '';
 $tab = 1;
 ?>
 <div class="wrap woocommerce">
@@ -265,6 +274,45 @@ $tab = 1;
 					<th colspan="2"> <h2 class="title">CSS</h2>
 					</th>
 				</tr>
+				<tr valign="top" class="apg-textos-row">
+					<th scope="row"><label for="apg_rgpd[css_tamano_cabecera]">
+							<?php esc_html_e( 'Header size', 'apg-gdpr-texts-for-forms' ); echo ":"; ?>
+						</label></th>
+					<td class="forminp"><input id="apg_rgpd[css_tamano_cabecera]" name="apg_rgpd[css_tamano_cabecera]" type="text" class="small-text" value="<?php echo esc_attr( $css_tamano_cabecera ); ?>" tabindex="<?php echo esc_attr( $tab++ ); ?>" placeholder="100%" />
+						<p class="description">
+							<?php esc_html_e( 'Size of the line that opens and closes the information block.', 'apg-gdpr-texts-for-forms' ); ?>
+							<?php esc_html_e( 'You can use %, px, em, rem, pt, vw, vh, ch or ex. Without a unit, % is assumed.', 'apg-gdpr-texts-for-forms' ); ?>
+						</p></td>
+				</tr>
+				<tr valign="top" class="apg-textos-row">
+					<th scope="row"><label for="apg_rgpd[css_tamano_texto]">
+							<?php esc_html_e( 'Information text size', 'apg-gdpr-texts-for-forms' ); echo ":"; ?>
+						</label></th>
+					<td class="forminp"><input id="apg_rgpd[css_tamano_texto]" name="apg_rgpd[css_tamano_texto]" type="text" class="small-text" value="<?php echo esc_attr( $css_tamano_texto ); ?>" tabindex="<?php echo esc_attr( $tab++ ); ?>" placeholder="80%" />
+						<p class="description">
+							<?php esc_html_e( 'Size of the text that appears once the information block is unfolded.', 'apg-gdpr-texts-for-forms' ); ?>
+							<?php esc_html_e( 'You can use %, px, em, rem, pt, vw, vh, ch or ex. Without a unit, % is assumed.', 'apg-gdpr-texts-for-forms' ); ?>
+						</p></td>
+				</tr>
+				<tr valign="top" class="apg-textos-row">
+					<th scope="row"><label for="apg_rgpd[css_color]">
+							<?php esc_html_e( 'Text colour', 'apg-gdpr-texts-for-forms' ); echo ":"; ?>
+						</label></th>
+					<td class="forminp"><input id="apg_rgpd[css_color]" name="apg_rgpd[css_color]" type="text" class="apg-color" value="<?php echo esc_attr( $css_color ); ?>" tabindex="<?php echo esc_attr( $tab++ ); ?>" placeholder="#666666" />
+						<p class="description">
+							<?php esc_html_e( 'Leave it empty to inherit the colour of your theme.', 'apg-gdpr-texts-for-forms' ); ?>
+						</p></td>
+				</tr>
+				<tr valign="top" class="apg-textos-row">
+					<th scope="row"><label for="apg_rgpd[css_separacion]">
+							<?php esc_html_e( 'Top spacing', 'apg-gdpr-texts-for-forms' ); echo ":"; ?>
+						</label></th>
+					<td class="forminp"><input id="apg_rgpd[css_separacion]" name="apg_rgpd[css_separacion]" type="text" class="small-text" value="<?php echo esc_attr( $css_separacion ); ?>" tabindex="<?php echo esc_attr( $tab++ ); ?>" placeholder="16px" />
+						<p class="description">
+							<?php esc_html_e( 'Space between the information block and whatever is above it. Leave it empty to not add any.', 'apg-gdpr-texts-for-forms' ); ?>
+							<?php esc_html_e( 'You can use px, em, rem, %, pt, vw, vh, ch or ex. Without a unit, px is assumed.', 'apg-gdpr-texts-for-forms' ); ?>
+						</p></td>
+				</tr>
 			</tbody>
 		</table>
 		<div id="apg-css-info">
@@ -272,8 +320,8 @@ $tab = 1;
 				<?php esc_html_e( 'CSS information', 'apg-gdpr-texts-for-forms' ); ?>
 			</h2>
 			<div class="shortcode-desciption">
-				<p> <?php echo esc_html_e( 'This plugin injects custom CSS when adding the legal texts. The following CSS is injected alongside the text:', 'apg-gdpr-texts-for-forms' ); ?> </p>
-				<pre style="background:#f8f8f8;border:1px solid #ccc;padding:12px;max-width:250px;"><?php echo esc_textarea( wp_unslash( $apg_rgpd_css ) ); ?></pre>
+				<p> <?php esc_html_e( 'This plugin injects custom CSS when adding the legal texts. With the options above, the following CSS is injected alongside the text:', 'apg-gdpr-texts-for-forms' ); ?> </p>
+				<pre style="background:#f8f8f8;border:1px solid #ccc;padding:12px;max-width:250px;"><?php echo esc_textarea( apg_rgpd_dame_css() ); ?></pre>
 			</div>
 		</div>
 		<div id="apg-shortcode-info"<?php echo $mostrar_textos ? '' : ' style="display:none;"'; ?>>

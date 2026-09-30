@@ -10,22 +10,111 @@
 // Igual no deberías poder abrirme.
 defined( 'ABSPATH' ) || exit;
 
-// CSS predeterminado.
-$apg_rgpd_css   = '
-/* APG GDPR texts for forms */
-.RGPD li {
-	font-size: 80%;
+/**
+ * Valores por defecto de las opciones de estilo.
+ *
+ * @return array<string, int|string> Tamaños en tanto por ciento, color en hexadecimal y
+ *                                   separación en píxeles. Vacío significa «no generar la regla».
+ */
+function apg_rgpd_css_por_defecto() {
+	return array(
+		'css_tamano_cabecera' => '100%',
+		'css_tamano_texto'    => '80%',
+		'css_color'           => '',
+		'css_separacion'      => '',
+	);
 }
-.RGPD .datos {
-	font-size: 100%;
+
+/**
+ * Valida una medida CSS escrita por el usuario.
+ *
+ * El campo acepta la unidad que quiera quien configura el plugin (px, em, rem, %...), así que el
+ * valor deja de ser un simple entero y pasa a ser texto que acaba dentro de una declaración CSS.
+ * Por eso se valida contra un patrón cerrado —un número y una de las unidades conocidas— en lugar
+ * de recortar lo que parezca peligroso: lo que no encaje se descarta entero. Así no hay manera de
+ * colar un «80px; } body { display: none» ni de cerrar la etiqueta <style>.
+ *
+ * @param mixed  $valor    Valor tal cual lo escribió el usuario.
+ * @param string $implicita Unidad que se aplica si sólo se escribe un número. También sirve para
+ *                          las versiones anteriores del plugin, que guardaban enteros sin unidad.
+ * @return string Medida válida, o cadena vacía si no lo es.
+ */
+function apg_rgpd_valida_medida( $valor, $implicita = '%' ) {
+	$valor = trim( (string) $valor );
+
+	if ( '' === $valor ) {
+		return '';
+	}
+
+	// Un número suelto: lo que guardaban las versiones anteriores y lo que escribe quien no pone unidad.
+	if ( preg_match( '/^[0-9]+(?:\.[0-9]+)?$/', $valor ) ) {
+		return $valor . $implicita;
+	}
+
+	if ( preg_match( '/^[0-9]+(?:\.[0-9]+)?(?:px|em|rem|%|pt|vw|vh|ch|ex)$/', $valor ) ) {
+		return $valor;
+	}
+
+	return '';
 }
-.RGPD .datos > span {
-	cursor: pointer;
+
+/**
+ * Genera el CSS que el plugin inyecta junto a los textos.
+ *
+ * Se construye a partir de los ajustes en lugar de guardar CSS escrito a mano: los tamaños y la
+ * separación se interpolan ya pasados por absint() y el color por sanitize_hex_color(), de modo
+ * que no hay manera de que lo tecleado en los ajustes acabe siendo una regla arbitraria ni de que
+ * cierre la etiqueta <style>. Un campo de CSS libre sí tendría esa superficie, y además es lo que
+ * costó el rechazo de una versión anterior en el repositorio.
+ *
+ * Las dos últimas reglas no son configurables a propósito: el display:none es lo que mantiene el
+ * bloque plegado y el cursor es lo que indica que la cabecera se puede pulsar, así que dejarlas
+ * en manos del usuario rompería el desplegable.
+ *
+ * @global array $apg_rgpd_settings Configuración almacenada del plugin.
+ * @return string Hoja de estilo.
+ */
+function apg_rgpd_dame_css() {
+	global $apg_rgpd_settings;
+
+	$defecto = apg_rgpd_css_por_defecto();
+
+	/*
+	 * Se vuelve a validar aquí aunque el saneado de los ajustes ya lo haga: la opción se puede
+	 * escribir también con update_option() desde otro sitio, y esta función es la que imprime.
+	 */
+	$cabecera = isset( $apg_rgpd_settings['css_tamano_cabecera'] ) ? apg_rgpd_valida_medida( $apg_rgpd_settings['css_tamano_cabecera'] ) : '';
+	$texto    = isset( $apg_rgpd_settings['css_tamano_texto'] ) ? apg_rgpd_valida_medida( $apg_rgpd_settings['css_tamano_texto'] ) : '';
+
+	// Sin medida válida, o con un 0 que dejaría el texto invisible, se usa la de siempre.
+	$cabecera = ( 0.0 !== (float) $cabecera ) ? $cabecera : $defecto['css_tamano_cabecera'];
+	$texto    = ( 0.0 !== (float) $texto ) ? $texto : $defecto['css_tamano_texto'];
+
+	$color = isset( $apg_rgpd_settings['css_color'] ) ? sanitize_hex_color( $apg_rgpd_settings['css_color'] ) : '';
+
+	$separacion = isset( $apg_rgpd_settings['css_separacion'] ) ? apg_rgpd_valida_medida( $apg_rgpd_settings['css_separacion'], 'px' ) : '';
+
+	$css = "/* APG GDPR texts for forms */\n";
+
+	// El contenedor sólo se declara si hay algo que declarar, para no ensuciar la hoja.
+	if ( $color || '' !== $separacion ) {
+		$css .= ".RGPD {\n";
+		if ( $color ) {
+			$css .= "\tcolor: {$color};\n";
+		}
+		if ( '' !== $separacion ) {
+			$css .= "\tmargin-top: {$separacion};\n";
+		}
+		$css .= "}\n";
+	}
+
+	$css .= ".RGPD .datos {\n\tfont-size: {$cabecera};\n}\n";
+	$css .= ".RGPD li {\n\tfont-size: {$texto};\n}\n";
+	$css .= ".RGPD .datos > span {\n\tcursor: pointer;\n}\n";
+	$css .= ".RGPD .informacion {\n\tdisplay: none;\n}\n";
+
+	return $css;
 }
-.RGPD .informacion {
-	display: none;  
-}
-';
 
 /*
  * Configuración del plugin.
@@ -325,13 +414,17 @@ function apg_rgpd_estilo( $hook_suffix = '' ) {
 
 	wp_add_inline_script( 'jquery', $js );
 
-	$configuracion = wp_enqueue_code_editor( array( 'type' => 'text/css' ) );
-	if ( false === $configuracion ) {
-		return;
-	}
+	/*
+	 * Aquí se encolaba wp_enqueue_code_editor() para un campo de CSS libre que ya no existe: el
+	 * editor se inicializaba sobre un «code_editor_page_css» que no estaba en la página. Ahora el
+	 * estilo se configura con campos concretos, así que lo único que hace falta es el selector de
+	 * color del núcleo.
+	 */
+	wp_enqueue_style( 'wp-color-picker' );
+	wp_enqueue_script( 'wp-color-picker' );
 	wp_add_inline_script(
-		'code-editor',
-		sprintf( 'jQuery( function() { if ( document.getElementById( "code_editor_page_css" ) ) { wp.codeEditor.initialize( "code_editor_page_css", %s ); } } );', wp_json_encode( $configuracion ) )
+		'wp-color-picker',
+		'jQuery( function( $ ) { $( ".apg-color" ).wpColorPicker(); } );'
 	);
 }
 add_action( 'admin_enqueue_scripts', 'apg_rgpd_estilo', 20 );

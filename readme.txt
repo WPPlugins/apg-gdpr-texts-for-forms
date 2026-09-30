@@ -4,9 +4,9 @@ Tags: woocommerce, gdpr, contact form 7
 Requires at least: 5.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 WC requires at least: 5.6
-WC tested up to: 11.1.0
+WC tested up to: 11.1.2
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -30,6 +30,7 @@ Add GDPR texts for WordPress and WooCommerce forms.
 * Adds the legal texts in the WooCommerce checkout form.
 * Adds a button to delete the account in the WooCommerce Account Details form.
 * Validates the privacy acceptance on the server and records it in the WooCommerce order.
+* Customizable appearance of the information block: sizes, colour and spacing.
 
 = Translations =
 * Español ([**Art Project Group**](https://artprojectgroup.es/)).
@@ -76,6 +77,11 @@ The configuration is very simple since you will only have to customize the prede
 7. Screenshot of WooCommerce product review form.
 
 == Changelog ==
+= 1.1.0 =
+* Added style options for the GDPR information block: header size, text size, colour and top spacing, each measure in the unit you prefer (%, px, em, rem...), with a preview of the CSS that gets injected.
+* The injected CSS is now built from those options, and the settings kept from previous versions are read as before, so the block looks exactly the same until you change something.
+* Removed the code editor left over in the settings page, which initialized itself on a field that no longer existed.
+* Tested up to WordPress 7.2 and WooCommerce 11.1.2.
 = 1.0.0 =
 * The privacy acceptance is now required and recorded in the order on the Checkout block, which until now placed orders without it. The new `apg_rgpd_valida_checkout_bloques` filter turns off that server-side check for stores taking express payments.
 * Fixed the settings form emptying the fields it does not display, such as the Privacy Policy page once WordPress has one configured.
@@ -114,8 +120,8 @@ The configuration is very simple since you will only have to customize the prede
 * Initial version.
 
 == Upgrade Notice ==
-= 1.0.0 =
-* The privacy acceptance is now required and recorded in the order on the Checkout block. Check your checkout after updating.
+= 1.1.0 =
+* The appearance of the information block can now be configured from the settings page. Your current look is kept unless you change it.
 
 == Translations ==
 * *English*: by [**Art Project Group**](https://artprojectgroup.es/) (default language).

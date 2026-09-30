@@ -10,11 +10,11 @@ Tested up to: 7.2
 
 Requires PHP: 7.4
 
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 
 WC requires at least: 5.6
 
-WC tested up to: 11.1.0
+WC tested up to: 11.1.2
 
 License: GNU General Public License v3 or later
 
@@ -42,6 +42,7 @@ Añade los textos RGPD en los formularios de WordPress y WooCommerce.
 - Añade los textos legales en el formulario de Finalizar compra de WooCommerce.
 - Añade un botón para borrar la cuenta en el formulario de Detalles de la cuenta de WooCommerce.
 - Valida la aceptación de la privacidad en el servidor y deja constancia de ella en el pedido de WooCommerce.
+- Apariencia personalizable del bloque de información: tamaños, color y separación.
 
 ### Traducciones
 
@@ -88,6 +89,13 @@ Recuerda que puedes encontrar más [plugins para WordPress](https://artprojectgr
 La configuración es muy sencilla ya que sólo tendrás que personalizar los textos que el plugin trae preestablecidos.
 
 ## Changelog
+
+### 1.1.0
+
+- Añadidas opciones de estilo para el bloque de información RGPD: tamaño de la cabecera, tamaño del texto, color y separación superior, cada medida en la unidad que prefieras (%, px, em, rem...), con una vista previa del CSS que se inyecta.
+- El CSS que se inyecta se construye ahora a partir de esas opciones, y los ajustes guardados por versiones anteriores se siguen leyendo igual, así que el bloque se ve exactamente igual hasta que cambies algo.
+- Eliminado el editor de código que quedaba en la página de ajustes, que se inicializaba sobre un campo que ya no existía.
+- Probado con WordPress 7.2 y WooCommerce 11.1.2.
 
 ### 1.0.0
 
