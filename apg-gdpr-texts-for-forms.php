@@ -1,7 +1,7 @@
 <?php
 /*
 Plugin Name: APG GDPR texts for forms
-Version: 1.1.0
+Version: 1.2.0
 Plugin URI: https://artprojectgroup.es/plugins-para-wordpress/apg-textos-rgpd-para-formularios
 Description: Add GDPR texts for WordPress and WooCommerce forms.
 Author URI: https://artprojectgroup.es/
@@ -27,10 +27,10 @@ defined( 'ABSPATH' ) || exit;
 
 // Definimos constantes.
 define( 'DIRECCION_apg_rgpd', plugin_basename( __FILE__ ) );
-define( 'VERSION_apg_rgpd', '1.1.0' );
+define( 'VERSION_apg_rgpd', '1.2.0' );
 
 // Funciones generales de APG.
-include_once( 'includes/admin/funciones-apg.php' );
+require_once __DIR__ . '/includes/admin/funciones-apg.php';
 
 /**
  * Carga el dominio de traducción del plugin desde la carpeta de idiomas propia.
@@ -146,7 +146,14 @@ function apg_rgpd_limpia_opciones( $campos ) {
  * @return void
  */
 function apg_rgpd_menu_administrador() {
-	add_options_page( esc_attr__( 'Adaptation to GDPR', 'apg-gdpr-texts-for-forms' ), esc_attr__( 'Adaptation to GDPR', 'apg-gdpr-texts-for-forms' ), 'manage_options', 'apg-gdpr-texts-for-forms', 'apg_rgpd_formulario' );
+	$pantalla = add_options_page( esc_attr__( 'Adaptation to GDPR', 'apg-gdpr-texts-for-forms' ), esc_attr__( 'Adaptation to GDPR', 'apg-gdpr-texts-for-forms' ), 'manage_options', 'apg-gdpr-texts-for-forms', 'apg_rgpd_formulario' );
+
+	// Una pantalla que el usuario no puede abrir no se registra, y entonces no hay hook al que
+	// colgar la ayuda.
+	if ( $pantalla ) {
+		require_once __DIR__ . '/includes/clases/class-apg-rgpd-help.php';
+		add_action( 'load-' . $pantalla, array( 'APG_RGPD_Help', 'add_tabs' ) );
+	}
 }
 add_action( 'admin_menu', 'apg_rgpd_menu_administrador' );
 
@@ -156,7 +163,7 @@ add_action( 'admin_menu', 'apg_rgpd_menu_administrador' );
  * @return void
  */
 function apg_rgpd_formulario() {
-	include 'includes/formulario.php';
+	require __DIR__ . '/includes/formulario.php';
 }
 
 /**
@@ -298,17 +305,29 @@ function apg_rgpd_enqueue_assets() {
 	 */
 	$cabecera_js = wp_json_encode( $cabecera, JSON_HEX_TAG | JSON_UNESCAPED_SLASHES );
 
+	/*
+	 * El manejador va delegado en el documento, no enganchado a cada cabecera.
+	 *
+	 * Así sobrevive a los repintados por AJAX de Finalizar compra sin reenganchar nada, que es
+	 * para lo que existía un segundo script sobre el mismo elemento: entre los dos el bloque se
+	 * abría y se cerraba en el mismo clic, de modo que en Finalizar compra clásico el cliente no
+	 * llegaba a ver nunca la información.
+	 */
 	$js = "
     // RGPD en los formularios.
     var apg_rgpd_cabecera = {$cabecera_js};
-    jQuery(document).ready(function($) {
-        $('.RGPD p.datos').off('click').on('click', function() {
-            // General.
-            $(this).next('.RGPD ul.informacion').toggle();
-            $(this).html($(this).next('.RGPD ul.informacion').is(':visible') || $(this).parent().next('.RGPD ul.informacion').is(':visible') ? apg_rgpd_cabecera + ' <span>(-)</span>' : apg_rgpd_cabecera + ' <span>(+)</span>');
-            // Comentarios y valoraciones de productos.
-            $(this).parent().next('.RGPD ul.informacion').toggle();
-        });
+    jQuery(document).on('click', '.RGPD p.datos', function() {
+        var \$titulo = jQuery(this);
+        // El bloque es el hermano del título, salvo en los comentarios y en las valoraciones de
+        // productos, donde el tema lo deja fuera del contenedor.
+        var \$informacion = \$titulo.next('ul.informacion');
+
+        if (!\$informacion.length) {
+            \$informacion = \$titulo.parent().next('ul.informacion');
+        }
+
+        \$informacion.toggle();
+        \$titulo.html(apg_rgpd_cabecera + (\$informacion.is(':visible') ? ' <span>(-)</span>' : ' <span>(+)</span>'));
     });
     ";
 	wp_add_inline_script( 'apg-rgpd-script', $js );
@@ -574,56 +593,14 @@ if ( is_plugin_active( 'woocommerce/woocommerce.php' ) ) {
 	}
 	add_action( 'woocommerce_checkout_process', 'apg_rgpd_valida_checkout' );
 
-    /**
-     * Encola el script que gestiona el despliegue del bloque RGPD en Finalizar compra clásico.
-     *
-     * @return void
-     */
-	function apg_rgpd_enqueue_checkout_script() {
-		global $apg_rgpd_settings;
-		$mostrar_textos = ! isset( $apg_rgpd_settings['mostrar_textos'] ) || (bool) $apg_rgpd_settings['mostrar_textos'];
-		if ( is_checkout() && $mostrar_textos ) {
-			// Variables.
-			$textos   = apg_rgpd_dame_textos();
-			$cabecera = '<strong>' . esc_attr( $textos['titulo'] ) . ':</strong> ' . esc_attr( $textos['conformidad'] ) . ':';
+	/*
+	 * Aquí había un segundo script sólo para Finalizar compra clásico, que volvía a enganchar el
+	 * clic de la misma cabecera que el script general. Entre los dos el bloque se abría y se
+	 * cerraba en el mismo clic, así que el cliente nunca llegaba a leer la información en la
+	 * página donde más falta hace. El manejador general va ahora delegado en el documento, que
+	 * sobrevive a los repintados por AJAX sin reenganchar nada, de modo que esto sobra.
+	 */
 
-			// Registra el JavaScript.
-			wp_register_script( 'apg-rgpd-script-checkout', false, array( 'jquery' ), VERSION_apg_rgpd, true );
-
-			// Añade el JavaScript en línea (cabecera como literal JSON, igual que en el resto).
-			$cabecera_js = wp_json_encode( $cabecera, JSON_HEX_TAG | JSON_UNESCAPED_SLASHES );
-
-			$js = "
-            // RGPD en Finalizar compra.
-            var apg_rgpd_cabecera = {$cabecera_js};
-            function apg_rgpd_init_checkout() {
-                jQuery(document.body).on('updated_checkout', function() { // Re-inicializa después de recarga AJAX.
-                    apg_rgpd_bind_events();
-                });
-
-                // Inicializa en carga normal.
-                apg_rgpd_bind_events();
-            }
-            
-            function apg_rgpd_bind_events() {
-                jQuery('p.checkout').off('click').on('click', function() {
-                    jQuery('ul.checkout').toggle();
-                    // jQuery() en lugar de $(): apg_rgpd_bind_events() es una función global y
-                    // WordPress carga jQuery en modo noConflict, así que $ no existe aquí y esta
-                    // línea lanzaba ReferenceError, dejando la etiqueta (+)/(-) sin actualizar.
-                    jQuery('p.checkout').html(jQuery('ul.checkout').is(':visible') ? apg_rgpd_cabecera + ' <span>(-)</span>' : apg_rgpd_cabecera + ' <span>(+)</span>');
-                });
-            }
-            
-            jQuery(document).ready(apg_rgpd_init_checkout);
-            ";
-			wp_add_inline_script( 'apg-rgpd-script-checkout', $js );
-
-			// Encola el JavaScript en Finalizar compra.
-			wp_enqueue_script( 'apg-rgpd-script-checkout' );
-		}
-	}
-	add_action( 'wp_enqueue_scripts', 'apg_rgpd_enqueue_checkout_script' );
 
 	/**
 	 * Declara el dato de consentimiento RGPD en el endpoint de Finalizar compra de la Store API.

@@ -467,3 +467,195 @@ msgstr ""
 #: includes/formulario.php:348
 msgid "Preview of the shortcode <code>[apg_rgpd]</code>:"
 msgstr ""
+
+#: includes/clases/class-apg-rgpd-help.php
+msgid "More help"
+msgstr ""
+
+#: includes/clases/class-apg-rgpd-help.php
+msgid "Full documentation"
+msgstr ""
+
+#: includes/clases/class-apg-rgpd-help.php
+msgid "What this does"
+msgstr ""
+
+#: includes/clases/class-apg-rgpd-help.php
+msgid "The plugin adds to your forms the data protection information the GDPR requires, and the acceptance checkbox that goes with it, without you having to touch a single template."
+msgstr ""
+
+#: includes/clases/class-apg-rgpd-help.php
+msgid "It reaches the native comment form, the WooCommerce registration form, the checkout —both the classic one and the Checkout block— and anywhere else you place its shortcode. The acceptance is checked on the server too, not only in the browser."
+msgstr ""
+
+#: includes/clases/class-apg-rgpd-help.php
+msgid "Everything on this screen is wording"
+msgstr ""
+
+#: includes/clases/class-apg-rgpd-help.php
+msgid "the texts come filled in with a sensible default, and what you write here replaces it. Read them before you publish: only you know what your site does with the data it collects."
+msgstr ""
+
+#: includes/clases/class-apg-rgpd-help.php
+msgid "The block ends with a link to your privacy policy, which is what makes the information complete. This block only appears when WordPress has no privacy page set under Settings > Privacy: with one set, that is the one used and there is nothing to choose here."
+msgstr ""
+
+#: includes/clases/class-apg-rgpd-help.php
+msgid "the page to link to when the site setting is not available."
+msgstr ""
+
+#: includes/clases/class-apg-rgpd-help.php
+msgid "an address outside this site, which takes priority over the page chosen above. Only shown after choosing Custom page."
+msgstr ""
+
+#: includes/clases/class-apg-rgpd-help.php
+msgid "The information block"
+msgstr ""
+
+#: includes/clases/class-apg-rgpd-help.php
+msgid "What the visitor sees: one line that opens and closes, and under it who is responsible, what the data is used for and what rights they have."
+msgstr ""
+
+#: includes/clases/class-apg-rgpd-help.php
+msgid "Show information block"
+msgstr ""
+
+#: includes/clases/class-apg-rgpd-help.php
+msgid "unticked, only the acceptance checkbox is shown, and the block, its stylesheet and its script are not loaded at all. For a site that already states this somewhere else."
+msgstr ""
+
+#: includes/clases/class-apg-rgpd-help.php
+msgid "the heading in bold at the start of the line, DATA PROTECTION by default."
+msgstr ""
+
+#: includes/clases/class-apg-rgpd-help.php
+msgid "the rest of that line, the one that ends with the (+) that opens the block."
+msgstr ""
+
+#: includes/clases/class-apg-rgpd-help.php
+msgid "Who, what for and which rights"
+msgstr ""
+
+#: includes/clases/class-apg-rgpd-help.php
+msgid "The three entries of the block. Each one has a label, which is the word in bold, and a text next to it."
+msgstr ""
+
+#: includes/clases/class-apg-rgpd-help.php
+msgid "Responsible / Company or Individual"
+msgstr ""
+
+#: includes/clases/class-apg-rgpd-help.php
+msgid "who answers for the data. The name of the site is used until you write your own."
+msgstr ""
+
+#: includes/clases/class-apg-rgpd-help.php
+msgid "what the data is used for, with one text per form: Comments, WooCommerce and Default. The Comments one only appears when comments are open on this site, and the WooCommerce one only with WooCommerce installed."
+msgstr ""
+
+#: includes/clases/class-apg-rgpd-help.php
+msgid "what the visitor can ask for. Write [privacy_policy] where the link to your privacy policy should go and the plugin puts it there."
+msgstr ""
+
+#: includes/clases/class-apg-rgpd-help.php
+msgid "Checkbox and validation"
+msgstr ""
+
+#: includes/clases/class-apg-rgpd-help.php
+msgid "The acceptance itself. It is required, and it is checked on the server as well as in the browser, so turning JavaScript off or posting straight to the API does not get around it."
+msgstr ""
+
+#: includes/clases/class-apg-rgpd-help.php
+msgid "Label for checkbox"
+msgstr ""
+
+#: includes/clases/class-apg-rgpd-help.php
+msgid "what the visitor reads next to the box they have to tick."
+msgstr ""
+
+#: includes/clases/class-apg-rgpd-help.php
+msgid "Description for validation"
+msgstr ""
+
+#: includes/clases/class-apg-rgpd-help.php
+msgid "the error shown when somebody sends the form without ticking it."
+msgstr ""
+
+#: includes/clases/class-apg-rgpd-help.php
+msgid "These two only appear with WooCommerce installed. They are the wording of the account deletion button that the plugin adds to My account, for the customer to exercise their right to erasure themselves."
+msgstr ""
+
+#: includes/clases/class-apg-rgpd-help.php
+msgid "Label for account deletion"
+msgstr ""
+
+#: includes/clases/class-apg-rgpd-help.php
+msgid "what the button says at the end of the account details form."
+msgstr ""
+
+#: includes/clases/class-apg-rgpd-help.php
+msgid "Description for deletion confirmation"
+msgstr ""
+
+#: includes/clases/class-apg-rgpd-help.php
+msgid "the question asked before deleting. Deleting is final and takes the customer's content with it, so this is the last chance to stop it. The button is never shown to an administrator."
+msgstr ""
+
+#: includes/clases/class-apg-rgpd-help.php
+msgid "Four fields instead of a box to write CSS in, so that nothing typed here can become an arbitrary rule. The screen shows below exactly the stylesheet they produce."
+msgstr ""
+
+#: includes/clases/class-apg-rgpd-help.php
+msgid "the size of the line that opens and closes the block. 100% by default."
+msgstr ""
+
+#: includes/clases/class-apg-rgpd-help.php
+msgid "the size of what is inside once it is open. 80% by default."
+msgstr ""
+
+#: includes/clases/class-apg-rgpd-help.php
+msgid "empty, the block inherits the colour of your theme, which is what keeps it readable on a dark one."
+msgstr ""
+
+#: includes/clases/class-apg-rgpd-help.php
+msgid "the gap between the block and whatever is above it. Empty, none is added."
+msgstr ""
+
+#: includes/clases/class-apg-rgpd-help.php
+msgid "Units"
+msgstr ""
+
+#: includes/clases/class-apg-rgpd-help.php
+msgid "the sizes accept %, px, em, rem, pt, vw, vh, ch and ex. A number on its own means % in the sizes and px in the spacing, and anything else is discarded and falls back to the default."
+msgstr ""
+
+#: includes/clases/class-apg-rgpd-help.php
+msgid "The shortcode"
+msgstr ""
+
+#: includes/clases/class-apg-rgpd-help.php
+msgid "For any other form: a contact form, a newsletter form, one built with a page builder. The screen shows a live preview of it under its description."
+msgstr ""
+
+#: includes/clases/class-apg-rgpd-help.php
+msgid "the information block, with the Default purposes text."
+msgstr ""
+
+#: includes/clases/class-apg-rgpd-help.php
+msgid "type"
+msgstr ""
+
+#: includes/clases/class-apg-rgpd-help.php
+msgid "which purposes text to use: comments, woocommerce, or contact, which is the default. An unknown value falls back to contact."
+msgstr ""
+
+#: includes/clases/class-apg-rgpd-help.php
+msgid "class"
+msgstr ""
+
+#: includes/clases/class-apg-rgpd-help.php
+msgid "an extra CSS class on the block, to style that one differently."
+msgstr ""
+
+#: includes/clases/class-apg-rgpd-help.php
+msgid "works out of the box: the plugin makes its forms expand shortcodes, so the block can be placed straight in the form."
+msgstr ""

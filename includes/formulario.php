@@ -51,7 +51,7 @@ $tab = 1;
 	<p>
 		<?php esc_html_e( 'Add the legal texts to adapt WordPress and WooCommerce to the GDPR.', 'apg-gdpr-texts-for-forms' ); ?>
 	</p>
-	<?php include( 'cuadro-informacion.php' ); ?>
+	<?php require __DIR__ . '/cuadro-informacion.php'; ?>
 	<form method="post" action="options.php">
 		<?php settings_fields( 'apg_rgpd_settings_group' ); ?>
 		<?php // phpcs:ignore PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage -- Static plugin image does not require attachment ID ?>

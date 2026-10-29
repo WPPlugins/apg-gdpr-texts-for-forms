@@ -10,7 +10,7 @@ Tested up to: 7.2
 
 Requires PHP: 7.4
 
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 
 WC requires at least: 5.6
 
@@ -43,6 +43,7 @@ Añade los textos RGPD en los formularios de WordPress y WooCommerce.
 - Añade un botón para borrar la cuenta en el formulario de Detalles de la cuenta de WooCommerce.
 - Valida la aceptación de la privacidad en el servidor y deja constancia de ella en el pedido de WooCommerce.
 - Apariencia personalizable del bloque de información: tamaños, color y separación.
+- Ayuda contextual dentro del plugin, en la pestaña _Ayuda_ de la pantalla de ajustes, con un panel por cada bloque y enlace a la documentación completa.
 
 ### Traducciones
 
@@ -51,7 +52,7 @@ Añade los textos RGPD en los formularios de WordPress y WooCommerce.
 
 ### Soporte técnico
 
-**Art Project Group** te ofrece [**Soporte técnico**](https://artprojectgroup.es/tienda/ticket-de-soporte) para configurar o instalar ***APG Textos RGPD para formularios***.
+**Art Project Group** te ofrece [**Soporte técnico**](https://artprojectgroup.es/tienda/soporte-tecnico) para configurar o instalar ***APG Textos RGPD para formularios***.
 
 ### Origen
 
@@ -59,7 +60,9 @@ Añade los textos RGPD en los formularios de WordPress y WooCommerce.
 
 ### Más información
 
-En nuestro sitio web oficial puedes obtener más información sobre [**APG Textos RGPD para formularios**](https://artprojectgroup.es/plugins-para-wordpress/apg-textos-rgpd-para-formularios). 
+En nuestro sitio web oficial puedes obtener más información sobre [**APG Textos RGPD para formularios**](https://artprojectgroup.es/plugins-para-wordpress/apg-textos-rgpd-para-formularios).
+
+Tienes la [documentación completa](https://artprojectgroup.es/documentacion/apg-textos-rgpd-para-formularios), con cada ajuste explicado uno a uno.
 
 ### Comentarios
 
@@ -89,6 +92,11 @@ Recuerda que puedes encontrar más [plugins para WordPress](https://artprojectgr
 La configuración es muy sencilla ya que sólo tendrás que personalizar los textos que el plugin trae preestablecidos.
 
 ## Changelog
+
+### 1.2.0
+
+- Nueva ayuda contextual en la pantalla de ajustes, con un panel por cada bloque y enlace a la documentación completa.
+- Corregido: el bloque de información no llegaba a desplegarse en Finalizar compra, porque se abría y se cerraba en el mismo clic.
 
 ### 1.1.0
 
@@ -164,7 +172,7 @@ La configuración es muy sencilla ya que sólo tendrás que personalizar los tex
 
 ## Soporte técnico
 
-Dado que **APG Textos RGPD para formularios** es totalmente gratuito, **Art Project Group** sólo proporciona el servicio de [**Soporte técnico**](https://artprojectgroup.es/tienda/ticket-de-soporte) previo pago. En ningún caso **Art Project Group** proporciona ningún tipo de soporte técnico gratuito.
+Dado que **APG Textos RGPD para formularios** es totalmente gratuito, **Art Project Group** sólo proporciona el servicio de [**Soporte técnico**](https://artprojectgroup.es/tienda/soporte-tecnico) previo pago. En ningún caso **Art Project Group** proporciona ningún tipo de soporte técnico gratuito.
 
 ## Donación
 

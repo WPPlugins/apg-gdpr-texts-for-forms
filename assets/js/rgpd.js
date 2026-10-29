@@ -138,11 +138,10 @@ jQuery(document).ready(function ($) {
         apg_rgpd_valida(false);
     });
 
-    $(document).on('click', '.RGPD p.checkout', function () {
-        const lista = $('.RGPD ul.checkout');
-        lista.toggle();
-        $('.RGPD p.checkout').html(apg_rgpd.cabecera + (lista.is(':visible') ? ' <span>(-)</span>' : ' <span>(+)</span>'));
-    });
+    // El desplegable del bloque no se engancha aquí: lo lleva el script general, que ya va
+    // delegado en document y por tanto sobrevive igual a los repintados del checkout. Este
+    // fichero se carga también en el checkout clásico, así que un manejador propio acababa
+    // siendo el segundo sobre la misma cabecera y el bloque se abría y se cerraba de un clic.
 
     apg_rgpd_inserta();
 

@@ -4,7 +4,7 @@ Tags: woocommerce, gdpr, contact form 7
 Requires at least: 5.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 WC requires at least: 5.6
 WC tested up to: 11.1.2
 License: GNU General Public License v3 or later
@@ -31,19 +31,22 @@ Add GDPR texts for WordPress and WooCommerce forms.
 * Adds a button to delete the account in the WooCommerce Account Details form.
 * Validates the privacy acceptance on the server and records it in the WooCommerce order.
 * Customizable appearance of the information block: sizes, colour and spacing.
+* Contextual help inside the plugin, in the *Help* tab of the settings screen, with one panel per block and a link to the full documentation.
 
 = Translations =
 * Español ([**Art Project Group**](https://artprojectgroup.es/)).
 * English ([**Art Project Group**](https://artprojectgroup.es/)).
 
 = Technical support =
-**Art Project Group** offers [**Technical support**](https://artprojectgroup.es/tienda/ticket-de-soporte) to configure or install ***APG GDPR texts for forms***.
+**Art Project Group** offers [**Technical support**](https://artprojectgroup.es/tienda/soporte-tecnico) to configure or install ***APG GDPR texts for forms***.
 
 = Origin =
 **APG GDPR texts for forms** has been programmed to meet our own needs and those of our customers when implementing the GDPR on their websites.
 
 = More information =
 On our official website you can learn more about [**APG GDPR texts for forms**](https://artprojectgroup.es/plugins-para-wordpress/apg-textos-rgpd-para-formularios).
+
+You can also read the [full documentation](https://artprojectgroup.es/documentacion/apg-textos-rgpd-para-formularios), with every setting explained one by one.
 
 = Comments =
 Don’t forget to leave us your comment on:
@@ -77,6 +80,10 @@ The configuration is very simple since you will only have to customize the prede
 7. Screenshot of WooCommerce product review form.
 
 == Changelog ==
+= 1.2.0 =
+* New contextual help on the settings screen, with one panel per block and a link to the full documentation.
+* Fixed: the information block never opened at the checkout, because it was opened and closed by the same click.
+
 = 1.1.0 =
 * Added style options for the GDPR information block: header size, text size, colour and top spacing, each measure in the unit you prefer (%, px, em, rem...), with a preview of the CSS that gets injected.
 * The injected CSS is now built from those options, and the settings kept from previous versions are read as before, so the block looks exactly the same until you change something.
@@ -120,6 +127,9 @@ The configuration is very simple since you will only have to customize the prede
 * Initial version.
 
 == Upgrade Notice ==
+= 1.2.0 =
+* Fixes the information block not opening at the checkout, and adds contextual help to the settings screen.
+
 = 1.1.0 =
 * The appearance of the information block can now be configured from the settings page. Your current look is kept unless you change it.
 
@@ -128,7 +138,7 @@ The configuration is very simple since you will only have to customize the prede
 * *Español*: por [**Art Project Group**](https://artprojectgroup.es/).
 
 == Support ==
-Since **APG GDPR texts for forms** is totally free, **Art Project Group** only provides payment [**Technical Support**](https://artprojectgroup.es/tienda/ticket-de-soporte) service. In no case does **Art Project Group** provide any kind of free technical support.
+Since **APG GDPR texts for forms** is totally free, **Art Project Group** only provides payment [**Technical Support**](https://artprojectgroup.es/tienda/soporte-tecnico) service. In no case does **Art Project Group** provide any kind of free technical support.
 
 == Donation ==
 Did you like and find **APG GDPR texts for forms** useful on your website? We would appreciate a [small donation](https://artprojectgroup.es/tienda/donacion) that will help us to continue improving this plugin and create more plugins totally free for the entire WordPress community.
