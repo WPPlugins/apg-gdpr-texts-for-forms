@@ -14,16 +14,6 @@ defined( 'ABSPATH' ) || exit;
 class APG_RGPD_Help {
 
 	/**
-	 * Dirección de la documentación completa, en español.
-	 */
-	const DOCS_URL = 'https://artprojectgroup.es/documentacion/apg-textos-rgpd-para-formularios';
-
-	/**
-	 * Dirección de la documentación completa, en inglés.
-	 */
-	const DOCS_URL_EN = 'https://artprojectgroup.com/documentation/apg-textos-rgpd-para-formularios';
-
-	/**
 	 * Sustituye la ayuda de la pantalla por los paneles del plugin.
 	 *
 	 * La pantalla cuelga de Ajustes y es del plugin entera, así que lo que hubiera antes no habla
@@ -68,7 +58,10 @@ class APG_RGPD_Help {
 	 * @return string
 	 */
 	private static function documentacion() {
-		return ( 0 === strpos( get_user_locale(), 'es' ) ) ? self::DOCS_URL : self::DOCS_URL_EN;
+		//El idioma lo decide apg_rgpd_textos(), que es quien guarda las dos direcciones.
+		$textos = apg_rgpd_textos();
+
+		return $textos['documentacion'];
 	}
 
 	/**

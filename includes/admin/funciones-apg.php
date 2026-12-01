@@ -150,12 +150,17 @@ function apg_rgpd_traducir_opcion( $valor, $clave ) {
  * @return array Datos del plugin.
  */
 function apg_rgpd_textos() {
+	//Las direcciones de la web se sirven en el idioma de quien mira la pantalla, que se sabe
+	//porque esta funcion se llama al pintar cada pantalla y no al cargar el plugin.
+	$espanol = ( 0 === strpos( get_user_locale(), 'es' ) );
+
 	return array(
 		'plugin'      => esc_attr__( 'APG GDPR texts for forms', 'apg-gdpr-texts-for-forms' ),
 		'plugin_uri'  => 'apg-gdpr-texts-for-forms',
-		'donacion'    => 'https://artprojectgroup.es/tienda/donacion',
-		'soporte'     => 'https://artprojectgroup.es/tienda/soporte-tecnico',
-		'plugin_url'  => 'https://artprojectgroup.es/plugins-para-wordpress/apg-textos-rgpd-para-formularios',
+		'donacion'    => $espanol ? 'https://artprojectgroup.es/tienda/donacion' : 'https://artprojectgroup.com/shop/donation',
+		'soporte'     => $espanol ? 'https://artprojectgroup.es/tienda/soporte-tecnico' : 'https://artprojectgroup.com/shop/technical-support',
+		'plugin_url'  => $espanol ? 'https://artprojectgroup.es/plugins-para-wordpress/apg-textos-rgpd-para-formularios' : 'https://artprojectgroup.com/wordpress-plugins/apg-gdpr-texts-for-forms',
+		'documentacion' => $espanol ? 'https://artprojectgroup.es/documentacion/apg-textos-rgpd-para-formularios' : 'https://artprojectgroup.com/documentation/apg-gdpr-texts-for-forms',
 		'ajustes'     => 'options-general.php?page=apg-gdpr-texts-for-forms',
 		'puntuacion'  => 'https://wordpress.org/support/view/plugin-reviews/apg-gdpr-texts-for-forms',
 	);

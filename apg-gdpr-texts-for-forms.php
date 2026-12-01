@@ -1,7 +1,7 @@
 <?php
 /*
 Plugin Name: APG GDPR texts for forms
-Version: 1.2.0
+Version: 1.2.1
 Plugin URI: https://artprojectgroup.es/plugins-para-wordpress/apg-textos-rgpd-para-formularios
 Description: Add GDPR texts for WordPress and WooCommerce forms.
 Author URI: https://artprojectgroup.es/
@@ -12,8 +12,7 @@ Requires at least: 5.0
 Tested up to: 7.2
 Requires PHP: 7.4
 WC requires at least: 5.6
-WC tested up to: 11.1.2
-
+WC tested up to: 11.2.1
 Text Domain: apg-gdpr-texts-for-forms
 Domain Path: /languages
 
@@ -27,7 +26,7 @@ defined( 'ABSPATH' ) || exit;
 
 // Definimos constantes.
 define( 'DIRECCION_apg_rgpd', plugin_basename( __FILE__ ) );
-define( 'VERSION_apg_rgpd', '1.2.0' );
+define( 'VERSION_apg_rgpd', '1.2.1' );
 
 // Funciones generales de APG.
 require_once __DIR__ . '/includes/admin/funciones-apg.php';
